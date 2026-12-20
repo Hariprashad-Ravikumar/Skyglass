@@ -11,6 +11,28 @@ import java.io.File
 import java.time.Instant
 import javax.imageio.ImageIO
 
+/** Accepts every call and draws nothing, so a timing run measures the engine alone. */
+private class NullPainter(override val width: Int, override val height: Int, override val density: Float) :
+    io.github.hariprashadravikumar.skyglass.core.render.Painter {
+    override fun clear(color: Int) {}
+    override fun triangles(xy: FloatArray, colors: IntArray, vertexCount: Int) {}
+    override fun lines(xy: FloatArray, floatCount: Int, color: Int, width: Float) {}
+    override fun points(xy: FloatArray, pointCount: Int, diameter: Float, color: Int) {}
+    override fun glow(x: Float, y: Float, radius: Float, color: Int) {}
+    override fun circle(x: Float, y: Float, radius: Float, color: Int, fill: Boolean, strokeWidth: Float) {}
+    override fun ellipse(x: Float, y: Float, rx: Float, ry: Float, rotationDeg: Float, color: Int, fill: Boolean, strokeWidth: Float) {}
+    override fun polygon(xy: FloatArray, pointCount: Int, color: Int) {}
+    override fun text(text: String, x: Float, y: Float, size: Float, color: Int, align: Int, bold: Boolean) {}
+    override fun textWidth(text: String, size: Float, bold: Boolean): Float = text.length * size * 0.55f
+    override fun image(pixels: IntArray, size: Int, x: Float, y: Float, drawSize: Float) {}
+}
+
+/** Turns off every overlay so only the sky itself is drawn. */
+private fun SkySettings.clean() {
+    constellationLines = false; constellationNames = false; starNames = false
+    deepSky = false; deepSkyLabels = false; planetLabels = false; cardinalPoints = false
+}
+
 /**
  * Renders a few fixed scenes to PNG files with the same engine the phone uses.
  * Run with: gradle :desktop:run --args="preview-out"
@@ -36,7 +58,24 @@ fun main(args: Array<String>) {
         Scene("moon-zoom", "2026-12-27T07:00:00Z", 0.0, 0.0, 3.0),
         Scene("jupiter-zoom", "2026-12-20T12:00:00Z", 0.0, 0.0, 0.06),
         Scene("saturn-zoom", "2026-12-20T03:00:00Z", 0.0, 0.0, 0.08),
+        // Clean views with every overlay off, for judging stars and the Milky Way on their own.
+        Scene("clean-orion-dark", "2026-12-10T08:00:00Z", 180.0, 40.0, 70.0) { bortle = 2; clean() },
+        Scene("clean-summer-mw", "2026-07-15T06:30:00Z", 170.0, 30.0, 100.0) { bortle = 1; clean() },
+        Scene("clean-cygnus-zenith", "2026-08-12T06:30:00Z", 100.0, 70.0, 100.0) { bortle = 1; clean() },
+        Scene("clean-sagittarius-50", "2026-07-15T06:30:00Z", 175.0, 22.0, 50.0) { bortle = 1; clean() },
+        Scene("clean-anticentre", "2026-12-10T08:00:00Z", 60.0, 60.0, 100.0) { bortle = 1; clean() },
+        Scene("clean-suburb", "2026-12-10T08:00:00Z", 180.0, 40.0, 70.0) { bortle = 6; clean() },
+        Scene("jupiter-wide", "2026-12-20T12:00:00Z", 0.0, 0.0, 60.0) { bortle = 3; clean() },
+        Scene("clean-twinkle-low", "2026-12-10T08:00:00Z", 120.0, 12.0, 70.0) { bortle = 2; clean(); twinkle = true },
     )
+    val warm = System.getProperty("skyglass.warm", "5").toInt()
+    // JIT warm-up so the timings below reflect steady-state frames.
+    if (warm > 0) {
+        val s0 = scenes[0]
+        val snap0 = SkySnapshot(Instant.parse(s0.time).toEpochMilli(), s0.loc)
+        val cam0 = Camera(fovDeg = s0.fov).apply { lookAt(s0.az, s0.alt) }
+        repeat(15) { renderer.render(Java2DPainter(540, 1170, 1f), snap0, cam0, SkySettings(), null) }
+    }
     for (s in scenes) {
         val p = Java2DPainter(1080 / 2, 2340 / 2, 1.0f)
         val snap = SkySnapshot(Instant.parse(s.time).toEpochMilli(), s.loc)
@@ -47,7 +86,7 @@ fun main(args: Array<String>) {
                 val h = snap.toHorizontal(m45.vector)
                 cam.lookAt(io.github.hariprashadravikumar.skyglass.core.astro.horizontalAzimuth(h), Math.toDegrees(Math.asin(h.z)))
             }
-            "jupiter-zoom", "saturn-zoom" -> {
+            "jupiter-zoom", "saturn-zoom", "jupiter-wide" -> {
                 val body = if (s.name.startsWith("jupiter")) io.github.hariprashadravikumar.skyglass.core.astro.SolarBody.JUPITER else io.github.hariprashadravikumar.skyglass.core.astro.SolarBody.SATURN
                 val h = snap.bodies.first { it.def == body }.hor
                 cam.lookAt(io.github.hariprashadravikumar.skyglass.core.astro.horizontalAzimuth(h), Math.toDegrees(Math.asin(h.z)))
@@ -63,6 +102,18 @@ fun main(args: Array<String>) {
         renderer.render(p, snap, cam, settings, null)
         val ms = (System.nanoTime() - t1) / 1e6
         ImageIO.write(p.image, "png", File(out, "${s.name}.png"))
-        println("${s.name}: ${"%.1f".format(ms)} ms, sun alt ${"%.1f".format(snap.sunAltitude)}, lm ${"%.2f".format(renderer.lastFrame.limitingMagnitude)}")
+        // Warm timings: render the same frame again into scratch painters and keep the median.
+        val times = DoubleArray(warm) {
+            val q = Java2DPainter(p.width, p.height, p.density)
+            val t = System.nanoTime(); renderer.render(q, snap, cam, settings, null); (System.nanoTime() - t) / 1e6
+        }.sorted()
+        val med = if (times.isEmpty()) ms else times[times.size / 2]
+        // Engine-only cost: the same frame into a painter that draws nothing.
+        val engine = DoubleArray(maxOf(warm * 4, 1)) {
+            val q = NullPainter(p.width, p.height, p.density)
+            val t = System.nanoTime(); renderer.render(q, snap, cam, settings, null); (System.nanoTime() - t) / 1e6
+        }.sorted().let { it[it.size / 2] }
+        println("${s.name}: first ${"%.1f".format(ms)} ms, warm median ${"%.1f".format(med)} ms, engine ${"%.2f".format(engine)} ms, sun alt ${"%.1f".format(snap.sunAltitude)}, " +
+            "moon alt ${"%.1f".format(snap.moon.altitudeDeg)}, lm ${"%.2f".format(renderer.lastFrame.limitingMagnitude)}")
     }
 }

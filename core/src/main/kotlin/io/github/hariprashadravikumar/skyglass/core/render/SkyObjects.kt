@@ -36,4 +36,9 @@ class SkySettings {
     var bortle = 4
     /** Extra magnitudes added to the automatic limit. */
     var magnitudeBoost = 0.0f
+    /**
+     * Let stars low in the sky scintillate. Off by default because it needs a new frame every
+     * moment; when on, the colour and brightness flicker follows [SkySnapshot.utcMillis].
+     */
+    var twinkle = false
 }

@@ -47,7 +47,6 @@ class FrameInfo(
  */
 class SkyRenderer(val data: SkyData) {
     private val stars = data.stars
-    private val starColorIdx = ByteArray(stars.size) { i -> colorBucket(stars.colorIndex[i]) }
     private val palette = IntArray(COLOR_BUCKETS) { k ->
         Colors.starColor(-0.4f + 2.4f * k / (COLOR_BUCKETS - 1))
     }
@@ -76,42 +75,82 @@ class SkyRenderer(val data: SkyData) {
     var lastFrame: FrameInfo = FrameInfo(6.0, 0f)
         private set
 
-    // Milky Way mesh, built once.
+    // Milky Way mesh, built once. Each node keeps its colour at full visibility; a frame only
+    // scales the alpha, so no per-vertex maths runs while panning.
     private val mwNodes: FloatArray
-    private val mwIntensity: FloatArray
+    private val mwBase: IntArray
+    private val mwAlpha: FloatArray
     private val mwCells: IntArray
+    private val mwUsed: IntArray
     private val mwScreen: FloatArray
     private val mwOk: BooleanArray
+    private val mwFade: FloatArray
 
     init {
-        val step = 2.0
+        val step = MW_STEP
         val cols = (360 / step).toInt()
         val rows = (180 / step).toInt() + 1
-        mwNodes = FloatArray(cols * rows * 3)
-        mwIntensity = FloatArray(cols * rows)
+        val n = cols * rows
+        mwNodes = FloatArray(n * 3)
+        mwBase = IntArray(n)
+        mwAlpha = FloatArray(n)
+        val map = data.milkyWay
         for (r in 0 until rows) {
             val dec = 90.0 - r * step
             for (c in 0 until cols) {
                 val ra = c * step
                 val v = Vec3.fromSpherical(ra.toRad(), dec.toRad())
-                val n = r * cols + c
-                mwNodes[n * 3] = v.x.toFloat(); mwNodes[n * 3 + 1] = v.y.toFloat(); mwNodes[n * 3 + 2] = v.z.toFloat()
-                mwIntensity[n] = data.milkyWay.sample(ra, dec)
+                val k = r * cols + c
+                mwNodes[k * 3] = v.x.toFloat(); mwNodes[k * 3 + 1] = v.y.toFloat(); mwNodes[k * 3 + 2] = v.z.toFloat()
+                // A light blur softens the contour steps in the map without filling the dark rift.
+                val cosDec = max(cos(dec.toRad()), 0.2)
+                var near = 0f
+                var far = 0f
+                for (q in 0 until 8) {
+                    val ang = q * Math.PI / 4
+                    val ca = cos(ang); val sa = sin(ang)
+                    near += map.sample(ra + 0.9 * ca / cosDec, (dec + 0.9 * sa).coerceIn(-90.0, 90.0))
+                    far += map.sample(ra + 2.2 * ca / cosDec, (dec + 2.2 * sa).coerceIn(-90.0, 90.0))
+                }
+                // Blur wide in the faint outskirts to hide the contour steps; inside the star
+                // clouds sharpen against the local mean instead, so the dust lanes stand out.
+                val c0 = map.sample(ra, dec)
+                val base = 0.65f * c0 + 0.35f * near / 8f
+                val mean = far / 8f
+                val inner = smoothstepF(0.18f, 0.4f, max(c0, mean))
+                val soft = 0.7f * base + 0.3f * mean
+                val sharp = base + 0.6f * (base - mean)
+                val i = (soft + (sharp - soft) * inner).coerceIn(0f, 1f)
+                // Galactic longitude and latitude from the J2000 direction.
+                val gx = GAL[0] * v.x + GAL[1] * v.y + GAL[2] * v.z
+                val gy = GAL[3] * v.x + GAL[4] * v.y + GAL[5] * v.z
+                val gz = GAL[6] * v.x + GAL[7] * v.y + GAL[8] * v.z
+                val l = atan2(gy, gx)
+                val b = Math.toDegrees(asin(gz.coerceIn(-1.0, 1.0)))
+                val toCentre = (0.5 + 0.5 * cos(l)).toFloat()
+                // Unresolved starlight hugging the plane, brighter toward the bulge.
+                val diffuse = (exp(-(b / 9.0).pow(2)) * (0.35 + 0.65 * toCentre * toCentre)).toFloat()
+                val (rgb, a) = mwColor(i, toCentre, diffuse)
+                mwBase[k] = rgb; mwAlpha[k] = a
             }
         }
         val cells = ArrayList<Int>()
+        val used = BooleanArray(n)
         for (r in 0 until rows - 1) for (c in 0 until cols) {
             val a = r * cols + c
             val b = r * cols + (c + 1) % cols
             val d = (r + 1) * cols + c
             val e = (r + 1) * cols + (c + 1) % cols
-            if (max(max(mwIntensity[a], mwIntensity[b]), max(mwIntensity[d], mwIntensity[e])) > 0.015f) {
+            if (max(max(mwAlpha[a], mwAlpha[b]), max(mwAlpha[d], mwAlpha[e])) > 0.006f) {
                 cells += a; cells += b; cells += e; cells += d
+                used[a] = true; used[b] = true; used[d] = true; used[e] = true
             }
         }
         mwCells = cells.toIntArray()
-        mwScreen = FloatArray(cols * rows * 2)
-        mwOk = BooleanArray(cols * rows)
+        mwUsed = (0 until n).filter { used[it] }.toIntArray()
+        mwScreen = FloatArray(n * 2)
+        mwOk = BooleanArray(n)
+        mwFade = FloatArray(n)
     }
 
     fun render(p: Painter, snap: SkySnapshot, camera: Camera, settings: SkySettings, selection: SkyObjectRef?) {
@@ -156,7 +195,7 @@ class SkyRenderer(val data: SkyData) {
         val m = snap.eqjToHor.m
         if (settings.milkyWay) {
             val vis = if (settings.atmosphere) ((nakedLm - 3.6) / 2.6).coerceIn(0.0, 1.0) else 1.0
-            if (vis > 0.01) drawMilkyWay(p, proj, m, vis.toFloat())
+            if (vis > 0.01) drawMilkyWay(p, proj, m, vis.toFloat(), settings.atmosphere)
         }
 
         // ---- reference lines
@@ -194,7 +233,7 @@ class SkyRenderer(val data: SkyData) {
         if (settings.deepSky) drawDeepSky(p, proj, snap, settings, lm, d)
 
         // ---- stars
-        drawStars(p, proj, m, settings, lm, fov, d)
+        drawStars(p, proj, m, settings, lm, fov, d, snap.utcMillis)
 
         // ---- Solar System
         drawSolarSystem(p, proj, snap, settings, lm, d)
@@ -294,12 +333,9 @@ class SkyRenderer(val data: SkyData) {
 
     // ------------------------------------------------------------------ Milky Way
 
-    private fun drawMilkyWay(p: Painter, proj: Projection, m: DoubleArray, visibility: Float) {
+    private fun drawMilkyWay(p: Painter, proj: Projection, m: DoubleArray, visibility: Float, atmosphere: Boolean) {
         val nodes = mwNodes
-        val n = mwIntensity.size
-        // Project only the nodes the cells use: mark via intensity > 0 neighbourhood. Projecting all
-        // 16k nodes costs well under a millisecond, so keep it simple.
-        for (i in 0 until n) {
+        for (i in mwUsed) {
             val x = nodes[i * 3].toDouble(); val y = nodes[i * 3 + 1].toDouble(); val z = nodes[i * 3 + 2].toDouble()
             val hx = m[0] * x + m[1] * y + m[2] * z
             val hy = m[3] * x + m[4] * y + m[5] * z
@@ -307,21 +343,33 @@ class SkyRenderer(val data: SkyData) {
             val ok = proj.projectHor(hx, hy, hz) && proj.depth > -0.8
             mwOk[i] = ok && proj.depth > proj.cosLimit - 0.08
             mwScreen[i * 2] = proj.sx.toFloat(); mwScreen[i * 2 + 1] = proj.sy.toFloat()
+            // Extinction dims the band toward the horizon, as it does the stars.
+            mwFade[i] = if (atmosphere) 0.3f + 0.7f * smoothstepF(-0.02f, 0.3f, hz.toFloat()) else 1f
         }
         beginTriangles()
         val cells = mwCells
+        // A brighter sky first drowns the faint outskirts, then the star clouds themselves.
+        val vis = visibility.pow(1.6f)
+        mwFloor = 0.05f * (1f - visibility)
         var k = 0
         while (k < cells.size) {
             val a = cells[k]; val b = cells[k + 1]; val e = cells[k + 2]; val f = cells[k + 3]
             k += 4
             if (!(mwOk[a] || mwOk[b] || mwOk[e] || mwOk[f])) continue
             if (!(okLoose(proj, a) && okLoose(proj, b) && okLoose(proj, e) && okLoose(proj, f))) continue
-            val ca = mwColor(mwIntensity[a], visibility); val cb = mwColor(mwIntensity[b], visibility)
-            val ce = mwColor(mwIntensity[e], visibility); val cf = mwColor(mwIntensity[f], visibility)
+            val ca = mwVertex(a, vis); val cb = mwVertex(b, vis)
+            val ce = mwVertex(e, vis); val cf = mwVertex(f, vis)
             addTri(mwScreen[a * 2], mwScreen[a * 2 + 1], ca, mwScreen[b * 2], mwScreen[b * 2 + 1], cb, mwScreen[e * 2], mwScreen[e * 2 + 1], ce)
             addTri(mwScreen[a * 2], mwScreen[a * 2 + 1], ca, mwScreen[e * 2], mwScreen[e * 2 + 1], ce, mwScreen[f * 2], mwScreen[f * 2 + 1], cf)
         }
         flushTriangles(p)
+    }
+
+    private var mwFloor = 0f
+
+    private fun mwVertex(i: Int, vis: Float): Int {
+        val a = (mwAlpha[i] - mwFloor) * mwFade[i] * vis
+        return (mwBase[i] and 0x00ffffff) or ((a * 255f).toInt().coerceIn(0, 255) shl 24)
     }
 
     /** A node far behind the viewer would stretch its cell across the screen; skip those cells. */
@@ -331,25 +379,53 @@ class SkyRenderer(val data: SkyData) {
         return abs(x - proj.cx) < lim && abs(y - proj.cy) < lim
     }
 
-    private fun mwColor(i: Float, vis: Float): Int {
-        val a = (i.pow(1.35f) * 0.62f * vis).coerceIn(0f, 1f)
-        val tint = Colors.mix(Colors.rgb(170, 185, 230), Colors.rgb(235, 225, 205), i)
-        return Colors.withAlpha(tint, a)
+    /**
+     * Colour and opacity of the Milky Way at full visibility. [i] is the map brightness (0..1),
+     * [toCentre] is 1 toward the galactic centre and 0 toward the anticentre, [diffuse] the
+     * smooth glow of the galactic plane. Faint outskirts stay a thin veil; the star clouds
+     * rise steeply above them so the structure and the dark lanes read clearly.
+     */
+    private fun mwColor(i: Float, toCentre: Float, diffuse: Float): Pair<Int, Float> {
+        // The map's outer contour sits near 0.2; the brightest star clouds reach 1.
+        val veil = 0.075f * smoothstepF(0.02f, 0.2f, i)
+        val cloud = ((i - 0.2f) / 0.8f).coerceIn(0f, 1f).pow(1.1f) * 0.44f
+        val a = (veil + cloud + 0.05f * diffuse).coerceIn(0f, 0.6f)
+        // Old bulge stars are yellower; the outer disc and the anticentre look cooler.
+        val cool = Colors.rgb(172, 186, 226)
+        val warm = Colors.rgb(238, 224, 200)
+        val warmth = (0.15f + 0.5f * toCentre + 0.3f * i).coerceIn(0f, 1f)
+        return Colors.mix(cool, warm, warmth) to a
     }
 
     // ------------------------------------------------------------------ stars
 
-    private fun drawStars(p: Painter, proj: Projection, m: DoubleArray, settings: SkySettings, lm: Double, fov: Double, d: Float) {
+    /** Core radius of a star in pixels for [delta] magnitudes above the limit, before scaling. */
+    private fun coreRadius(delta: Float): Float {
+        // Flux relative to the faintest visible star, compressed by a fifth power the way the
+        // apparent size of a blurred point source grows with its brightness.
+        val rel = 10f.pow(0.4f * delta.coerceIn(0f, 11f))
+        return min(CORE_R0 + CORE_R1 * (rel.pow(0.2f) - 1f), CORE_MAX)
+    }
+
+    /** Magnitudes added to a star's size range when the sky is brighter than a dark site. */
+    private fun sizeLift(lm: Double): Float = (0.5 * (DARK_LM - lm)).coerceIn(0.0, 5.0).toFloat()
+
+    private fun drawStars(p: Painter, proj: Projection, m: DoubleArray, settings: SkySettings, lm: Double, fov: Double, d: Float, utcMillis: Long) {
         resetBuckets()
+        glowCount = 0
         val xyz = stars.xyz
         val hideBelow = settings.ground
         val extinction = settings.atmosphere
         val nameLimit = (1.6 + 2.6 * log10((90.0 / fov).coerceAtLeast(1.0))).coerceAtMost(6.5)
-        val brightGlow = ArrayList<Int>()
         val zoomBoost = if (fov < 60.0) (1.0 + 0.35 * kotlin.math.log2(60.0 / fov)).coerceAtMost(2.3).toFloat() else 1f
         val scale = settings.starScale * d * zoomBoost
+        starPixelScale = scale
         val ab = abX; val bb = abY; val cb = abZ
         val cull = proj.cosLimit - 0.01
+        val twinkle = settings.twinkle && settings.atmosphere
+        val tSec = (utcMillis % 86_400_000L) / 1000.0
+        val lmF = lm.toFloat()
+        val lift = sizeLift(lm)
         for (i in 0 until stars.size) {
             val mag0 = stars.mag[i]
             if (mag0 > lm) break
@@ -364,30 +440,76 @@ class SkyRenderer(val data: SkyData) {
             Refraction.apply(hx, hy, hz); hx = Refraction.x; hy = Refraction.y; hz = Refraction.z
             var mag = mag0.toDouble()
             if (extinction && hz < 0.6 && hz > 0) mag += 0.25 * (min(1.0 / max(hz, 0.025), 40.0) - 1.0)
+            var bv = stars.colorIndex[i]
+            if (twinkle && hz < TWINKLE_SIN_ALT && hz > -0.01) {
+                // Scintillation grows with airmass; two incommensurate tones per star keep it irregular.
+                val k = (1.0 - hz / TWINKLE_SIN_ALT).coerceIn(0.0, 1.0)
+                val ph = (i * 0.6180339887) % 1.0 * 2 * Math.PI
+                val w = sin(tSec * 7.3 + ph) * 0.6 + sin(tSec * 17.9 + ph * 2.7) * 0.4
+                mag += 0.6 * k * w
+                if (mag0 < 2.0) bv += (0.4 * k * sin(tSec * 11.1 + ph * 1.9)).toFloat()
+            }
             if (mag > lm) continue
             if (!proj.projectHor(hx, hy, hz) || proj.depth < proj.cosLimit) continue
             val sx = proj.sx.toFloat(); val sy = proj.sy.toFloat()
             if (!proj.isOnScreen(proj.sx, proj.sy, 20.0)) continue
-            val delta = (lm - mag).toFloat()
-            val radius = min(scale * (0.5f + 0.36f * delta), 4.6f * scale)
-            val alpha = (delta / 0.9f + 0.35f).coerceIn(0.35f, 1f)
-            addStar(sx, sy, radius, starColorIdx[i].toInt(), alpha)
-            if (mag < 1.8 && delta > 1.5f) brightGlow += i
-            picks += PickTarget(sx, sy, radius, SkyObjectRef.Star(i), if (mag < 2) 2 else if (mag < 4) 1 else 0)
+            val delta = lmF - mag.toFloat()
+            // Fade in over the last magnitude above the limit so zooming never pops stars in.
+            val fade = smoothstepF(0f, FADE_MAG, delta)
+            if (fade < 0.04f) continue
+            // Size and colour follow the brightness above the limit, but a bright sky does not
+            // shrink a star as much as it hides faint ones, so part of the lost range comes back.
+            val sd = delta + lift
+            val core = coreRadius(sd) * scale
+            // The eye sees colour only in brighter stars: desaturate faint ones toward white.
+            val sat = 0.15f + 1.1f * smoothstepF(1.0f, 5.5f, sd)
+            val colorIdx = colorBucket(NEUTRAL_BV + (bv - NEUTRAL_BV) * sat).toInt()
+            addStar(LAYER_CORE, sx, sy, core, colorIdx, fade)
+            if (core > 1.3f * scale) {
+                // A soft shoulder fading out from the core and a small white-hot centre, so
+                // bright stars look intense rather than like flat discs.
+                val k = smoothstepF(1.3f, 2.2f, core / scale)
+                addGlow(sx, sy, core * 3.0f, colorIdx, (0.25f + 0.35f * k) * fade)
+                addStar(LAYER_HOT, sx, sy, core * 0.45f, colorBucket(NEUTRAL_BV + (bv - NEUTRAL_BV) * 0.5f).toInt(), fade)
+            }
+            if (mag0 < HALO_MAG && sd > 3.2f) {
+                // Wide halo for the brightest stars: light scattered in the eye and the air.
+                val strength = smoothstepF(3.2f, 8.5f, sd)
+                val rel = 10f.pow(0.4f * sd.coerceIn(0f, 12f))
+                addGlow(sx, sy, scale * HALO_R * rel.pow(0.17f), colorIdx, 0.08f + 0.42f * strength)
+            }
+            picks += PickTarget(sx, sy, max(core, 2f * d), SkyObjectRef.Star(i), if (mag < 2) 2 else if (mag < 4) 1 else 0)
             if (settings.starNames && mag < nameLimit) {
                 val name = stars.properName[i] ?: if (fov < 30) stars.designation(i) else null
-                if (name != null) labels += LabelRequest(name, sx + radius + 3 * d, sy + 4 * d, 11f * d,
+                if (name != null) labels += LabelRequest(name, sx + core + 3 * d, sy + 4 * d, 11f * d,
                     Colors.STAR_LABEL, -1, LabelRequest.PRIO_STAR - mag.toFloat())
             }
         }
-        // Glows go under the star cores.
-        for (i in brightGlow) {
-            val t = picks.firstOrNull { (it.ref as? SkyObjectRef.Star)?.index == i } ?: continue
-            val c = palette[starColorIdx[i].toInt()]
-            val strength = ((2.2f - stars.mag[i]) / 3.7f).coerceIn(0.15f, 1f)
-            p.glow(t.x, t.y, t.radius * 5.5f, Colors.withAlpha(c, 0.38f * strength))
+        // Halos go under the star cores.
+        for (g in 0 until glowCount) {
+            val c = palette[glowColor[g]]
+            p.glow(glowXY[g * 3], glowXY[g * 3 + 1], glowXY[g * 3 + 2], Colors.withAlpha(c, glowAlpha[g]))
         }
         flushStars(p)
+    }
+
+    // Bright-star halos collected during the star pass.
+    private var glowXY = FloatArray(3 * 256)
+    private var glowColor = IntArray(256)
+    private var glowAlpha = FloatArray(256)
+    private var glowCount = 0
+    /** Pixels per unit of star radius in the current frame; planets reuse it. */
+    private var starPixelScale = 1f
+
+    private fun addGlow(x: Float, y: Float, radius: Float, colorIdx: Int, alpha: Float) {
+        if (glowCount == glowColor.size) {
+            glowXY = glowXY.copyOf(glowXY.size * 2); glowColor = glowColor.copyOf(glowColor.size * 2); glowAlpha = glowAlpha.copyOf(glowAlpha.size * 2)
+        }
+        glowXY[glowCount * 3] = x; glowXY[glowCount * 3 + 1] = y; glowXY[glowCount * 3 + 2] = radius
+        glowColor[glowCount] = colorIdx
+        // Quantised alpha keeps the number of distinct glow colours small (Android caches filters).
+        glowAlpha[glowCount] = (alpha.coerceIn(0f, 1f) * 16f).roundToInt() / 16f
+        glowCount++
     }
 
     private fun resetBuckets() {
@@ -395,10 +517,17 @@ class SkyRenderer(val data: SkyData) {
         activeCount = 0
     }
 
-    private fun addStar(x: Float, y: Float, radius: Float, colorIdx: Int, alpha: Float) {
-        val sizeIdx = (radius * 4f).roundToInt().coerceIn(1, SIZE_BUCKETS - 1)
-        val alphaIdx = (alpha * (ALPHA_BUCKETS - 1)).roundToInt().coerceIn(0, ALPHA_BUCKETS - 1)
-        val key = (sizeIdx * COLOR_BUCKETS + colorIdx) * ALPHA_BUCKETS + alphaIdx
+    private fun sizeIndex(radius: Float): Int {
+        val idx = if (radius <= 6f) (radius * 4f).roundToInt() else 24 + ((radius - 6f) * 1.5f).roundToInt()
+        return idx.coerceIn(1, SIZE_BUCKETS - 1)
+    }
+
+    private fun sizeOf(idx: Int): Float = if (idx <= 24) idx / 4f else 6f + (idx - 24) / 1.5f
+
+    private fun addStar(layer: Int, x: Float, y: Float, radius: Float, colorIdx: Int, alpha: Float) {
+        val sizeIdx = sizeIndex(radius)
+        val alphaIdx = (alpha * (ALPHA_BUCKETS - 1)).roundToInt().coerceIn(1, ALPHA_BUCKETS - 1)
+        val key = ((layer * SIZE_BUCKETS + sizeIdx) * COLOR_BUCKETS + colorIdx) * ALPHA_BUCKETS + alphaIdx
         var arr = bucketXY[key]
         if (arr == null) { arr = FloatArray(64); bucketXY[key] = arr }
         val c = bucketCount[key]
@@ -409,16 +538,16 @@ class SkyRenderer(val data: SkyData) {
     }
 
     private fun flushStars(p: Painter) {
-        // Small stars first so bright ones sit on top.
+        // Cores, then hot centres; within a layer small stars first.
         activeBuckets.sort(0, activeCount)
         for (k in 0 until activeCount) {
             val key = activeBuckets[k]
             val alphaIdx = key % ALPHA_BUCKETS
             val colorIdx = (key / ALPHA_BUCKETS) % COLOR_BUCKETS
-            val sizeIdx = key / ALPHA_BUCKETS / COLOR_BUCKETS
-            val alpha = 0.2f + 0.8f * alphaIdx / (ALPHA_BUCKETS - 1)
+            val sizeIdx = (key / ALPHA_BUCKETS / COLOR_BUCKETS) % SIZE_BUCKETS
+            val alpha = alphaIdx.toFloat() / (ALPHA_BUCKETS - 1)
             val color = Colors.withAlpha(palette[colorIdx], alpha)
-            p.points(bucketXY[key]!!, bucketCount[key], sizeIdx / 4f * 2f, color)
+            p.points(bucketXY[key]!!, bucketCount[key], sizeOf(sizeIdx) * 2f, color)
         }
     }
 
@@ -473,12 +602,21 @@ class SkyRenderer(val data: SkyData) {
     }
 
     private fun drawPlanet(p: Painter, proj: Projection, snap: SkySnapshot, b: BodyState, x: Float, y: Float, realR: Float, lm: Double, d: Float) {
-        val delta = (lm - b.magnitude).toFloat().coerceAtLeast(0.4f)
-        val dotR = min(d * (0.8f + 0.42f * delta), 5.5f * d)
+        val delta = (lm - b.magnitude).toFloat().coerceAtLeast(0.4f) + sizeLift(lm)
+        // Same point-spread model as the stars, a touch larger: planets shine steadily and
+        // read as the brightest points in the sky.
+        val scale = max(starPixelScale, d)
+        val dotR = (coreRadius(delta) * 1.12f * scale).coerceIn(1.2f * d, 5.5f * d)
         val color = b.def.color
         if (realR < dotR * 0.9f) {
-            p.glow(x, y, dotR * 4f, Colors.withAlpha(color, 0.35f))
+            val strength = smoothstepF(2.5f, 9f, delta)
+            if (strength > 0f) {
+                val rel = 10f.pow(0.4f * delta.coerceIn(0f, 12f))
+                p.glow(x, y, scale * HALO_R * 1.1f * rel.pow(0.17f), Colors.withAlpha(color, 0.08f + 0.30f * strength))
+            }
+            p.glow(x, y, dotR * 3f, Colors.withAlpha(color, 0.55f))
             p.circle(x, y, dotR, color, true)
+            if (dotR > 1.6f * d) p.circle(x, y, dotR * 0.5f, Colors.mix(color, Colors.rgb(255, 255, 250), 0.65f), true)
         } else {
             val r = realR
             if (b.def == SolarBody.SATURN) drawSaturnRings(p, proj, b, x, y, r, back = true)
@@ -1019,10 +1157,41 @@ class SkyRenderer(val data: SkyData) {
     }
 
     companion object {
-        private const val COLOR_BUCKETS = 12
-        private const val ALPHA_BUCKETS = 6
-        private const val SIZE_BUCKETS = 80
-        private const val MAX_BUCKETS = SIZE_BUCKETS * COLOR_BUCKETS * ALPHA_BUCKETS
+        private const val COLOR_BUCKETS = 16
+        private const val ALPHA_BUCKETS = 12
+        private const val SIZE_BUCKETS = 64
+        private const val LAYER_CORE = 0
+        private const val LAYER_HOT = 1
+        private const val MAX_BUCKETS = 2 * SIZE_BUCKETS * COLOR_BUCKETS * ALPHA_BUCKETS
+
+        /** B-V that the palette shows as nearly white; desaturation pulls colours toward it. */
+        private const val NEUTRAL_BV = 0.42f
+        /** Star radius model, in density-independent pixels. */
+        private const val CORE_R0 = 0.65f
+        private const val CORE_R1 = 0.75f
+        private const val CORE_MAX = 3.2f
+        /** Limiting magnitude of a dark site, where star sizes use the full range. */
+        private const val DARK_LM = 6.8
+        /** Magnitudes over which a star fades in above the limit. */
+        private const val FADE_MAG = 0.9f
+        /** Stars brighter than this (about the hundred brightest) get a halo. */
+        private const val HALO_MAG = 2.5f
+        private const val HALO_R = 3.6f
+        /** Sine of the altitude below which stars twinkle (25 degrees). */
+        private const val TWINKLE_SIN_ALT = 0.4226
+        private const val MW_STEP = 1.5
+
+        /** J2000 equatorial to galactic rotation (IAU 1958 system as tied to FK5). */
+        private val GAL = doubleArrayOf(
+            -0.0548755604, -0.8734370902, -0.4838350155,
+            0.4941094279, -0.4448296300, 0.7469822445,
+            -0.8676661490, -0.1980763734, 0.4559837762,
+        )
+
+        fun smoothstepF(e0: Float, e1: Float, x: Float): Float {
+            val t = ((x - e0) / (e1 - e0)).coerceIn(0f, 1f)
+            return t * t * (3 - 2 * t)
+        }
         private val NIGHT_BLACK = Colors.rgb(2, 3, 8)
 
         /** Naked-eye limiting magnitude for Bortle classes 1..9. */
