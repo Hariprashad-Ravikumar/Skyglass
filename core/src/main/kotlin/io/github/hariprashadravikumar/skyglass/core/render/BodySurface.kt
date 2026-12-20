@@ -168,6 +168,56 @@ object BodySurface {
     }
 
     /**
+     * Darkens a rendered Moon image ([pixels], [size] square, as from [renderMoon]) for a lunar
+     * eclipse. Lengths are in Moon radii in the image frame (x right, y down): the shadow centre
+     * sits at ([shadowX], [shadowY]) from the disk centre, with umbra radius [umbra] and penumbra
+     * radius [penumbra].
+     *
+     * In the penumbra each point keeps the fraction of the Sun's disk it still sees, compressed
+     * the way the eye sees it, so the darkening is gentle at first and deep near the umbra. Inside the umbra
+     * only sunlight bent through the Earth's atmosphere arrives: a copper red that is brightest at
+     * the umbra's edge, darker toward its centre, with a faint blue fringe from ozone at the edge.
+     * [umbraGain] scales that red light (1 in totality; lower while part of the Moon is sunlit, as
+     * the eye then sees the umbra as much darker).
+     */
+    fun shadeLunarEclipse(pixels: IntArray, size: Int, shadowX: Double, shadowY: Double, umbra: Double, penumbra: Double, umbraGain: Double) {
+        if (penumbra <= umbra || umbra <= 0.0) return
+        val center = size * 0.5
+        val inv = 1.0 / max(0.5, size * 0.5 - 0.5)
+        val width = penumbra - umbra
+        val g = umbraGain
+        for (py in 0 until size) {
+            val ey = (py + 0.5 - center) * inv - shadowY
+            val row = py * size
+            for (px in 0 until size) {
+                val c = pixels[row + px]
+                if (c ushr 24 == 0) continue
+                val ex = (px + 0.5 - center) * inv - shadowX
+                val dist = sqrt(ex * ex + ey * ey)
+                if (dist >= penumbra) continue
+                val sun = io.github.hariprashadravikumar.skyglass.core.astro.LunarShadow.penumbraLight((dist - umbra) / width)
+                val lit = sun.pow(1.0 / 3.0)
+                val rho = min(dist / umbra, 1.0)
+                // Copper red, from a dark core to a brighter, more orange edge.
+                val k = rho * rho * rho
+                var ur = (0.12 + 0.52 * k) * g
+                var ug = (0.028 + 0.20 * k) * g
+                var ub = (0.014 + 0.07 * k) * g
+                val fringe = exp(-((rho - 0.975) / 0.035).let { it * it }) * g
+                ug += 0.035 * fringe; ub += 0.05 * fringe
+                ur = lit + (1 - lit) * ur
+                ug = lit + (1 - lit) * ug
+                ub = lit + (1 - lit) * ub
+                val r = ((c shr 16) and 255) * ur
+                val gg = ((c shr 8) and 255) * ug
+                val b = (c and 255) * ub
+                pixels[row + px] = (c and -0x1000000) or
+                    (min(255, (r + 0.5).toInt()) shl 16) or (min(255, (gg + 0.5).toInt()) shl 8) or min(255, (b + 0.5).toInt())
+            }
+        }
+    }
+
+    /**
      * Renders a planet globe (Saturn without its rings).
      *
      * @param kind which planet.

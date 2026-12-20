@@ -163,7 +163,9 @@ class SkyRenderer(val data: SkyData) {
         if (abs(stars.epochYear - snap.year) > 1.0) stars.updateEpoch(snap.year.roundToInt().toDouble())
 
         val d = p.density
-        val sunAlt = snap.sunAltitude
+        updateEclipseState(snap)
+        // The sky, the ground and the faintest stars follow the Sun's light, which a solar eclipse dims.
+        val sunAlt = skyAlt
         val moon = snap.moon
         val fov = proj.fovDeg
 
@@ -176,7 +178,7 @@ class SkyRenderer(val data: SkyData) {
             nakedLm -= twi * (bortleLm - 2.0)
             if (sunAlt > -4.0) nakedLm = 2.0 + (-2.5 - 2.0) * smoothstep(-4.0, 6.0, sunAlt)
             if (moon.altitudeDeg > 0) {
-                nakedLm -= 1.3 * moon.phaseFraction * sqrt(sin(moon.altitudeDeg.toRad()))
+                nakedLm -= 1.3 * moon.phaseFraction * moonLight * sqrt(sin(moon.altitudeDeg.toRad()))
             }
             skyBrightness = smoothstep(-18.0, 4.0, sunAlt).toFloat()
         }
@@ -267,7 +269,7 @@ class SkyRenderer(val data: SkyData) {
     // ------------------------------------------------------------------ atmosphere
 
     private fun skyColor(h: Vec3, snap: SkySnapshot, settings: SkySettings): Int {
-        val s = snap.sunAltitude
+        val s = skyAlt
         val alt = Math.toDegrees(asin(h.z.coerceIn(-1.0, 1.0))).coerceAtLeast(0.0)
         val zen = interpColor(ZENITH_TABLE, s)
         val hor = interpColor(HORIZON_TABLE, s)
@@ -280,19 +282,26 @@ class SkyRenderer(val data: SkyData) {
         val ang = Math.toDegrees(acos(sunDot))
         // Warm glow around a low Sun, from late twilight to a few degrees up.
         val low = (smoothstep(-14.0, -2.0, s) * (1.0 - smoothstep(4.0, 16.0, s))).toFloat()
-        val glow = (exp(-ang / 28.0) * low).toFloat() * (0.55f + 0.45f * f)
+        // A covered Sun casts no glow of its own; near totality the light comes from all round
+        // the horizon instead, from sunlit air outside the Moon's shadow.
+        val uncovered = 1f - eclipseDark
+        val glow = (exp(-ang / 28.0) * low).toFloat() * (0.55f + 0.45f * f) * uncovered
         val warm = Colors.mix(Colors.rgb(255, 120, 50), Colors.rgb(255, 200, 150), smoothstep(-6.0, 6.0, s).toFloat())
         r += Colors.red(warm) * glow * 0.75f; g += Colors.green(warm) * glow * 0.75f; b += Colors.blue(warm) * glow * 0.75f
         // Broad brightening around the Sun in daytime; the tight halo is drawn as a glow.
         val day = smoothstep(-2.0, 8.0, s).toFloat()
-        val halo = (exp(-ang / 40.0)).toFloat() * day
+        val halo = (exp(-ang / 40.0)).toFloat() * day * uncovered
         r += 60 * halo; g += 62 * halo; b += 50 * halo
+        if (eclipseDark > 0f) {
+            val ring = eclipseDark * f.pow(4f) * ECLIPSE_RING
+            r += 235 * ring; g += 150 * ring; b += 92 * ring
+        }
 
         // Moonlight and light pollution at night.
         val night = 1f - smoothstep(-16.0, -6.0, s).toFloat()
         val moon = snap.moon
         if (moon.altitudeDeg > 0) {
-            val mk = (moon.phaseFraction * sin(moon.altitudeDeg.toRad())).toFloat() * night
+            val mk = (moon.phaseFraction * moonLight * sin(moon.altitudeDeg.toRad())).toFloat() * night
             val mAng = Math.toDegrees(acos((h dot moon.hor).coerceIn(-1.0, 1.0)))
             val near = exp(-mAng / 20.0).toFloat()
             r += mk * (10 + 26 * near); g += mk * (16 + 30 * near); b += mk * (30 + 38 * near)
@@ -557,6 +566,7 @@ class SkyRenderer(val data: SkyData) {
     private fun drawSolarSystem(p: Painter, proj: Projection, snap: SkySnapshot, settings: SkySettings, lm: Double, d: Float) {
         // Draw far bodies first so the Moon passes in front of planets and the Sun.
         val order = snap.bodies.sortedByDescending { it.distanceAu }
+        beadK = 0f
         for (b in order) {
             val h = b.hor
             if (settings.ground && h.z < -0.02 && b.def != SolarBody.SUN && b.def != SolarBody.MOON) continue
@@ -570,22 +580,50 @@ class SkyRenderer(val data: SkyData) {
             when (b.def) {
                 SolarBody.SUN -> {
                     val r = max(realR, 9f * d)
+                    // The glare comes from whatever photosphere the Moon leaves uncovered.
+                    val obs = snap.solarObscuration.toFloat()
+                    val glare = (1f - obs).coerceIn(0f, 1f).pow(0.18f)
                     if (settings.atmosphere) {
-                        val day = smoothstep(-4.0, 10.0, snap.sunAltitude).toFloat()
-                        p.glow(x, y, (25.0 * proj.pixelsPerDegree).toFloat(), Colors.argb((150 * day * horizonFade).roundToInt(), 235, 240, 250))
+                        val day = smoothstep(-4.0, 10.0, skyAlt).toFloat()
+                        p.glow(x, y, (25.0 * proj.pixelsPerDegree).toFloat(), Colors.argb((150 * day * horizonFade * glare).roundToInt(), 235, 240, 250))
                     }
-                    p.glow(x, y, r * 9f, Colors.argb((110 * horizonFade).roundToInt(), 255, 236, 190))
-                    p.glow(x, y, r * 2.6f, Colors.argb((200 * horizonFade).roundToInt(), 255, 248, 225))
+                    if (glare > 0.01f) {
+                        val k = sqrt(glare)
+                        p.glow(x, y, r * (1.6f + 7.4f * glare), Colors.argb((110 * horizonFade * k).roundToInt(), 255, 236, 190))
+                        p.glow(x, y, r * (1.2f + 1.4f * glare), Colors.argb((200 * horizonFade * k).roundToInt(), 255, 248, 225))
+                    }
+                    val corona = smoothstep(0.99, 0.9995, obs.toDouble()).toFloat() * max(horizonFade, 0.15f)
+                    if (corona > 0f) drawCorona(p, proj, snap, b, x, y, r, corona)
                     p.circle(x, y, r, Colors.rgb(255, 252, 238), true)
+                    if (obs > 0.9f && obs < 1f) drawLastLight(p, proj, snap, b, x, y, r, obs, horizonFade)
+                    // A disk drawn larger than life (wide views) scales the Moon's offset with it,
+                    // so the two disks overlap as they really do.
+                    sunDrawn = true; sunSX = x; sunSY = y
+                    sunScale = if (realR > 0f) r / realR else 1f
                     addBodyPick(b, x, y, r)
                 }
                 SolarBody.MOON -> {
-                    val r = max(realR, 9f * d)
-                    val sunAngle = screenAngleToward(proj, h, snap.sun.hor)
-                    if (settings.atmosphere) p.glow(x, y, r * 5f, Colors.argb(((70 * b.phaseFraction + 10) * horizonFade).roundToInt(), 200, 215, 240))
-                    if (r * 2 >= 12f && BodySurface.isReady) drawMoonSurface(p, proj, snap, b, x, y, r, sunAngle)
-                    else drawPhaseDisk(p, x, y, r, sunAngle, b.phaseAngleDeg, Colors.rgb(236, 234, 224), Colors.argb(235, 34, 36, 44))
-                    addBodyPick(b, x, y, r)
+                    var mx = x; var my = y
+                    var r = max(realR, 9f * d)
+                    val sun = snap.sun
+                    // In front of the Sun the Moon is a black disk with no glow of its own.
+                    val onSun = snap.sunMoonSeparationDeg < (sun.angularRadiusDeg + b.angularRadiusDeg) * 1.02
+                    if (onSun && sunDrawn && sunScale > 1f) {
+                        mx = sunSX + (x - sunSX) * sunScale; my = sunSY + (y - sunSY) * sunScale
+                        r = max(realR * sunScale, r)
+                    }
+                    val sunAngle = screenAngleToward(proj, h, sun.hor)
+                    if (settings.atmosphere && !onSun) {
+                        val k = moonLight.pow(0.3).toFloat()
+                        p.glow(mx, my, r * 5f, Colors.argb(((70 * b.phaseFraction + 10) * horizonFade * k).roundToInt(), 200, 215, 240))
+                    }
+                    if (r * 2 >= 12f && BodySurface.isReady) drawMoonSurface(p, proj, snap, b, mx, my, r, sunAngle, onSun)
+                    else if (onSun) p.circle(mx, my, r, Colors.rgb(0, 0, 0), true)
+                    else {
+                        val lit = if (moonLight < 0.98) eclipsedMoonColor() else Colors.rgb(236, 234, 224)
+                        drawPhaseDisk(p, mx, my, r, sunAngle, b.phaseAngleDeg, lit, Colors.argb(235, 34, 36, 44))
+                    }
+                    addBodyPick(b, mx, my, r)
                 }
                 else -> drawPlanet(p, proj, snap, b, x, y, realR, lm, d)
             }
@@ -596,6 +634,7 @@ class SkyRenderer(val data: SkyData) {
                     12f * d, Colors.PLANET_LABEL, -1, LabelRequest.PRIO_PLANET, bold = true)
             }
         }
+        drawBead(p)
     }
 
     private fun addBodyPick(b: BodyState, x: Float, y: Float, r: Float) {
@@ -669,20 +708,37 @@ class SkyRenderer(val data: SkyData) {
 
     private val northUp = -Math.PI / 2
 
-    private fun drawMoonSurface(p: Painter, proj: Projection, snap: SkySnapshot, b: BodyState, x: Float, y: Float, r: Float, sunAngle: Double) {
+    private fun drawMoonSurface(p: Painter, proj: Projection, snap: SkySnapshot, b: BodyState, x: Float, y: Float, r: Float, sunAngle: Double, onSun: Boolean) {
         val size = surfaceSize(r, 320)
         val axis = snap.axis(b.def.body)
         val north = poleScreenAngle(proj, b, axis.ra * 15.0, axis.dec) { snap.toHorizontal(it, withAberration = false) }
         val lib = snap.moonLibration
         val sky = lastFrame.skyBrightness
-        val earthshine = ((1 - b.phaseFraction).pow(1.5) * (1 - sky)).toFloat()
-        val darkAlpha = (1f - sky * 0.95f).coerceIn(0f, 1f)
+        // Against the Sun the night side must stay black: no earthshine and no daylight through it.
+        val earthshine = if (onSun) 0f else ((1 - b.phaseFraction).pow(1.5) * (1 - sky)).toFloat()
+        val darkAlpha = if (onSun) 1f else (1f - sky * 0.95f).coerceIn(0f, 1f)
         val sunRel = sunAngle - north + northUp
+        // Earth's shadow, in Moon radii in the image frame (north up), when the Moon is in it.
+        var shX = 0.0; var shY = 0.0; var shU = 0.0; var shP = 0.0; var shGain = 0.0
+        val shadow = if (b.phaseAngleDeg < ECLIPSE_PHASE_DEG) snap.lunarShadow else null
+        if (shadow != null && shadow.active) {
+            val m = shadow.moonRadiusDeg
+            val phi = tangentScreenAngle(proj, snap, b, shadow.towardShadow) - north + northUp
+            val dist = shadow.separationDeg / m
+            shX = dist * cos(phi); shY = dist * sin(phi)
+            shU = shadow.umbraRadiusDeg / m; shP = shadow.penumbraRadiusDeg / m
+            // The eye adapts to a fully eclipsed Moon; next to a sunlit part the umbra looks much darker.
+            val outside = ((shadow.separationDeg + m - shadow.umbraRadiusDeg) / (2 * m)).coerceIn(0.0, 1.0)
+            shGain = 1.0 - 0.72 * smoothstep(0.0, 0.3, outside)
+        }
         val key = surfaceKey(size.toLong(), quant(sunRel, 0.01), quant(b.phaseAngleDeg, 0.25),
-            quant(lib.elat, 0.1), quant(lib.elon, 0.1), quant(earthshine.toDouble(), 0.02), quant(darkAlpha.toDouble(), 0.05))
+            quant(lib.elat, 0.1), quant(lib.elon, 0.1), quant(earthshine.toDouble(), 0.02), quant(darkAlpha.toDouble(), 0.05),
+            quant(shX, 0.005), quant(shY, 0.005), quant(shU, 0.005), quant(shP, 0.005), quant(shGain, 0.02))
         val c = cachedSurface(b.def, size, key) { out ->
-            BodySurface.renderMoon(size, BodySurface.sunDirection(sunRel, b.phaseAngleDeg), lib.elat, lib.elon, northUp,
+            val px = BodySurface.renderMoon(size, BodySurface.sunDirection(sunRel, b.phaseAngleDeg), lib.elat, lib.elon, northUp,
                 earthshine, darkAlpha, out)
+            if (shP > 0.0) BodySurface.shadeLunarEclipse(px, size, shX, shY, shU, shP, shGain)
+            px
         }
         p.image(c.pixels, size, x, y, r * 2f, Math.toDegrees(north - northUp).toFloat(), b.def.ordinal, c.version)
     }
@@ -777,6 +833,145 @@ class SkyRenderer(val data: SkyData) {
     private var abZ = 0.0
 
     /** Screen angle (radians) from body [h] toward [target], both horizontal unit vectors. */
+    /** Screen angle of the J2000 tangent direction [t] at body [b] (topocentric), radians. */
+    private fun tangentScreenAngle(proj: Projection, snap: SkySnapshot, b: BodyState, t: Vec3): Double {
+        val h0 = b.hor
+        val h1 = snap.toHorizontal((b.eqj + t * 0.002).normalized(), withAberration = false)
+        if (!proj.projectHor(h0.x, h0.y, h0.z)) return 0.0
+        val x0 = proj.sx; val y0 = proj.sy
+        if (!proj.projectHor(h1.x, h1.y, h1.z)) return 0.0
+        return atan2(proj.sy - y0, proj.sx - x0)
+    }
+
+    // ------------------------------------------------------------------ eclipses
+
+    /** Sun altitude the sky is lit as if from, after a solar eclipse dims the Sun. */
+    private var skyAlt = 0.0
+    /** 0 normally, rising to 1 at totality: the Sun's own glow gives way to light from the horizon. */
+    private var eclipseDark = 0f
+    /** The Moon's brightness as a fraction of normal; below 1 during a lunar eclipse. */
+    private var moonLight = 1.0
+    private var sunDrawn = false
+    private var sunSX = 0f
+    private var sunSY = 0f
+    private var sunScale = 1f
+
+    private fun updateEclipseState(snap: SkySnapshot) {
+        val alt = snap.sunAltitude
+        val obs = snap.solarObscuration
+        skyAlt = if (obs > 0.0) eclipsedSkyAltitude(alt, obs) else alt
+        eclipseDark = (smoothstep(0.9, 1.0, obs) * smoothstep(-6.0, 0.0, alt)).toFloat()
+        moonLight = if (snap.moon.phaseAngleDeg < ECLIPSE_PHASE_DEG) snap.lunarShadow.moonLightFactor else 1.0
+        sunDrawn = false
+    }
+
+    /**
+     * The sky's brightness falls with the uncovered part of the Sun. Zenith luminance against Sun
+     * altitude ([SKY_LOG_LUM]) turns that drop into the altitude of an uneclipsed Sun that would
+     * light the sky as dimly, which drives the sky colours, the landscape and the faintest stars.
+     */
+    private fun eclipsedSkyAltitude(alt: Double, obscuration: Double): Double {
+        // Light scattered in from outside the shadow and the corona keep totality near deep civil twilight.
+        val remaining = max(1.0 - obscuration, 3e-4)
+        val lum = tableInterp(SKY_ALTS, SKY_LOG_LUM, alt) + log10(remaining)
+        return min(alt, tableInterp(SKY_LOG_LUM, SKY_ALTS, lum))
+    }
+
+    private fun tableInterp(xs: DoubleArray, ys: DoubleArray, x: Double): Double {
+        if (x <= xs[0]) return ys[0]
+        for (i in 0 until xs.size - 1) {
+            if (x <= xs[i + 1]) return ys[i] + (ys[i + 1] - ys[i]) * (x - xs[i]) / (xs[i + 1] - xs[i])
+        }
+        return ys[ys.size - 1]
+    }
+
+    /** Average colour of an eclipsed Moon for the small fallback disk. */
+    private fun eclipsedMoonColor(): Int {
+        val k = moonLight.coerceIn(0.0, 1.0)
+        // Perceived brightness: totality keeps a dim copper colour, a partial eclipse stays grey.
+        val v = k.pow(1 / 2.2)
+        val red = Colors.rgb(120, 52, 30)
+        return Colors.mix(red, Colors.rgb(236, 234, 224), v.toFloat())
+    }
+
+    /**
+     * The solar corona during totality: a bright inner ring fading outward with helmet streamers
+     * near the solar equator and fine plumes over the poles. A fixed pattern, so it does not
+     * flicker, oriented by the Sun's rotation axis. [r] is the Sun's radius on screen.
+     */
+    private fun drawCorona(p: Painter, proj: Projection, snap: SkySnapshot, b: BodyState, x: Float, y: Float, r: Float, strength: Float) {
+        val axis = snap.axis(b.def.body)
+        val north = poleScreenAngle(proj, b, axis.ra * 15.0, axis.dec) { snap.toHorizontal(it, withAberration = false) }
+        // Wide outer glow first, under the structured part.
+        p.glow(x, y, r * 7f, Colors.argb((46 * strength).roundToInt(), 214, 224, 255))
+        val us = CORONA_U
+        val nA = CORONA_ANGLES
+        val op = CORONA_OPACITY
+        val cn = cos(north).toFloat(); val sn = sin(north).toFloat()
+        beginTriangles()
+        for (j in 0 until us.size - 1) {
+            val r0 = r * (1f + us[j]); val r1 = r * (1f + us[j + 1])
+            for (i in 0 until nA) {
+                val i2 = (i + 1) % nA
+                val c00 = coronaColor(op[j * nA + i], j, strength); val c10 = coronaColor(op[j * nA + i2], j, strength)
+                val c01 = coronaColor(op[(j + 1) * nA + i], j + 1, strength); val c11 = coronaColor(op[(j + 1) * nA + i2], j + 1, strength)
+                if ((c00 or c10 or c01 or c11) ushr 24 == 0) continue
+                // Unit vectors of the two column edges, turned so 0 points to solar north.
+                val ca0 = CORONA_COS[i] * cn - CORONA_SIN[i] * sn; val sa0 = CORONA_SIN[i] * cn + CORONA_COS[i] * sn
+                val ca1 = CORONA_COS[i2] * cn - CORONA_SIN[i2] * sn; val sa1 = CORONA_SIN[i2] * cn + CORONA_COS[i2] * sn
+                val x00 = x + r0 * ca0; val y00 = y + r0 * sa0
+                val x10 = x + r0 * ca1; val y10 = y + r0 * sa1
+                val x01 = x + r1 * ca0; val y01 = y + r1 * sa0
+                val x11 = x + r1 * ca1; val y11 = y + r1 * sa1
+                addTri(x00, y00, c00, x10, y10, c10, x11, y11, c11)
+                addTri(x00, y00, c00, x11, y11, c11, x01, y01, c01)
+            }
+        }
+        flushTriangles(p)
+        // A few prominences, pink, just reaching past the Moon's limb when zoomed in.
+        if (r > 30f) {
+            for (k in PROMINENCES.indices step 3) {
+                val a = north + Math.toRadians(PROMINENCES[k].toDouble())
+                val rho = r * (1f + PROMINENCES[k + 1])
+                p.glow(x + rho * cos(a).toFloat(), y + rho * sin(a).toFloat(), r * PROMINENCES[k + 2],
+                    Colors.argb((235 * strength).roundToInt(), 255, 96, 128))
+            }
+        }
+    }
+
+    /**
+     * The last sliver of the Sun just before or after totality, which the eye sees as a dazzling
+     * point on the limb (the "diamond ring"). Skipped during the annular phase, when the ring of
+     * photosphere shows on its own.
+     */
+    private fun drawLastLight(p: Painter, proj: Projection, snap: SkySnapshot, b: BodyState, x: Float, y: Float, r: Float, obs: Float, fade: Float) {
+        val moon = snap.moon
+        if (snap.sunMoonSeparationDeg <= abs(b.angularRadiusDeg - moon.angularRadiusDeg)) return
+        val a = screenAngleToward(proj, b.hor, moon.hor) + Math.PI
+        val k = smoothstepF(0.9f, 0.975f, obs) * fade
+        if (k <= 0f) return
+        // Drawn after the Moon (see drawSolarSystem), since its glare spills over the dark limb.
+        beadX = x + r * cos(a).toFloat(); beadY = y + r * sin(a).toFloat(); beadR = r; beadK = k
+    }
+
+    private var beadX = 0f
+    private var beadY = 0f
+    private var beadR = 0f
+    private var beadK = 0f
+
+    private fun drawBead(p: Painter) {
+        if (beadK <= 0f) return
+        p.glow(beadX, beadY, beadR * 0.65f, Colors.argb((170 * beadK).roundToInt(), 255, 250, 236))
+        p.glow(beadX, beadY, beadR * 0.28f, Colors.argb((255 * beadK).roundToInt(), 255, 255, 250))
+        beadK = 0f
+    }
+
+    /** ARGB corona colour for a mesh node of opacity [opacity] in ring [j]. */
+    private fun coronaColor(opacity: Float, j: Int, strength: Float): Int {
+        val alpha = (opacity * strength * 255f).roundToInt().coerceIn(0, 255)
+        return if (alpha == 0) 0 else (alpha shl 24) or CORONA_RGB[j]
+    }
+
     private fun screenAngleToward(proj: Projection, h: Vec3, target: Vec3): Double {
         if (!proj.projectHor(h.x, h.y, h.z)) return 0.0
         val x0 = proj.sx; val y0 = proj.sy
@@ -1013,7 +1208,7 @@ class SkyRenderer(val data: SkyData) {
     private fun frac(v: Double) = v - kotlin.math.floor(v)
 
     private fun drawGround(p: Painter, proj: Projection, snap: SkySnapshot, settings: SkySettings, d: Float) {
-        val s = snap.sunAltitude
+        val s = skyAlt
         val light = if (settings.atmosphere) smoothstep(-14.0, 8.0, s).toFloat() else 0.2f
         val farColor = Colors.mix(Colors.rgb(22, 27, 34), Colors.rgb(96, 112, 108), light)
         val midColor = Colors.mix(Colors.rgb(10, 13, 15), Colors.rgb(52, 68, 50), light)
@@ -1211,6 +1406,94 @@ class SkyRenderer(val data: SkyData) {
             return t * t * (3 - 2 * t)
         }
         private val NIGHT_BLACK = Colors.rgb(2, 3, 8)
+
+        /** The Moon must be within this phase angle of full for a lunar eclipse to be possible. */
+        private const val ECLIPSE_PHASE_DEG = 3.0
+
+        /** Strength of the sunset-coloured band all round the horizon during totality. */
+        private const val ECLIPSE_RING = 0.42f
+
+        /** Sun altitude (degrees) against the log10 of the clear-sky zenith luminance (cd/m2). */
+        private val SKY_ALTS = doubleArrayOf(-90.0, -18.0, -15.0, -12.0, -9.0, -6.0, -3.0, 0.0, 5.0, 10.0, 20.0, 40.0, 60.0, 90.0)
+        private val SKY_LOG_LUM = doubleArrayOf(-3.7, -3.6, -3.0, -2.0, -0.9, 0.3, 1.4, 2.3, 3.0, 3.4, 3.7, 3.95, 4.05, 4.1)
+
+        /** Corona mesh: heights above the limb in solar radii, and angular steps. */
+        private val CORONA_U = floatArrayOf(0f, 0.02f, 0.05f, 0.1f, 0.17f, 0.27f, 0.4f, 0.6f, 0.85f, 1.2f, 1.7f, 2.4f, 3.3f, 4.5f)
+        private const val CORONA_ANGLES = 144
+        private const val CORONA_STEP = 2 * Math.PI / CORONA_ANGLES
+
+        /**
+         * Helmet streamers as (angle from solar north in degrees, e-folding length in solar radii,
+         * angular half-width at the limb in degrees, strength). Fixed, so the corona is the same
+         * each time and does not flicker.
+         */
+        private val STREAMERS = floatArrayOf(
+            60f, 0.9f, 22f, 0.26f,
+            93f, 1.5f, 26f, 0.36f,
+            122f, 0.8f, 16f, 0.20f,
+            238f, 1.1f, 24f, 0.30f,
+            270f, 1.6f, 28f, 0.34f,
+            300f, 0.8f, 18f, 0.22f,
+            150f, 0.5f, 12f, 0.12f,
+            207f, 0.6f, 14f, 0.14f,
+        )
+
+        private val CORONA_COS = FloatArray(CORONA_ANGLES) { cos(it * CORONA_STEP).toFloat() }
+        private val CORONA_SIN = FloatArray(CORONA_ANGLES) { sin(it * CORONA_STEP).toFloat() }
+
+        /** Pearly white near the limb, slightly cooler outward (RGB per ring of the mesh). */
+        private val CORONA_RGB = IntArray(CORONA_U.size) {
+            val t = (CORONA_U[it] / 2.5f).coerceIn(0f, 1f)
+            Colors.rgb((255 - 30 * t).roundToInt(), (250 - 18 * t).roundToInt(), (242 + 13 * t).roundToInt()) and 0xFFFFFF
+        }
+
+        /** Corona opacity at each mesh node (ring-major), built once. */
+        private val CORONA_OPACITY: FloatArray by lazy {
+            FloatArray(CORONA_U.size * CORONA_ANGLES) { n -> coronaOpacity(n % CORONA_ANGLES, CORONA_U[n / CORONA_ANGLES]) }
+        }
+
+        /** Opacity of the corona at column [i] (from solar north) and height [u] above the limb in solar radii. */
+        private fun coronaOpacity(i: Int, u: Float): Float {
+            // Radial fall-off: a thin bright K-corona ring and a wider, fainter halo.
+            val base = 0.95f * exp(-u / 0.08f) + 0.5f * exp(-u / 0.35f) + 0.16f * exp(-u / 1.2f)
+            // Helmet streamers: broad at the base, narrowing outward into long rays.
+            var streak = 0f
+            val ang = i * 360f / CORONA_ANGLES
+            for (k in STREAMERS.indices step 4) {
+                var da = abs(ang - STREAMERS[k]); if (da > 180f) da = 360f - da
+                val w = STREAMERS[k + 2] / (1f + 0.45f * u)
+                val across = exp(-(da / w) * (da / w))
+                streak += STREAMERS[k + 3] * across * exp(-u / STREAMERS[k + 1])
+            }
+            // Polar plumes: short fine rays within 30 degrees of either pole.
+            val polar = CORONA_POLAR[i] * exp(-u / 0.35f)
+            // The mesh ends 4.5 radii out; fade to nothing before that edge.
+            val edge = 1f - smoothstepF(2.6f, 4.5f, u)
+            return base * (0.55f + 0.45f * CORONA_EQUATOR[i]) + streak * smoothstepF(0f, 0.05f, u) * edge + polar
+        }
+
+        /** 1 at the solar equator and 0 at the poles: the inner corona is flatter near solar minimum. */
+        private val CORONA_EQUATOR = FloatArray(CORONA_ANGLES) {
+            val a = Math.toRadians(it * 360.0 / CORONA_ANGLES)
+            abs(sin(a)).toFloat()
+        }
+
+        /** Fine polar plumes: comb-like rays within about 30 degrees of each pole. */
+        private val CORONA_POLAR = FloatArray(CORONA_ANGLES) {
+            val deg = it * 360.0 / CORONA_ANGLES
+            val fromPole = min(abs(((deg + 180.0) % 360.0) - 180.0), abs(deg - 180.0))
+            val envelope = exp(-(fromPole / 22.0).pow(2.0))
+            val comb = 0.5 + 0.5 * cos(Math.toRadians(deg) * 26.0 + 0.7 * sin(Math.toRadians(deg) * 7.0))
+            (0.16 * envelope * comb * comb).toFloat()
+        }
+
+        /** Prominences as (angle from solar north in degrees, height above the limb, size), in solar radii. */
+        private val PROMINENCES = floatArrayOf(
+            74f, 0.055f, 0.05f,
+            201f, 0.05f, 0.042f,
+            283f, 0.06f, 0.04f,
+            12f, 0.045f, 0.036f,
+        )
 
         /** Naked-eye limiting magnitude for Bortle classes 1..9. */
         private val BORTLE_LM = doubleArrayOf(7.6, 7.1, 6.6, 6.2, 5.8, 5.3, 4.8, 4.3, 4.0)

@@ -177,6 +177,22 @@ class SkySnapshot(val utcMillis: Long, val location: GeoLocation) {
         Vec3(s.vx / c, s.vy / c, s.vz / c)
     }
 
+    /** The Moon's place in the Earth's shadow (geocentric), for drawing lunar eclipses. */
+    val lunarShadow: LunarShadow by lazy { LunarShadow.compute(time) }
+
+    /** Angle between the topocentric centres of the Sun and the Moon, in degrees. */
+    val sunMoonSeparationDeg: Double by lazy {
+        Math.toDegrees(kotlin.math.acos((sun.eqj dot moon.eqj).coerceIn(-1.0, 1.0)))
+    }
+
+    /**
+     * Fraction of the Sun's disk area hidden by the Moon for this observer: 0 outside a solar
+     * eclipse, 1 during totality.
+     */
+    val solarObscuration: Double by lazy {
+        diskObscuration(sunMoonSeparationDeg, sun.angularRadiusDeg, moon.angularRadiusDeg)
+    }
+
     /** Moon libration (sub-observer selenographic latitude and longitude). */
     val moonLibration by lazy { io.github.cosinekitty.astronomy.libration(time) }
 

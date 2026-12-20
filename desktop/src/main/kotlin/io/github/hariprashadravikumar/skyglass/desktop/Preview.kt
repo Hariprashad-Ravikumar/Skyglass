@@ -35,7 +35,7 @@ private fun SkySettings.clean() {
 
 /**
  * Renders a few fixed scenes to PNG files with the same engine the phone uses.
- * Run with: gradle :desktop:run --args="preview-out"
+ * Run with: gradle :desktop:run --args="preview-out" (add a scene-name prefix to render only those)
  */
 fun main(args: Array<String>) {
     val out = File(args.getOrElse(0) { "preview-out" }).apply { mkdirs() }
@@ -45,6 +45,7 @@ fun main(args: Array<String>) {
     io.github.hariprashadravikumar.skyglass.core.render.BodySurface.warmUp()
     val renderer = SkyRenderer(data)
     val sanJose = GeoLocation(37.3382, -121.8863, 25.0, "San Jose")
+    val spain = GeoLocation(41.2, -2.0, 1000.0, "Central line, Spain")
 
     data class Scene(val name: String, val time: String, val az: Double, val alt: Double, val fov: Double,
                      val loc: GeoLocation = sanJose, val setup: SkySettings.() -> Unit = {})
@@ -68,6 +69,19 @@ fun main(args: Array<String>) {
         Scene("clean-suburb", "2026-12-10T08:00:00Z", 180.0, 40.0, 70.0) { bortle = 6; clean() },
         Scene("jupiter-wide", "2026-12-20T12:00:00Z", 0.0, 0.0, 60.0) { bortle = 3; clean() },
         Scene("clean-twinkle-low", "2026-12-10T08:00:00Z", 120.0, 12.0, 70.0) { bortle = 2; clean(); twinkle = true },
+        // Total lunar eclipse of 3 March 2026: greatest eclipse 11:33:40 UTC, totality from about
+        // 11:04 to 12:03. The partial scene is 40 minutes before totality.
+        Scene("lunar-total-zoom", "2026-03-03T11:33:40Z", 0.0, 0.0, 1.5) { clean() },
+        Scene("lunar-total-wide", "2026-03-03T11:33:40Z", 0.0, 0.0, 60.0) { bortle = 3; clean(); planetLabels = true },
+        Scene("lunar-partial-zoom", "2026-03-03T10:24:00Z", 0.0, 0.0, 1.5) { clean() },
+        Scene("lunar-penumbral-zoom", "2026-03-03T09:55:00Z", 0.0, 0.0, 1.5) { clean() },
+        // Total solar eclipse of 12 August 2026 from the central line near Medinaceli, Spain
+        // (local maximum 18:30:36 UTC, 1 min 45 s of totality, Sun 6.6 degrees up).
+        Scene("solar-total-zoom", "2026-08-12T18:30:36Z", 0.0, 0.0, 3.0, spain) { clean() },
+        Scene("solar-total-wide", "2026-08-12T18:30:36Z", 0.0, 0.0, 90.0, spain) { clean(); planetLabels = true; cardinalPoints = true },
+        Scene("solar-partial-zoom", "2026-08-12T18:05:00Z", 0.0, 0.0, 3.0, spain) { clean() },
+        Scene("solar-partial-wide", "2026-08-12T18:29:00Z", 0.0, 0.0, 90.0, spain) { clean() },
+        Scene("solar-diamond-zoom", "2026-08-12T18:29:38Z", 0.0, 0.0, 3.0, spain) { clean() },
     )
     val warm = System.getProperty("skyglass.warm", "5").toInt()
     // JIT warm-up so the timings below reflect steady-state frames.
@@ -77,7 +91,10 @@ fun main(args: Array<String>) {
         val cam0 = Camera(fovDeg = s0.fov).apply { lookAt(s0.az, s0.alt) }
         repeat(15) { renderer.render(Java2DPainter(540, 1170, 1f), snap0, cam0, SkySettings(), null) }
     }
+    // An optional second argument renders only the scenes whose names start with it.
+    val only = args.getOrNull(1)
     for (s in scenes) {
+        if (only != null && !s.name.startsWith(only)) continue
         val p = Java2DPainter(1080 / 2, 2340 / 2, 1.0f)
         val snap = SkySnapshot(Instant.parse(s.time).toEpochMilli(), s.loc)
         val cam = Camera(fovDeg = s.fov)
@@ -92,9 +109,15 @@ fun main(args: Array<String>) {
                 val h = snap.bodies.first { it.def == body }.hor
                 cam.lookAt(io.github.hariprashadravikumar.skyglass.core.astro.horizontalAzimuth(h), Math.toDegrees(Math.asin(h.z)))
             }
-            "moon-zoom" -> {
+            "moon-zoom", "lunar-total-zoom", "lunar-total-wide", "lunar-partial-zoom", "lunar-penumbral-zoom" -> {
                 val h = snap.moon.hor
                 cam.lookAt(io.github.hariprashadravikumar.skyglass.core.astro.horizontalAzimuth(h), Math.toDegrees(Math.asin(h.z)))
+            }
+            "solar-total-zoom", "solar-total-wide", "solar-partial-zoom", "solar-partial-wide", "solar-diamond-zoom" -> {
+                val h = snap.sun.hor
+                // The wide view keeps the landscape in the lower part of the frame.
+                val lift = if (s.fov > 30) 20.0 else 0.0
+                cam.lookAt(io.github.hariprashadravikumar.skyglass.core.astro.horizontalAzimuth(h), Math.toDegrees(Math.asin(h.z)) + lift)
             }
             else -> cam.lookAt(s.az, s.alt)
         }
@@ -115,6 +138,6 @@ fun main(args: Array<String>) {
             val t = System.nanoTime(); renderer.render(q, snap, cam, settings, null); (System.nanoTime() - t) / 1e6
         }.sorted().let { it[it.size / 2] }
         println("${s.name}: first ${"%.1f".format(ms)} ms, warm median ${"%.1f".format(med)} ms, engine ${"%.2f".format(engine)} ms, sun alt ${"%.1f".format(snap.sunAltitude)}, " +
-            "moon alt ${"%.1f".format(snap.moon.altitudeDeg)}, lm ${"%.2f".format(renderer.lastFrame.limitingMagnitude)}")
+            "moon alt ${"%.1f".format(snap.moon.altitudeDeg)}, sun covered ${"%.4f".format(snap.solarObscuration)}, lm ${"%.2f".format(renderer.lastFrame.limitingMagnitude)}")
     }
 }
