@@ -228,7 +228,8 @@ class SkyController(private val context: Context) {
             .putBoolean("s_card", s.cardinalPoints).putBoolean("s_azgrid", s.altAzGrid).putBoolean("s_eqgrid", s.equatorialGrid)
             .putBoolean("s_ecl", s.ecliptic).putBoolean("s_equator", s.celestialEquator).putBoolean("s_merid", s.meridian)
             .putBoolean("s_planetlabels", s.planetLabels).putFloat("s_starscale", s.starScale).putInt("s_bortle", s.bortle)
-            .putFloat("s_magboost", s.magnitudeBoost)
+            .putFloat("s_magboost", s.magnitudeBoost).putString("s_landscape", s.landscape.name)
+            .putBoolean("s_dsoimages", s.deepSkyImages)
             .apply()
     }
 
@@ -253,6 +254,9 @@ class SkyController(private val context: Context) {
         s.starScale = prefs.getFloat("s_starscale", s.starScale)
         s.bortle = prefs.getInt("s_bortle", s.bortle)
         s.magnitudeBoost = prefs.getFloat("s_magboost", s.magnitudeBoost)
+        s.landscape = runCatching { io.github.hariprashadravikumar.skyglass.core.render.Landscape.valueOf(prefs.getString("s_landscape", s.landscape.name)!!) }
+            .getOrDefault(s.landscape)
+        s.deepSkyImages = prefs.getBoolean("s_dsoimages", s.deepSkyImages)
     }
 
     fun saveCamera() {

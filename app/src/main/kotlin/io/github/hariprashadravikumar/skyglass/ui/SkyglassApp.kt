@@ -518,6 +518,7 @@ private fun LayersSheet(c: SkyController, onShare: () -> Unit, onAbout: () -> Un
         Toggle("Planet names", s.planetLabels) { c.updateSettings { planetLabels = it } }
         Toggle("Deep sky objects", s.deepSky) { c.updateSettings { deepSky = it } }
         Toggle("Deep sky names", s.deepSkyLabels) { c.updateSettings { deepSkyLabels = it } }
+        Toggle("Deep sky pictures", s.deepSkyImages) { c.updateSettings { deepSkyImages = it } }
         Toggle("Milky Way", s.milkyWay) { c.updateSettings { milkyWay = it } }
         SectionLabel("Lines and grids")
         Toggle("Azimuth grid", s.altAzGrid) { c.updateSettings { altAzGrid = it } }
@@ -527,6 +528,19 @@ private fun LayersSheet(c: SkyController, onShare: () -> Unit, onAbout: () -> Un
         Toggle("Meridian", s.meridian) { c.updateSettings { meridian = it } }
         FovSection(c)
         SectionLabel("Landscape")
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (kind in io.github.hariprashadravikumar.skyglass.core.render.Landscape.entries) {
+                FilterChip(
+                    selected = s.landscape == kind,
+                    onClick = { c.updateSettings { landscape = kind; ground = true } },
+                    label = { Text(kind.label) },
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = Accent.copy(alpha = 0.22f),
+                        selectedLabelColor = Accent,
+                    ),
+                )
+            }
+        }
         Toggle("Atmosphere", s.atmosphere) { c.updateSettings { atmosphere = it } }
         Toggle("Ground", s.ground) { c.updateSettings { ground = it } }
         Toggle("Compass points", s.cardinalPoints) { c.updateSettings { cardinalPoints = it } }
@@ -585,6 +599,7 @@ private fun SkySettings.resetTo(d: SkySettings) {
     cardinalPoints = d.cardinalPoints; altAzGrid = d.altAzGrid; equatorialGrid = d.equatorialGrid
     ecliptic = d.ecliptic; celestialEquator = d.celestialEquator; meridian = d.meridian
     planetLabels = d.planetLabels; starScale = d.starScale; bortle = d.bortle; magnitudeBoost = d.magnitudeBoost
+    landscape = d.landscape; deepSkyImages = d.deepSkyImages; twinkle = d.twinkle
 }
 
 private fun bortleName(b: Int) = when (b) {
