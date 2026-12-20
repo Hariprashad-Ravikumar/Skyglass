@@ -22,6 +22,8 @@ import java.io.FileOutputStream
 /** Saves the current sky view as a picture and opens the share sheet. */
 object ShareSky {
     private const val DIR = "shared"
+    /** Shared pictures kept on disk, the new one included. */
+    private const val KEEP = 3
 
     /** Call from the main thread; the picture is drawn there and saved in the background. */
     suspend fun share(context: Context, view: SkyView, c: SkyController) {
@@ -35,8 +37,8 @@ object ShareSky {
         val file = withContext(Dispatchers.IO) {
             runCatching {
                 val dir = File(context.cacheDir, DIR).apply { mkdirs() }
-                // Keep only the newest picture around.
-                dir.listFiles()?.forEach { it.delete() }
+                // Keep the last few pictures: the app a picture went to may still be reading it.
+                dir.listFiles()?.sortedByDescending { it.lastModified() }?.drop(KEEP - 1)?.forEach { it.delete() }
                 val f = File(dir, "skyglass-${System.currentTimeMillis()}.png")
                 FileOutputStream(f).use { out -> bmp.compress(Bitmap.CompressFormat.PNG, 100, out) }
                 f

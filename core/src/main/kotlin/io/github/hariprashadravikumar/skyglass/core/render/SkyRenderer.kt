@@ -166,6 +166,8 @@ class SkyRenderer(val data: SkyData) {
         val d = p.density
         sceneryKind = if (settings.hidesBelowHorizon) settings.landscape else null
         sceneryMaxSin = sceneryKind?.let { sin(Terrain.maxHeight(it).toRad()) } ?: -1.0
+        // Zoomed in, the landscape is drawn from the exact silhouette, finer than the table.
+        sceneryExact = proj.fovDeg < 10.0
         updateEclipseState(snap)
         // The sky, the ground and the faintest stars follow the Sun's light, which a solar eclipse dims.
         val sunAlt = skyAlt
@@ -614,7 +616,7 @@ class SkyRenderer(val data: SkyData) {
                     // so the two disks overlap as they really do.
                     sunDrawn = true; sunSX = x; sunSY = y
                     sunScale = if (realR > 0f) r / realR else 1f
-                    addBodyPick(b, x, y, r)
+                    if (!hidden) addBodyPick(b, x, y, r)
                 }
                 SolarBody.MOON -> {
                     var mx = x; var my = y
@@ -637,7 +639,7 @@ class SkyRenderer(val data: SkyData) {
                         val lit = if (moonLight < 0.98) eclipsedMoonColor() else Colors.rgb(236, 234, 224)
                         drawPhaseDisk(p, mx, my, r, sunAngle, b.phaseAngleDeg, lit, Colors.argb(235, 34, 36, 44))
                     }
-                    addBodyPick(b, mx, my, r)
+                    if (!hidden) addBodyPick(b, mx, my, r)
                 }
                 else -> drawPlanet(p, proj, snap, b, x, y, realR, lm, d)
             }
@@ -716,11 +718,18 @@ class SkyRenderer(val data: SkyData) {
         if (c.key == key && c.size == size) return c
         if (c.pixels.size < size * size) c.pixels = IntArray(size * size)
         c.pixels = render(c.pixels)
-        c.key = key; c.size = size; c.version++
+        c.key = key; c.size = size; c.version = nextImageVersion()
         return c
     }
 
     private val northUp = -Math.PI / 2
+
+    /**
+     * One counter for every image this renderer hands out (Moon, planets, deep sky), so a
+     * version is never reused: a painter that kept an old copy in a slot always re-uploads.
+     */
+    private var imageVersion = 0
+    private fun nextImageVersion(): Int = ++imageVersion
 
     private fun drawMoonSurface(p: Painter, proj: Projection, snap: SkySnapshot, b: BodyState, x: Float, y: Float, r: Float, sunAngle: Double, onSun: Boolean) {
         val size = surfaceSize(r, 320)
@@ -874,7 +883,8 @@ class SkyRenderer(val data: SkyData) {
         val alt = snap.sunAltitude
         val obs = snap.solarObscuration
         skyAlt = if (obs > 0.0) eclipsedSkyAltitude(alt, obs) else alt
-        eclipseDark = (smoothstep(0.9, 1.0, obs) * smoothstep(-6.0, 0.0, alt)).toFloat()
+        // Only the last fraction of a percent: at 99% the sky is still bright twilight blue.
+        eclipseDark = (smoothstep(0.995, 1.0, obs) * smoothstep(-6.0, 0.0, alt)).toFloat()
         moonLight = if (snap.moon.phaseAngleDeg < ECLIPSE_PHASE_DEG) snap.lunarShadow.moonLightFactor else 1.0
         sunDrawn = false
     }
@@ -1029,7 +1039,8 @@ class SkyRenderer(val data: SkyData) {
     private var frameZoomGain = 0.0
     private var frameNumber = 0L
     private val dsoImages = HashMap<Int, DsoImage>()
-    private var bigRenderDone = false
+    /** Pixels of deep sky pictures still allowed to be rendered this frame. */
+    private var lookPixelBudget = 0
     private val dsoStars = HashMap<Int, ClusterStars?>()
     private var clusterXY = arrayOfNulls<FloatArray>(CL_BUCKETS)
     private val clusterCount = IntArray(CL_BUCKETS)
@@ -1059,15 +1070,24 @@ class SkyRenderer(val data: SkyData) {
         val minLook = max(10f, 6f * d)
         val starDiam = 2f * CORE_R0 * settings.starScale * d * (if (fov < 60.0) (1.0 + 0.35 * kotlin.math.log2(60.0 / fov)).coerceAtMost(2.3).toFloat() else 1f)
         for (k in 0 until CL_BUCKETS) clusterCount[k] = 0
-        bigRenderDone = false
+        lookPixelBudget = LOOK_PIXEL_BUDGET
         val dsos = data.dsos
         for (idx in dsos.indices) {
             val o = dsos[idx]
             val visible = o.mag <= dsoLimit || (o.messier != null && fov < 140 && o.mag <= lm + 1.5)
             if (!visible) continue
             val h = snap.toHorizontal(o.vector)
-            if (settings.hidesBelowHorizon && h.z < -0.01) continue
-            if (h.z < sceneryMaxSin && behindScenery(h.x, h.y, h.z)) continue
+            // The symbol, label and tap target go with the centre. A large picture's top can
+            // still clear the skyline: keep it while any of it can, and let the ground drawn
+            // afterwards cover the rest, so big objects sink behind the scenery instead of popping out.
+            val centreHidden = (settings.hidesBelowHorizon && h.z < -0.01) || (h.z < sceneryMaxSin && behindScenery(h.x, h.y, h.z))
+            if (centreHidden) {
+                if (!looks) continue
+                val reach = DeepSkyLook.majorArcmin(o) / 120.0 * DeepSkyLook.extent(DeepSkyLook.kindOf(o))
+                val top = Math.toDegrees(asin(h.z.coerceIn(-1.0, 1.0))) + reach
+                if (settings.hidesBelowHorizon && top < HORIZON_CUT_DEG) continue
+                if (behindScenery(top, Math.toDegrees(atan2(-h.y, h.x)))) continue
+            }
             if (!proj.projectHor(h.x, h.y, h.z) || proj.depth < proj.cosLimit) continue
             val x = proj.sx.toFloat(); val y = proj.sy.toFloat()
             val ppd = proj.pixelsPerDegree
@@ -1092,6 +1112,7 @@ class SkyRenderer(val data: SkyData) {
                     if (o.type == DsoType.OPEN_CLUSTER) lookStrength = max(lookStrength, sizeFade * smoothstepF(4f, 25f, shown.toFloat()))
                 }
             }
+            if (centreHidden) continue
 
             // ---- the symbol, faded once the object itself shows
             val sym = 1f - 0.72f * lookStrength * smoothstepF(minLook * 1.2f, minLook * 4f, lookPx)
@@ -1131,7 +1152,7 @@ class SkyRenderer(val data: SkyData) {
             }
         }
         flushClusterStars(p)
-        evictLooks()
+        evictLooks(p)
     }
 
     private fun faded(alpha: Int, k: Float) = (alpha * k).roundToInt()
@@ -1152,12 +1173,19 @@ class SkyRenderer(val data: SkyData) {
             dsoImages[idx] = it
         }
         if (c.res != res) {
-            // Large renders cost a few milliseconds: allow one per frame and draw the old
-            // resolution, or a small first version, until its turn comes.
-            if (res <= LOOK_CHEAP_RES || !bigRenderDone) {
-                if (res > LOOK_CHEAP_RES) bigRenderDone = true
+            // Renders cost time in proportion to their pixels, and a pinch can ask for many at
+            // once: spend at most a fixed number of pixels a frame, drawing the previous picture
+            // scaled until its turn comes. A new object gets the largest first version that fits,
+            // or the smallest, so it never waits to appear.
+            val cost = res * res
+            if (cost <= lookPixelBudget) {
                 DeepSkyLook.render(c, res)
-            } else if (c.res == 0) DeepSkyLook.render(c, LOOK_CHEAP_RES)
+                lookPixelBudget -= cost
+            } else if (c.res == 0) {
+                val first = LOOK_RES.lastOrNull { it <= res && it * it <= lookPixelBudget } ?: LOOK_RES[0]
+                DeepSkyLook.render(c, first)
+                lookPixelBudget -= first * first
+            }
         }
         // Bright, small objects would saturate to a flat disc: hold the brightest pixel just
         // below full so rings, lobes and cores keep their structure.
@@ -1166,7 +1194,7 @@ class SkyRenderer(val data: SkyData) {
         if (peakAlpha < 0.02f) { c.lastUsed = frameNumber; return 0f }
         // Tone in steps of 1/24 magnitude so a slow fade never re-tones every frame.
         val key = (logGain * 16f).roundToInt()
-        if (key != c.toneKey) { DeepSkyLook.tone(c, key / 16f); c.toneKey = key }
+        if (key != c.toneKey) { DeepSkyLook.tone(c, key / 16f); c.toneKey = key; c.version = nextImageVersion() }
         c.lastUsed = frameNumber
         p.image(c.pixels, c.res, x, y, drawSize, Math.toDegrees(northAngle).toFloat() + 90f, LOOK_SLOT + idx, c.version)
         return smoothstepF(0.05f, 0.35f, peakAlpha)
@@ -1217,14 +1245,20 @@ class SkyRenderer(val data: SkyData) {
         }
     }
 
-    /** Frees pictures not drawn for a while, and the oldest ones beyond a budget. */
-    private fun evictLooks() {
+    /**
+     * Frees pictures not drawn for a while, and the oldest ones beyond a budget, and tells the
+     * painter so it can drop its copies too.
+     */
+    private fun evictLooks(p: Painter) {
         if (dsoImages.isEmpty()) return
-        val it = dsoImages.values.iterator()
-        while (it.hasNext()) if (frameNumber - it.next().lastUsed > LOOK_KEEP_FRAMES) it.remove()
+        val it = dsoImages.entries.iterator()
+        while (it.hasNext()) {
+            val e = it.next()
+            if (frameNumber - e.value.lastUsed > LOOK_KEEP_FRAMES) { it.remove(); p.release(LOOK_SLOT + e.key) }
+        }
         if (dsoImages.size > LOOK_MAX_CACHED) {
-            val drop = dsoImages.entries.sortedBy { it.value.lastUsed }.take(dsoImages.size - LOOK_MAX_CACHED)
-            for (e in drop) dsoImages.remove(e.key)
+            val drop = dsoImages.entries.sortedBy { it.value.lastUsed }.take(dsoImages.size - LOOK_MAX_CACHED).map { it.key }
+            for (k in drop) { dsoImages.remove(k); p.release(LOOK_SLOT + k) }
         }
     }
 
@@ -1344,11 +1378,18 @@ class SkyRenderer(val data: SkyData) {
     /** Sine of the scenery's highest point; -1 when nothing stands above the horizon. */
     private var sceneryMaxSin = -1.0
 
+    /** True in narrow fields, where the landscape is drawn from the exact silhouette functions. */
+    private var sceneryExact = false
+
     /** True when a direction (apparent, horizontal frame) lies behind the landscape's skyline. */
-    private fun behindScenery(hx: Double, hy: Double, hz: Double): Boolean {
+    private fun behindScenery(hx: Double, hy: Double, hz: Double): Boolean =
+        behindScenery(Math.toDegrees(asin(hz.coerceIn(-1.0, 1.0))), Math.toDegrees(atan2(-hy, hx)))
+
+    /** True when altitude [altDeg] at azimuth [azDeg] lies below the landscape's skyline. */
+    private fun behindScenery(altDeg: Double, azDeg: Double): Boolean {
         val kind = sceneryKind ?: return false
-        val alt = Math.toDegrees(asin(hz.coerceIn(-1.0, 1.0)))
-        return alt < Terrain.skylineFast(kind, Math.toDegrees(atan2(-hy, hx)))
+        val top = if (sceneryExact) Terrain.skyline(kind, azDeg) else Terrain.skylineFast(kind, azDeg)
+        return altDeg < top
     }
 
     private val landscape = LandscapeRenderer()
@@ -1529,7 +1570,10 @@ class SkyRenderer(val data: SkyData) {
         private val LOOK_RES = intArrayOf(24, 32, 48, 64, 96, 128, 192, 256)
         /** Painter image slots for deep sky pictures start here, clear of the Solar System bodies. */
         private const val LOOK_SLOT = 1000
-        private const val LOOK_CHEAP_RES = 64
+        /** Deep sky picture pixels rendered per frame at most (one 256 x 256 picture and change). */
+        private const val LOOK_PIXEL_BUDGET = 70_000
+        /** Altitude below which a direction counts as under a flat horizon (sin = -0.01). */
+        private const val HORIZON_CUT_DEG = -0.573
         /** log2 of gain times intensity at the brightest pixel, at most: about 78% opacity. */
         private const val LOOK_PEAK_LOG2 = 1.6f
         private const val LOOK_KEEP_FRAMES = 600L

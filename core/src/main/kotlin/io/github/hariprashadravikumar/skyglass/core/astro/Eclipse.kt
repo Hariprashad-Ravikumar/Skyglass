@@ -96,7 +96,7 @@ class LunarShadow(
 
         fun compute(time: Time): LunarShadow {
             val m = geoVector(Body.Moon, time, Aberration.None)
-            val s = geoVector(Body.Sun, time, Aberration.Corrected)
+            val s = geoVector(Body.Sun, time, Aberration.None)
             val moonKm = m.length() * AU_KM
             val sunKm = s.length() * AU_KM
             val moon = Vec3(m.x, m.y, m.z).normalized()

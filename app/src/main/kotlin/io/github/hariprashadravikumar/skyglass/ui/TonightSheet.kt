@@ -89,7 +89,10 @@ fun TonightSheet(c: SkyController, onShow: (SkyObjectRef, Long?) -> Unit) {
         Spacer(Modifier.height(10.dp))
         Card(onClick = { onShow(SkyObjectRef.Planet(io.github.hariprashadravikumar.skyglass.core.astro.SolarBody.MOON), null) }) {
             Line("Moon", "${n.moonPhaseName}, %.0f%% lit".format(n.moonIlluminatedFraction * 100))
-            val moonUpAtMidnight = io.github.hariprashadravikumar.skyglass.core.astro.SkySnapshot(n.solarMidnight, loc).moon.altitudeDeg > 0
+            // A snapshot works out every body's position: build it once per night and place.
+            val moonUpAtMidnight = remember(n, loc) {
+                io.github.hariprashadravikumar.skyglass.core.astro.SkySnapshot(n.solarMidnight, loc).moon.altitudeDeg > 0
+            }
             Line("Moonrise / moonset", when {
                 n.moonrise == null && n.moonset == null && moonUpAtMidnight -> "Up all night"
                 n.moonrise == null && n.moonset == null -> "Below the horizon all night"

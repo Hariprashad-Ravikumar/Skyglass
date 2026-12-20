@@ -93,10 +93,16 @@ class SkyController(private val context: Context) {
         invalidate()
     }
 
-    fun chooseFovCustom(deg: Float) {
+    /** Sets the custom circle's size; [save] false while a slider is still moving. */
+    fun chooseFovCustom(deg: Float, save: Boolean = true) {
         fovCustomDeg = deg
-        prefs.edit().putFloat("fov_custom", deg).apply()
+        if (save) persistFovCustom()
         invalidate()
+    }
+
+    /** Saves the custom circle's size, once a slider is let go. */
+    fun persistFovCustom() {
+        prefs.edit().putFloat("fov_custom", fovCustomDeg).apply()
     }
 
     /** Diameter of the field-of-view circle in degrees, or null when none is chosen. */
@@ -210,13 +216,19 @@ class SkyController(private val context: Context) {
         prefs.edit().putBoolean("night", nightMode).apply()
     }
 
-    /** Applies [change] to the settings, saves them and redraws. */
-    fun updateSettings(change: SkySettings.() -> Unit) {
+    /**
+     * Applies [change] to the settings and redraws. Saves them too unless [save] is false, as
+     * while a slider is dragged; call [persistSettings] when it is let go.
+     */
+    fun updateSettings(save: Boolean = true, change: SkySettings.() -> Unit) {
         settings.change()
         settingsVersion++
-        saveSettings()
+        if (save) saveSettings()
         invalidate()
     }
+
+    /** Saves the current settings. */
+    fun persistSettings() = saveSettings()
 
     private fun saveSettings() {
         val s = settings

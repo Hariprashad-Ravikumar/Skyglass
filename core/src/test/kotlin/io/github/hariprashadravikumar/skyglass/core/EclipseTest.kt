@@ -52,6 +52,35 @@ class EclipseTest {
         assertTrue(sh.separationDeg < before && sh.separationDeg < after)
     }
 
+    /** Time (UTC) near [guessIso] when f crosses zero, found by bisection over +-20 minutes. */
+    private fun crossing(guessIso: String, f: (LunarShadow) -> Double): Instant {
+        val t0 = Instant.parse(guessIso).toEpochMilli()
+        fun g(ms: Long) = f(LunarShadow.compute(Time.fromMillisecondsSince1970(ms)))
+        var lo = t0 - 20 * 60_000L; var hi = t0 + 20 * 60_000L
+        val sLo = g(lo) > 0
+        assertTrue(sLo != (g(hi) > 0), "no crossing within 20 minutes of $guessIso")
+        while (hi - lo > 1000L) {
+            val mid = (lo + hi) / 2
+            if ((g(mid) > 0) == sLo) lo = mid else hi = mid
+        }
+        return Instant.ofEpochMilli(lo)
+    }
+
+    private fun assertNear(expectedIso: String, actual: Instant, label: String) {
+        val diff = abs(actual.epochSecond - Instant.parse(expectedIso).epochSecond)
+        assertTrue(diff <= 120, "$label at $actual, NASA $expectedIso")
+    }
+
+    @Test fun `umbral contacts of the March 2026 eclipse match NASA within two minutes`() {
+        // NASA eclipse page: U1 09:50, U2 11:04, U3 12:03, U4 13:17 UTC.
+        val outer: (LunarShadow) -> Double = { it.separationDeg - (it.umbraRadiusDeg + it.moonRadiusDeg) }
+        val inner: (LunarShadow) -> Double = { it.separationDeg - (it.umbraRadiusDeg - it.moonRadiusDeg) }
+        assertNear("2026-03-03T09:50:00Z", crossing("2026-03-03T09:50:00Z", outer), "U1")
+        assertNear("2026-03-03T11:04:00Z", crossing("2026-03-03T11:04:00Z", inner), "U2")
+        assertNear("2026-03-03T12:03:00Z", crossing("2026-03-03T12:03:00Z", inner), "U3")
+        assertNear("2026-03-03T13:17:00Z", crossing("2026-03-03T13:17:00Z", outer), "U4")
+    }
+
     @Test fun `moon is clear of the shadow a week later`() {
         val sh = at("2026-03-10T11:33:40Z", sanJose).lunarShadow
         assertTrue(!sh.active)

@@ -67,6 +67,7 @@ import androidx.compose.material.icons.outlined.BlurOn
 import androidx.compose.material.icons.outlined.Grid4x4
 import androidx.compose.material.icons.outlined.Landscape
 import androidx.compose.material.icons.outlined.Timeline
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -162,9 +163,15 @@ fun SkyglassApp(c: SkyController) {
         var searching by remember { mutableStateOf(false) }
         var skyView by remember { mutableStateOf<SkyView?>(null) }
         val scope = rememberCoroutineScope()
+        var confirmShare by remember { mutableStateOf(false) }
+        val shareNow: () -> Unit = {
+            skyView?.let { v -> scope.launch { ShareSky.share(context, v, c) } }
+        }
         val shareView: () -> Unit = {
             sheet = Sheet.NONE
-            skyView?.let { v -> scope.launch { ShareSky.share(context, v, c) } }
+            // The system share screen can't be tinted red, so ask before it lights up a dark-adapted eye.
+            confirmShare = c.nightMode
+            if (!c.nightMode) shareNow()
         }
 
         val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
@@ -282,6 +289,21 @@ fun SkyglassApp(c: SkyController) {
                     Sheet.NONE -> {}
                 }
             }
+        }
+
+        if (confirmShare) {
+            AlertDialog(
+                onDismissRequest = { confirmShare = false },
+                confirmButton = { TextButton(onClick = { confirmShare = false; shareNow() }) { Text("Share") } },
+                dismissButton = { TextButton(onClick = { confirmShare = false }) { Text("Cancel") } },
+                text = {
+                    // The dialog has its own window, so night mode has to be applied to it as well.
+                    val dialogView = LocalView.current
+                    DisposableEffect(c.nightMode) { applyRedFilter(dialogView.rootView, c.nightMode); onDispose {} }
+                    Text("Sharing opens the phone's share screen, which isn't red. Share anyway?")
+                },
+                containerColor = GlassStrong,
+            )
         }
     }
 }
@@ -545,11 +567,15 @@ private fun LayersSheet(c: SkyController, onShare: () -> Unit, onAbout: () -> Un
         Toggle("Ground", s.ground) { c.updateSettings { ground = it } }
         Toggle("Compass points", s.cardinalPoints) { c.updateSettings { cardinalPoints = it } }
         SectionLabel("Light pollution: Bortle ${s.bortle} (${bortleName(s.bortle)})")
-        Slider(value = s.bortle.toFloat(), onValueChange = { v -> c.updateSettings { bortle = v.roundToInt() } }, valueRange = 1f..9f, steps = 7)
+        // Sliders change the view live and save once, when let go.
+        Slider(value = s.bortle.toFloat(), onValueChange = { v -> c.updateSettings(save = false) { bortle = v.roundToInt() } },
+            onValueChangeFinished = { c.persistSettings() }, valueRange = 1f..9f, steps = 7)
         SectionLabel("Star size: %.1f×".format(s.starScale))
-        Slider(value = s.starScale, onValueChange = { v -> c.updateSettings { starScale = v } }, valueRange = 0.5f..2f)
+        Slider(value = s.starScale, onValueChange = { v -> c.updateSettings(save = false) { starScale = v } },
+            onValueChangeFinished = { c.persistSettings() }, valueRange = 0.5f..2f)
         SectionLabel("Extra faint stars: %+.1f mag".format(s.magnitudeBoost))
-        Slider(value = s.magnitudeBoost, onValueChange = { v -> c.updateSettings { magnitudeBoost = v } }, valueRange = -2f..2f)
+        Slider(value = s.magnitudeBoost, onValueChange = { v -> c.updateSettings(save = false) { magnitudeBoost = v } },
+            onValueChangeFinished = { c.persistSettings() }, valueRange = -2f..2f)
         Spacer(Modifier.height(8.dp))
         OutlinedButton(onClick = { c.updateSettings { resetTo(SkySettings()) } }) { Text("Reset to defaults") }
         HorizontalDivider(Modifier.padding(vertical = 16.dp))
@@ -586,7 +612,8 @@ private fun FovSection(c: SkyController) {
             color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(top = 8.dp))
         Slider(
             value = log10(c.fovCustomDeg).coerceIn(minLog, maxLog),
-            onValueChange = { v -> c.chooseFovCustom(10f.pow(v)) },
+            onValueChange = { v -> c.chooseFovCustom(10f.pow(v), save = false) },
+            onValueChangeFinished = { c.persistFovCustom() },
             valueRange = minLog..maxLog,
         )
     }

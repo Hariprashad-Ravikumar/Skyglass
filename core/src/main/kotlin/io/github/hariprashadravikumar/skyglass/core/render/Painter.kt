@@ -43,4 +43,10 @@ interface Painter {
      * so an implementation can keep an uploaded copy and skip re-uploading unchanged images.
      */
     fun image(pixels: IntArray, size: Int, x: Float, y: Float, drawSize: Float, rotationDeg: Float, slot: Int, version: Int)
+
+    /**
+     * The renderer will not draw [slot]'s current picture again: an implementation that keeps
+     * a copy per slot may drop it. A later [image] call for the slot starts afresh.
+     */
+    fun release(slot: Int) {}
 }

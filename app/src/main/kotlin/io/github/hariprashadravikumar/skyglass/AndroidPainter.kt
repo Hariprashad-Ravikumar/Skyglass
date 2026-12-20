@@ -23,6 +23,12 @@ class AndroidPainter(override val density: Float) : Painter {
 
     fun begin(c: Canvas, w: Int, h: Int) {
         canvas = c; width = w; height = h
+        frame++
+        // Safety net for slots the renderer never released: drop pictures not drawn for a while.
+        if (frame % 60L == 0L && slots.isNotEmpty()) {
+            val it = slots.values.iterator()
+            while (it.hasNext()) if (frame - it.next().lastDrawn > SLOT_IDLE_FRAMES) it.remove()
+        }
     }
 
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
@@ -120,17 +126,20 @@ class AndroidPainter(override val density: Float) : Painter {
 
     // One bitmap per body. The GPU uploads bitmaps after the frame is recorded, so two bodies
     // must never share one, and pixels are copied only when their version changes.
-    private class Slot(var bitmap: Bitmap, var version: Int)
+    // Bitmaps are only dropped from the map, never recycled: the frame being drawn may still use them.
+    private class Slot(var bitmap: Bitmap, var version: Int, var lastDrawn: Long)
     private val slots = HashMap<Int, Slot>()
+    private var frame = 0L
     private val imagePaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
 
     override fun image(pixels: IntArray, size: Int, x: Float, y: Float, drawSize: Float, rotationDeg: Float, slot: Int, version: Int) {
         val c = canvas ?: return
         var s = slots[slot]
         if (s == null || s.bitmap.width != size) {
-            s = Slot(Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888), version - 1)
+            s = Slot(Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888), version - 1, frame)
             slots[slot] = s
         }
+        s.lastDrawn = frame
         if (s.version != version) {
             s.bitmap.setPixels(pixels, 0, size, 0, 0, size, size)
             s.version = version
@@ -143,9 +152,17 @@ class AndroidPainter(override val density: Float) : Painter {
         c.restore()
     }
 
+    override fun release(slot: Int) {
+        slots.remove(slot)
+    }
+
     override fun textWidth(text: String, size: Float, bold: Boolean): Float {
         val p = if (bold) boldText else textPaint
         p.textSize = size
         return p.measureText(text)
+    }
+
+    private companion object {
+        const val SLOT_IDLE_FRAMES = 300L
     }
 }

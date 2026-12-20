@@ -35,6 +35,7 @@ internal class DsoImage(val obj: DeepSkyObject, val kind: LookKind, val seed: In
     /** log2 of the brightest pixel's intensity. */
     var logPeak = -100f
     var toneKey = Int.MIN_VALUE
+    /** Set by the renderer from its own counter each time the pixels change. */
     var version = 0
     var lastUsed = 0L
     /** Stars that light a reflection nebula: x, y (image units) and weight per star. */
@@ -256,7 +257,6 @@ internal object DeepSkyLook {
             val a = if (idx <= 0) 0 else lut[min(idx, LUT_N - 1)]
             px[k] = (a shl 24) or (rgb[k] and 0xffffff)
         }
-        img.version++
     }
 
     private fun interface Shader {
