@@ -48,7 +48,7 @@ fun main(args: Array<String>) {
     val spain = GeoLocation(41.2, -2.0, 1000.0, "Central line, Spain")
 
     data class Scene(val name: String, val time: String, val az: Double, val alt: Double, val fov: Double,
-                     val loc: GeoLocation = sanJose, val setup: SkySettings.() -> Unit = {})
+                     val loc: GeoLocation = sanJose, val target: String? = null, val setup: SkySettings.() -> Unit = {})
 
     val scenes = listOf(
         Scene("orion-winter-night", "2026-12-20T07:00:00Z", 160.0, 35.0, 80.0),
@@ -82,6 +82,25 @@ fun main(args: Array<String>) {
         Scene("solar-partial-zoom", "2026-08-12T18:05:00Z", 0.0, 0.0, 3.0, spain) { clean() },
         Scene("solar-partial-wide", "2026-08-12T18:29:00Z", 0.0, 0.0, 90.0, spain) { clean() },
         Scene("solar-diamond-zoom", "2026-08-12T18:29:38Z", 0.0, 0.0, 3.0, spain) { clean() },
+        // Deep sky objects, each well up on a moonless night from a dark site near San Jose.
+        // [target] names the Messier objects to centre on ("M8+M20" centres between two).
+        Scene("dso-m31", "2026-12-10T04:00:00Z", 0.0, 0.0, 5.0, target = "M31") { bortle = 2 },
+        Scene("dso-m42", "2026-12-10T08:00:00Z", 0.0, 0.0, 2.0, target = "M42") { bortle = 2 },
+        Scene("dso-m13", "2026-07-15T05:30:00Z", 0.0, 0.0, 0.6, target = "M13") { bortle = 2 },
+        Scene("dso-m8-m20", "2026-07-15T06:30:00Z", 0.0, 0.0, 4.0, target = "M8+M20") { bortle = 2 },
+        Scene("dso-m45", "2026-12-10T06:00:00Z", 0.0, 0.0, 3.0, target = "M45") { bortle = 2 },
+        Scene("dso-m104", "2026-04-17T06:30:00Z", 0.0, 0.0, 0.3, target = "M104") { bortle = 2 },
+        Scene("dso-m35", "2026-12-10T08:00:00Z", 0.0, 0.0, 1.5, target = "M35") { bortle = 2 },
+        Scene("dso-m81-m82", "2026-04-17T05:00:00Z", 0.0, 0.0, 1.5, target = "M81+M82") { bortle = 2 },
+        Scene("dso-m51", "2026-04-17T07:00:00Z", 0.0, 0.0, 0.4, target = "M51") { bortle = 2 },
+        Scene("dso-m57", "2026-07-15T07:00:00Z", 0.0, 0.0, 0.12, target = "M57") { bortle = 2 },
+        Scene("dso-m27", "2026-07-15T08:00:00Z", 0.0, 0.0, 0.4, target = "M27") { bortle = 2 },
+        Scene("dso-m1", "2026-12-10T08:00:00Z", 0.0, 0.0, 0.4, target = "M1") { bortle = 2 },
+        Scene("dso-m31-suburb", "2026-12-10T04:00:00Z", 0.0, 0.0, 5.0, target = "M31") { bortle = 6 },
+        Scene("dso-m42-twilight", "2026-12-10T13:50:00Z", 0.0, 0.0, 2.0, target = "M42") { bortle = 2 },
+        Scene("dso-m42-moonlit", "2026-12-24T07:00:00Z", 0.0, 0.0, 2.0, target = "M42") { bortle = 2 },
+        Scene("dso-wide-sagittarius", "2026-07-15T06:30:00Z", 175.0, 22.0, 40.0) { bortle = 2 },
+        Scene("dso-wide-orion", "2026-12-10T08:00:00Z", 0.0, 0.0, 20.0, target = "M42") { bortle = 2 },
     )
     val warm = System.getProperty("skyglass.warm", "5").toInt()
     // JIT warm-up so the timings below reflect steady-state frames.
@@ -98,7 +117,15 @@ fun main(args: Array<String>) {
         val p = Java2DPainter(1080 / 2, 2340 / 2, 1.0f)
         val snap = SkySnapshot(Instant.parse(s.time).toEpochMilli(), s.loc)
         val cam = Camera(fovDeg = s.fov)
-        when (s.name) {
+        val target = s.target
+        when {
+            target != null -> {
+                val v = target.split('+').map { name -> data.dsos.first { it.messier == name }.vector }
+                    .reduce { a, b -> a + b }.normalized()
+                val h = snap.toHorizontal(v)
+                cam.lookAt(io.github.hariprashadravikumar.skyglass.core.astro.horizontalAzimuth(h), Math.toDegrees(Math.asin(h.z)))
+            }
+            else -> when (s.name) {
             "pleiades-zoom" -> {
                 val m45 = data.dsos.first { it.messier == "M45" }
                 val h = snap.toHorizontal(m45.vector)
@@ -120,8 +147,11 @@ fun main(args: Array<String>) {
                 cam.lookAt(io.github.hariprashadravikumar.skyglass.core.astro.horizontalAzimuth(h), Math.toDegrees(Math.asin(h.z)) + lift)
             }
             else -> cam.lookAt(s.az, s.alt)
+            }
         }
         val settings = SkySettings().apply(s.setup)
+        // Deep sky pictures render one large image per frame; let them settle as they would on screen.
+        if (s.name.startsWith("dso-")) repeat(6) { renderer.render(NullPainter(p.width, p.height, p.density), snap, cam, settings, null) }
         val t1 = System.nanoTime()
         renderer.render(p, snap, cam, settings, null)
         val ms = (System.nanoTime() - t1) / 1e6

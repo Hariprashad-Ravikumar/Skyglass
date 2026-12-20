@@ -20,6 +20,11 @@ class SkySettings {
     var starNames = true
     var deepSky = true
     var deepSkyLabels = true
+    /**
+     * Draw galaxies, nebulae and clusters as they look in a telescope or a long exposure, under
+     * their symbols, once they are large enough on screen.
+     */
+    var deepSkyImages = true
     var milkyWay = true
     var atmosphere = true
     var ground = true
