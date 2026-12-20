@@ -3,18 +3,23 @@ Skyglass is a free, open-source planetarium. Hold your phone up and it shows the
 Features:
 
 - 41,487 stars down to magnitude 8, coloured by temperature, with names from the IAU list and Bayer letters when you zoom in. Proper motion is applied for the date you are viewing.
-- The Sun, the Moon with its true phase and lit side, the eight planets and Pluto. Mercury, Venus and Mars show phases, Saturn's rings tilt as they do in reality, and Jupiter's four large moons appear when you zoom in.
+- The Sun, the Moon and the planets as shaded globes when you zoom in. The Moon shows its real phase, libration and earthshine, Saturn's rings tilt as they do in reality, Jupiter's belts turn with the planet, and its four large moons appear at high zoom.
+- Eclipses as they look: the Moon turns copper red in Earth's shadow, and a total solar eclipse darkens the sky and shows the corona.
 - All 88 constellations, with stick figures, names and optional IAU boundaries.
-- 541 galaxies, clusters and nebulae, including every Messier object, drawn at their real size and orientation.
+- 541 galaxies, clusters and nebulae, including every Messier object, drawn at their real size and orientation the way they look in a telescope.
+- Six landscapes: forest, mountains, ocean, desert, city, or a see-through ground.
+- Tonight: sunset, full darkness, Moon times, which planets you can see, and two months of events such as eclipses, oppositions and meteor shower peaks, in the observing site's time zone.
 - The Milky Way band, twilight and daylight colours that follow the Sun, moonlight, a light pollution setting from Bortle 1 to 9, dimming near the horizon and atmospheric refraction.
 - Point mode: the view follows your phone using its rotation sensor, corrected from magnetic to true north.
-- Search by name (Vega), Bayer designation (alpha Cen) or catalogue number (M31, NGC 7000, HIP 32349).
+- Search by name (Vega), Bayer designation (alpha Cen) or catalogue number (M31, NGC 7000, HIP 32349), and search 7,342 cities to set your location.
+- Telescope tools: an equatorial view that keeps the celestial pole up, binocular and eyepiece field circles, jumps to an object's rise, highest point and set, and Follow to keep it centred.
 - Time travel: jump to any date and time, step by minutes, hours or days, or run time at up to a day per second in either direction.
 - Tap any object for its magnitude, distance, spectral type, coordinates and its next rise, transit and set. The Moon card also lists the next phases.
 - Red night mode to keep your eyes dark-adapted.
+- Share the current view as a picture.
 
 Positions of the Sun, Moon and planets come from Astronomy Engine (VSOP87 and a full lunar theory), which agrees with NASA JPL Horizons to about an arcminute. The test suite checks the results against published solstice, equinox, eclipse and sunrise times from USNO and NASA.
 
 Privacy: Skyglass has no internet permission, so it cannot send anything anywhere. It has no ads, no accounts and no tracking. Your location is used only to draw the sky and stays on the phone.
 
-Data credits: star data from the HYG database v4.1 by David Nash (CC BY-SA 4.0), deep sky objects from OpenNGC by Mattia Verga (CC BY-SA 4.0), constellation figures, boundaries and Milky Way outlines from d3-celestial by Olaf Frohn (BSD 3-Clause), and planetary positions from Astronomy Engine by Don Cross (MIT). The app code is MIT licensed.
+Data credits: star data from the HYG database v4.1 by David Nash (CC BY-SA 4.0), deep sky objects from OpenNGC by Mattia Verga (CC BY-SA 4.0), constellation figures, boundaries and Milky Way outlines from d3-celestial by Olaf Frohn (BSD 3-Clause), cities from Natural Earth (public domain), and planetary positions from Astronomy Engine by Don Cross (MIT). The app code is MIT licensed.

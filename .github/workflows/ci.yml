@@ -80,6 +80,7 @@ jobs:
         if: always()
         # Lets tools without artifact access fetch the images from the job log.
         run: |
+          cat device-screenshots/timing.txt 2>/dev/null || true
           for f in device-screenshots/*.png; do
             [ -f "$f" ] || continue
             echo "=====BEGIN $(basename "$f")====="
