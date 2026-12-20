@@ -8,6 +8,7 @@ import kotlin.math.asin
 import kotlin.math.atan
 import kotlin.math.cos
 import kotlin.math.hypot
+import kotlin.math.sin
 
 import kotlin.math.tan
 
@@ -43,6 +44,41 @@ class Camera(
         val a = altDeg.coerceIn(-90.0, 90.0)
         val f = horizontalVector(azDeg, a)
         set(f, horizontalVector(azDeg, a + 90.0))
+    }
+
+    /**
+     * Points the camera at [target] with the screen's up direction toward [pole], the way an
+     * equatorial mount holds a celestial pole on top. With the zenith as the pole this is the
+     * same as [lookAt]. When [target] lies on the pole itself the current up is kept.
+     */
+    fun aimWithPoleUp(target: Vec3, pole: Vec3) {
+        val f = target.normalized()
+        val p = pole.normalized()
+        val u = p - f * (p dot f)
+        if (u.length() > 1e-6) set(f, u) else set(f, up)
+    }
+
+    /**
+     * Turns the view as a finger drag would, with [pole] kept on top: [rightDeg] swings the
+     * view around the pole (positive turns it so the sky moves right), [upDeg] moves it
+     * toward the pole. Near the pole the swing is limited so a small drag doesn't spin the view.
+     */
+    fun panAroundPole(pole: Vec3, rightDeg: Double, upDeg: Double) {
+        val p = pole.normalized()
+        val f0 = forward
+        val elev = asin((f0 dot p).coerceIn(-1.0, 1.0))
+        // Swing about the pole (Rodrigues' rotation).
+        val phi = Math.toRadians(rightDeg) / maxOf(cos(elev), 0.15)
+        val cp = cos(phi); val sp = sin(phi)
+        val f1 = (f0 * cp + (p cross f0) * sp + p * ((p dot f0) * (1 - cp))).normalized()
+        // Then tilt toward or away from the pole along the great circle through it.
+        val newElev = (elev + Math.toRadians(upDeg)).coerceIn(Math.toRadians(-89.99), Math.toRadians(89.99))
+        var h = f1 - p * (p dot f1)
+        if (h.length() < 1e-9) h = up * -1.0 - p * (p dot (up * -1.0))
+        if (h.length() < 1e-9) return
+        h = h.normalized()
+        val f2 = p * sin(newElev) + h * cos(newElev)
+        aimWithPoleUp(f2, p)
     }
 
     fun copy() = Camera(forward, up, fovDeg)

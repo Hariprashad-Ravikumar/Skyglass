@@ -10,7 +10,6 @@ import android.view.ScaleGestureDetector
 import android.view.View
 import android.widget.OverScroller
 import io.github.hariprashadravikumar.skyglass.core.view.Camera
-import kotlin.math.cos
 import kotlin.math.max
 
 /**
@@ -97,8 +96,8 @@ class SkyView(context: Context, private val controller: SkyController) : View(co
             val target = proj.unproject(e.x.toDouble(), e.y.toDouble())
             val cam = controller.camera
             if (!controller.sensorMode) {
-                cam.lookAt(io.github.hariprashadravikumar.skyglass.core.astro.horizontalAzimuth(target),
-                    Math.toDegrees(kotlin.math.asin(target.z.coerceIn(-1.0, 1.0))))
+                controller.stopFollowing()
+                controller.aim(target)
             }
             cam.fovDeg = max(Camera.MIN_FOV, cam.fovDeg / 2)
             controller.saveCamera()
@@ -116,16 +115,17 @@ class SkyView(context: Context, private val controller: SkyController) : View(co
         sensor.onUpdate = { if (controller.sensorMode) postInvalidateOnAnimation() }
     }
 
-    /** Pans by a screen distance in pixels, keeping the horizon level. */
+    /**
+     * Pans by a screen distance in pixels, keeping the horizon level, or the celestial pole on
+     * top in the equatorial view. Dragging ends following.
+     */
     private fun pan(dx: Float, dy: Float) {
         if (controller.sensorMode) controller.sensorMode = false
         controller.cancelAnimation()
+        controller.stopFollowing()
         val proj = controller.renderer?.lastProjection ?: return
-        val cam = controller.camera
         val degPerPx = 1.0 / proj.pixelsPerDegree
-        val alt = cam.altitudeDeg
-        val az = cam.azimuthDeg - dx * degPerPx / max(cos(Math.toRadians(alt)), 0.15)
-        cam.lookAt(az, (alt + dy * degPerPx).coerceIn(-90.0, 90.0))
+        controller.panView(dx * degPerPx, dy * degPerPx)
         invalidate()
     }
 
@@ -175,6 +175,9 @@ class SkyView(context: Context, private val controller: SkyController) : View(co
             pan((x - lastFlingX).toFloat(), (y - lastFlingY).toFloat())
             lastFlingX = x; lastFlingY = y
             needsFrame = true
+        } else {
+            // Keep a followed object centred while time runs.
+            controller.followStep()
         }
         val snap = controller.snapshot()
         painter.begin(canvas, width, height)
@@ -187,8 +190,9 @@ class SkyView(context: Context, private val controller: SkyController) : View(co
         if (needsFrame) postInvalidateOnAnimation()
         else {
             // Live sky drifts slowly; redraw about once a second.
+            // Following redraws more often so a zoomed-in object doesn't jump.
             removeCallbacks(liveTick)
-            postDelayed(liveTick, 1000)
+            postDelayed(liveTick, if (controller.followTarget != null) 250L else 1000L)
         }
     }
 

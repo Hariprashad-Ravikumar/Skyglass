@@ -80,6 +80,22 @@ class StarCatalog(
         return null
     }
 
+    /**
+     * The label drawn beside a star at a field of view of [fovDeg]: the proper name always,
+     * the Bayer or Flamsteed designation once zoomed in below [DESIGNATION_FOV], and the
+     * Hipparcos number below [HIP_FOV] for stars with neither. Null when nothing fits.
+     */
+    fun labelFor(i: Int, fovDeg: Double): String? {
+        properName[i]?.let { return it }
+        if (fovDeg >= DESIGNATION_FOV) return null
+        val d = designationCache[i] ?: (designation(i) ?: "").also { designationCache[i] = it }
+        if (d.isNotEmpty()) return d
+        return if (fovDeg < HIP_FOV && hip[i] > 0) "HIP ${hip[i]}" else null
+    }
+
+    // Designations are built from two strings; keep them so labelling doesn't allocate each frame.
+    private val designationCache = arrayOfNulls<String>(size)
+
     fun catalogName(i: Int): String = when {
         hip[i] > 0 -> "HIP ${hip[i]}"
         hd[i] > 0 -> "HD ${hd[i]}"
@@ -88,6 +104,10 @@ class StarCatalog(
     }
 
     companion object {
+        /** Fields of view (degrees) below which designations, then HIP numbers, label stars. */
+        const val DESIGNATION_FOV = 30.0
+        const val HIP_FOV = 3.0
+
         private val GREEK = mapOf(
             "Alp" to "α", "Bet" to "β", "Gam" to "γ", "Del" to "δ", "Eps" to "ε", "Zet" to "ζ",
             "Eta" to "η", "The" to "θ", "Iot" to "ι", "Kap" to "κ", "Lam" to "λ", "Mu" to "μ",

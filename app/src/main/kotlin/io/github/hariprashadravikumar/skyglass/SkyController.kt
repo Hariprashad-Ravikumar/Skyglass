@@ -141,10 +141,90 @@ class SkyController(private val context: Context) {
 
     private var cachedSnap: SkySnapshot? = null
 
+    /**
+     * Equatorial view: the screen keeps the celestial pole on top and drags move in right
+     * ascension and declination, the way a telescope on an equatorial mount turns. Off means
+     * the horizon stays level. Pointing the phone (sensor mode) uses the phone's own tilt either way.
+     */
+    var equatorialView by mutableStateOf(prefs.getBoolean("eq_view", false))
+        private set
+
+    /** Switches between a level horizon and an equatorial view, keeping the view centre. */
+    fun chooseEquatorialView(on: Boolean) {
+        if (on == equatorialView) return
+        equatorialView = on
+        prefs.edit().putBoolean("eq_view", on).apply()
+        aim(camera.forward)
+        invalidate()
+    }
+
+    /** Turns the camera to [target] (a horizontal vector) in the current view orientation. */
+    fun aim(target: Vec3) {
+        if (equatorialView) {
+            camera.aimWithPoleUp(target, snapshot().elevatedPoleHor)
+        } else {
+            camera.lookAt(horizontalAzimuth(target), Math.toDegrees(asin(target.z.coerceIn(-1.0, 1.0))))
+        }
+    }
+
+    /**
+     * Pans as a finger drag does: [rightDeg] moves the sky right and [upDeg] moves it down, so
+     * the view climbs. Keeps the horizon level, or the celestial pole on top in [equatorialView].
+     */
+    fun panView(rightDeg: Double, upDeg: Double) {
+        if (equatorialView) {
+            camera.panAroundPole(snapshot().elevatedPoleHor, rightDeg, upDeg)
+        } else {
+            val alt = camera.altitudeDeg
+            val az = camera.azimuthDeg - rightDeg / kotlin.math.max(kotlin.math.cos(Math.toRadians(alt)), 0.15)
+            camera.lookAt(az, (alt + upDeg).coerceIn(-90.0, 90.0))
+        }
+    }
+
+    // ------------------------------------------------------------------ following and time jumps
+
+    /** The object the view keeps centred as time runs, or null. */
+    var followTarget by mutableStateOf<SkyObjectRef?>(null)
+        private set
+
+    /** Starts keeping [ref] in the middle of the screen; turns to it first. */
+    fun startFollowing(ref: SkyObjectRef) {
+        goTo(ref)
+        followTarget = ref
+    }
+
+    fun stopFollowing() {
+        if (followTarget != null) followTarget = null
+    }
+
+    /**
+     * Re-centres the followed object; call once per frame when the user isn't dragging and
+     * no slew runs. Returns true while following. Following ends when the selection changes.
+     */
+    fun followStep(): Boolean {
+        val target = followTarget ?: return false
+        if (target != selection || sensorMode) { followTarget = null; return false }
+        val dest = renderer?.horizontalOf(target, snapshot()) ?: return false
+        aim(dest)
+        return true
+    }
+
+    /**
+     * Sets the clock to [millis], pauses it there and turns to [ref], so the user sees the
+     * object at that moment, for example when it rises or stands highest.
+     */
+    fun jumpToTime(ref: SkyObjectRef, millis: Long) {
+        clock.setTime(millis)
+        clock.setRate(0.0)
+        goTo(ref)
+        if (followTarget != null) followTarget = ref
+    }
+
     init {
         loadSettings()
         camera.lookAt(prefs.getFloat("cam_az", 180f).toDouble(), prefs.getFloat("cam_alt", 35f).toDouble())
         camera.fovDeg = prefs.getFloat("cam_fov", 75f).toDouble()
+        if (equatorialView) aim(camera.forward)
     }
 
     /** Loads the catalogues; call off the main thread. */
@@ -189,6 +269,8 @@ class SkyController(private val context: Context) {
         prefs.edit().putFloat("lat", withZone.latitude.toFloat()).putFloat("lon", withZone.longitude.toFloat())
             .putFloat("elev", withZone.elevationMeters.toFloat()).putString("loc_name", withZone.name)
             .putString("loc_tz", withZone.timeZoneId).apply()
+        // The pole sits at a new altitude, and may change hemisphere.
+        if (equatorialView) aim(camera.forward)
         invalidate()
     }
 
@@ -310,8 +392,7 @@ class SkyController(private val context: Context) {
         val t = ((System.currentTimeMillis() - slewStart).toDouble() / slewDuration).coerceIn(0.0, 1.0)
         val e = t * t * (3 - 2 * t)
         val f = slerp(f0, dest, e)
-        val alt = Math.toDegrees(asin(f.z.coerceIn(-1.0, 1.0)))
-        camera.lookAt(horizontalAzimuth(f), alt)
+        aim(f)
         camera.fovDeg = slewFovFrom + (slewFovTo - slewFovFrom) * e
         if (t >= 1.0) { slewTarget = null; saveCamera() }
         return t < 1.0

@@ -13,6 +13,7 @@ import io.github.hariprashadravikumar.skyglass.core.data.DeepSkyObject
 import io.github.hariprashadravikumar.skyglass.core.data.DsoType
 import io.github.hariprashadravikumar.skyglass.core.data.SkyData
 import io.github.hariprashadravikumar.skyglass.core.data.SpherePolyline
+import io.github.hariprashadravikumar.skyglass.core.data.StarCatalog
 import io.github.hariprashadravikumar.skyglass.core.math.Mat3
 import io.github.hariprashadravikumar.skyglass.core.math.Vec3
 import io.github.hariprashadravikumar.skyglass.core.math.toRad
@@ -437,7 +438,9 @@ class SkyRenderer(val data: SkyData) {
         val xyz = stars.xyz
         val hideBelow = settings.hidesBelowHorizon
         val extinction = settings.atmosphere
-        val nameLimit = (1.6 + 2.6 * log10((90.0 / fov).coerceAtLeast(1.0))).coerceAtMost(6.5)
+        // Deep in, only a handful of stars fill the screen, so all of them get a label.
+        val nameLimit = if (fov < StarCatalog.HIP_FOV) 99.0
+            else (1.6 + 2.6 * log10((90.0 / fov).coerceAtLeast(1.0))).coerceAtMost(6.5)
         val zoomBoost = if (fov < 60.0) (1.0 + 0.35 * kotlin.math.log2(60.0 / fov)).coerceAtMost(2.3).toFloat() else 1f
         val scale = settings.starScale * d * zoomBoost
         starPixelScale = scale
@@ -502,7 +505,7 @@ class SkyRenderer(val data: SkyData) {
             }
             picks += PickTarget(sx, sy, max(core, 2f * d), SkyObjectRef.Star(i), if (mag < 2) 2 else if (mag < 4) 1 else 0)
             if (settings.starNames && mag < nameLimit) {
-                val name = stars.properName[i] ?: if (fov < 30) stars.designation(i) else null
+                val name = stars.labelFor(i, fov)
                 if (name != null) labels += LabelRequest(name, sx + core + 3 * d, sy + 4 * d, 11f * d,
                     Colors.STAR_LABEL, -1, LabelRequest.PRIO_STAR - mag.toFloat())
             }

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -127,7 +128,7 @@ fun TonightSheet(c: SkyController, onShow: (SkyObjectRef, Long?) -> Unit) {
         for (e in ev.orEmpty().take(40)) {
             val body = e.body
             Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+                Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp))
                     .clickable(enabled = body != null) { if (body != null) onShow(SkyObjectRef.Planet(body), e.timeMillis) }
                     .padding(vertical = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),

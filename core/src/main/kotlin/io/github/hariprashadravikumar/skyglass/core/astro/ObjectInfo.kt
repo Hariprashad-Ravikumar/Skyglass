@@ -20,10 +20,19 @@ import kotlin.math.floor
 
 class InfoRow(val label: String, val value: String)
 
-class ObjectInfo(val title: String, val subtitle: String, val rows: List<InfoRow>)
+class ObjectInfo(
+    val title: String,
+    val subtitle: String,
+    val rows: List<InfoRow>,
+    /** Next rise, transit and set from the snapshot's time; null for things that don't rise and set, like constellations. */
+    val riseSet: RiseTransitSet? = null,
+)
 
 /** Times of the next rise, transit and set, as epoch milliseconds (null when it doesn't happen). */
-class RiseTransitSet(val rise: Long?, val transit: Long?, val set: Long?, val circumpolar: Boolean, val neverRises: Boolean)
+class RiseTransitSet(val rise: Long?, val transit: Long?, val set: Long?, val circumpolar: Boolean, val neverRises: Boolean) {
+    /** Time of the next upper transit when the object is above the horizon then, else null. */
+    val highest: Long? get() = if (neverRises) null else transit
+}
 
 object Formats {
     fun hms(hours: Double): String {
@@ -105,10 +114,11 @@ class InfoBuilder(private val data: SkyData, private val formatTime: (Long) -> S
         if (cats.isNotEmpty()) rows += InfoRow("Catalogues", cats.joinToString(" · "))
         rows += positionRows(eqj, snap)
         val distLy = if (s.distance[i] > 0) s.distance[i] * 3.26156 else 1000.0
-        rows += riseSetRows(fixedRiseSet(s.raRad(i), s.decRad(i), distLy, snap))
+        val rts = fixedRiseSet(s.raRad(i), s.decRad(i), distLy, snap)
+        rows += riseSetRows(rts)
         val con = s.constellation[i]?.let { data.constellations.byAbbreviation(it)?.name }
         val subtitle = "Star" + (con?.let { " in $it" } ?: "")
-        return ObjectInfo(s.displayName(i), subtitle, rows)
+        return ObjectInfo(s.displayName(i), subtitle, rows, rts)
     }
 
     private fun dso(ref: SkyObjectRef.Dso, snap: SkySnapshot): ObjectInfo {
@@ -119,9 +129,10 @@ class InfoBuilder(private val data: SkyData, private val formatTime: (Long) -> S
         val ids = listOfNotNull(o.messier, o.id.takeIf { it != o.messier })
         rows += InfoRow("Catalogues", ids.joinToString(" · "))
         rows += positionRows(o.vector, snap)
-        rows += riseSetRows(fixedRiseSet(Math.toRadians(o.raDeg), Math.toRadians(o.decDeg), 10_000.0, snap))
+        val rts = fixedRiseSet(Math.toRadians(o.raDeg), Math.toRadians(o.decDeg), 10_000.0, snap)
+        rows += riseSetRows(rts)
         val con = data.constellations.byAbbreviation(o.constellation)?.name
-        return ObjectInfo(o.displayName, o.type.label + (con?.let { " in $it" } ?: ""), rows)
+        return ObjectInfo(o.displayName, o.type.label + (con?.let { " in $it" } ?: ""), rows, rts)
     }
 
     private fun body(def: SolarBody, snap: SkySnapshot): ObjectInfo {
@@ -155,19 +166,35 @@ class InfoBuilder(private val data: SkyData, private val formatTime: (Long) -> S
         // Shown with the usual sign: positive when we see the north face of the rings.
         if (def == SolarBody.SATURN) rows += InfoRow("Ring tilt", "%+.1f°".format(-b.ringTiltDeg))
         rows += positionRows(b.eqj, snap, b.hor)
-        rows += riseSetRows(bodyRiseSet(def.body, snap))
+        val rts = bodyRiseSet(def.body, snap)
+        rows += riseSetRows(rts)
         val subtitle = when {
             def == SolarBody.SUN -> "Star"
             def == SolarBody.MOON -> "Earth's moon"
             def == SolarBody.PLUTO -> "Dwarf planet"
             else -> "Planet"
         }
-        return ObjectInfo(def.displayName, subtitle, rows)
+        return ObjectInfo(def.displayName, subtitle, rows, rts)
     }
 
     private fun angularSize(deg: Double): String = when {
         deg >= 1.0 / 60 * 10 -> "%.1f′".format(deg * 60)
         else -> "%.1f″".format(deg * 3600)
+    }
+
+    /**
+     * Next rise, transit and set of a selectable object after the snapshot's time, or null for
+     * a constellation. Searches take a few milliseconds, so call it off the drawing loop.
+     */
+    fun riseTransitSet(ref: SkyObjectRef, snap: SkySnapshot): RiseTransitSet? = when (ref) {
+        is SkyObjectRef.Star -> {
+            val s = data.stars
+            val i = ref.index
+            fixedRiseSet(s.raRad(i), s.decRad(i), if (s.distance[i] > 0) s.distance[i] * 3.26156 else 1000.0, snap)
+        }
+        is SkyObjectRef.Planet -> bodyRiseSet(ref.body.body, snap)
+        is SkyObjectRef.Dso -> fixedRiseSet(Math.toRadians(ref.obj.raDeg), Math.toRadians(ref.obj.decDeg), 10_000.0, snap)
+        is SkyObjectRef.ConstellationRef -> null
     }
 
     fun bodyRiseSet(body: Body, snap: SkySnapshot): RiseTransitSet {

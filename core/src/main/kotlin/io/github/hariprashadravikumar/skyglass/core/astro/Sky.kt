@@ -156,6 +156,21 @@ class SkySnapshot(val utcMillis: Long, val location: GeoLocation) {
     /** J2000 equatorial to equatorial of date. */
     val eqjToEqd: Mat3 = rotationEqjEqd(time).toMat3()
 
+    /**
+     * The north celestial pole of date as a horizontal unit vector (x north, y west, z up),
+     * without refraction. Its altitude equals the observer's latitude.
+     */
+    val northPoleHor: Vec3 by lazy { (eqjToHor * eqdToEqj(Vec3(0.0, 0.0, 1.0))).normalized() }
+
+    /**
+     * The celestial pole above the observer's horizon: north for latitudes from 0 up, south
+     * below. An equatorial mount is aligned on this pole, so equatorial views keep it on top.
+     */
+    val elevatedPoleHor: Vec3 get() = if (location.latitude >= 0) northPoleHor else -northPoleHor
+
+    /** Rotates a vector from the equatorial frame of date back to J2000. */
+    private fun eqdToEqj(eqd: Vec3): Vec3 = eqjToEqd.transposed() * eqd
+
     /** Decimal year, used for stellar proper motion. */
     val year: Double = 2000.0 + time.tt / 365.25
 

@@ -36,6 +36,8 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -47,6 +49,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AccessTime
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.CenterFocusStrong
 import androidx.compose.material.icons.filled.Event
@@ -103,6 +106,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -119,6 +123,7 @@ import io.github.hariprashadravikumar.skyglass.formatDegrees
 import io.github.hariprashadravikumar.skyglass.SkyController
 import io.github.hariprashadravikumar.skyglass.SkyView
 import io.github.hariprashadravikumar.skyglass.core.astro.GeoLocation
+import io.github.hariprashadravikumar.skyglass.core.astro.RiseTransitSet
 import io.github.hariprashadravikumar.skyglass.core.render.SkyObjectRef
 import io.github.hariprashadravikumar.skyglass.core.render.SkySettings
 import io.github.hariprashadravikumar.skyglass.core.search.SearchResult
@@ -351,8 +356,13 @@ private fun TopBar(c: SkyController, now: Long, onSearch: () -> Unit, onTime: ()
             }
             Spacer(Modifier.weight(1f))
             val name = c.location.name.ifBlank { "%.2f°, %.2f°".format(c.location.latitude, c.location.longitude) }
-            Text(name, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp, maxLines = 1,
-                modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable(onClick = onLocation).padding(6.dp))
+            Box(
+                Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp))
+                    .clickable(onClickLabel = "Change location", role = Role.Button, onClick = onLocation).padding(horizontal = 6.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(name, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp, maxLines = 1)
+            }
         }
     }
 }
@@ -403,25 +413,31 @@ private fun BottomBar(c: SkyController, sensorAvailable: Boolean, onLayers: () -
     @Suppress("UNUSED_EXPRESSION") c.settingsVersion
     val s = c.settings
     Surface(color = Glass, shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp), modifier = Modifier.fillMaxWidth()) {
-        Row(Modifier.padding(horizontal = 6.dp, vertical = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
-            ToolButton(Icons.Outlined.Timeline, "Lines", s.constellationLines) { c.updateSettings { constellationLines = !constellationLines; constellationNames = constellationLines } }
-            ToolButton(Icons.Outlined.AutoAwesome, "Deep sky", s.deepSky) { c.updateSettings { deepSky = !deepSky } }
-            ToolButton(Icons.Outlined.Grid4x4, "Grid", s.altAzGrid || s.equatorialGrid) { c.updateSettings { altAzGrid = !(altAzGrid || equatorialGrid); equatorialGrid = false } }
-            ToolButton(Icons.Outlined.BlurOn, "Air", s.atmosphere) { c.updateSettings { atmosphere = !atmosphere } }
-            ToolButton(Icons.Outlined.Landscape, "Ground", s.ground) { c.updateSettings { ground = !ground } }
-            if (sensorAvailable) ToolButton(Icons.Filled.Explore, "Point", c.sensorMode) { c.sensorMode = !c.sensorMode }
-            ToolButton(Icons.Filled.NightsStay, "Night", c.nightMode) { c.toggleNightMode() }
-            ToolButton(Icons.Filled.Layers, "More", false, onLayers)
+        // Each button gets an equal share of the width (48 dp or more on most phones) and 48 dp of height.
+        Row(Modifier.padding(horizontal = 2.dp, vertical = 6.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+            val cell = Modifier.weight(1f)
+            ToolButton(Icons.Outlined.Timeline, "Lines", s.constellationLines, cell) { c.updateSettings { constellationLines = !constellationLines; constellationNames = constellationLines } }
+            ToolButton(Icons.Outlined.AutoAwesome, "Deep sky", s.deepSky, cell) { c.updateSettings { deepSky = !deepSky } }
+            ToolButton(Icons.Outlined.Grid4x4, "Grid", s.altAzGrid || s.equatorialGrid, cell) { c.updateSettings { altAzGrid = !(altAzGrid || equatorialGrid); equatorialGrid = false } }
+            ToolButton(Icons.Outlined.BlurOn, "Air", s.atmosphere, cell) { c.updateSettings { atmosphere = !atmosphere } }
+            ToolButton(Icons.Outlined.Landscape, "Ground", s.ground, cell) { c.updateSettings { ground = !ground } }
+            if (sensorAvailable) ToolButton(Icons.Filled.Explore, "Point", c.sensorMode, cell) { c.sensorMode = !c.sensorMode }
+            ToolButton(Icons.Filled.NightsStay, "Night", c.nightMode, cell) { c.toggleNightMode() }
+            ToolButton(Icons.Filled.Layers, "More", active = false, modifier = cell, isSwitch = false, onClick = onLayers)
         }
     }
 }
 
 @Composable
-private fun ToolButton(icon: ImageVector, label: String, active: Boolean, onClick: () -> Unit) {
+private fun ToolButton(icon: ImageVector, label: String, active: Boolean, modifier: Modifier = Modifier, isSwitch: Boolean = true, onClick: () -> Unit) {
+    val base = modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
+    // Switches report on or off themselves; the label below the icon is what TalkBack reads.
+    val action = if (isSwitch) base.toggleable(value = active, role = Role.Switch, onValueChange = { onClick() })
+        else base.clickable(role = Role.Button, onClick = onClick)
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick).padding(horizontal = 4.dp, vertical = 2.dp)
-            .semantics { contentDescription = label + if (active) ", on" else ", off" },
+        verticalArrangement = Arrangement.Center,
+        modifier = action.padding(horizontal = 4.dp, vertical = 2.dp),
     ) {
         Box(
             Modifier.size(34.dp).clip(CircleShape).background(if (active) Accent.copy(alpha = 0.18f) else Color.Transparent),
@@ -463,10 +479,56 @@ private fun InfoCard(c: SkyController, ref: SkyObjectRef, now: Long, onClose: ()
                     }
                 }
             }
+            ObservingActions(c, ref, info.riseSet)
             if (info.rows.size > 4) {
                 TextButton(onClick = { expanded = !expanded }) { Text(if (expanded) "Show less" else "Show all details") }
             }
         }
+    }
+}
+
+/**
+ * Buttons that move the clock to when the object rises, stands highest or sets (and pause it
+ * there), plus a switch that keeps the object in the middle of the screen as time runs.
+ */
+@Composable
+private fun ObservingActions(c: SkyController, ref: SkyObjectRef, rts: RiseTransitSet?) {
+    val fmt = remember(c.location) { c.timeFormat() }
+    Row(
+        Modifier.fillMaxWidth().padding(top = 6.dp).horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (rts != null) {
+            val jumps = listOf("Rise" to rts.rise, "Highest" to rts.highest, "Set" to rts.set)
+            for ((label, time) in jumps) {
+                if (time == null) continue
+                val clock = fmt.format(Date(time))
+                OutlinedButton(
+                    onClick = { c.jumpToTime(ref, time) },
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp),
+                    modifier = Modifier.semantics { contentDescription = "Go to $label time, $clock" },
+                ) {
+                    Text("$label $clock", fontSize = 13.sp, maxLines = 1)
+                }
+            }
+        }
+        val following = c.followTarget == ref
+        FilterChip(
+            selected = following,
+            onClick = { if (following) c.stopFollowing() else c.startFollowing(ref) },
+            label = { Text("Follow") },
+            leadingIcon = if (following) {
+                { Icon(Icons.Filled.Check, contentDescription = null, tint = Accent, modifier = Modifier.size(18.dp)) }
+            } else null,
+            colors = FilterChipDefaults.filterChipColors(
+                selectedContainerColor = Accent.copy(alpha = 0.22f),
+                selectedLabelColor = Accent,
+            ),
+            modifier = Modifier.semantics {
+                contentDescription = "Follow. Keeps this object in the middle as time runs"
+            },
+        )
     }
 }
 
@@ -531,6 +593,13 @@ private fun LayersSheet(c: SkyController, onShare: () -> Unit, onAbout: () -> Un
                 Text("Share view")
             }
         }
+        SectionLabel("View orientation")
+        Toggle("Equatorial mount", c.equatorialView) { c.chooseEquatorialView(it) }
+        Text(
+            if (c.equatorialView) "The celestial pole stays at the top and dragging moves in right ascension and declination, like a telescope on an equatorial mount."
+            else "The horizon stays level, like an altazimuth mount. Turn this on to keep the celestial pole at the top instead.",
+            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         SectionLabel("Constellations")
         Toggle("Lines", s.constellationLines) { c.updateSettings { constellationLines = it } }
         Toggle("Names", s.constellationNames) { c.updateSettings { constellationNames = it } }
@@ -648,10 +717,12 @@ internal fun SectionLabel(t: String) {
 
 @Composable
 private fun Toggle(label: String, value: Boolean, onChange: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { onChange(!value) }.padding(vertical = 4.dp),
+    // The whole row is one switch for TalkBack, with its label read out, and at least 48 dp tall.
+    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp))
+        .toggleable(value = value, role = Role.Switch, onValueChange = onChange).padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically) {
         Text(label, fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
-        Switch(checked = value, onCheckedChange = onChange)
+        Switch(checked = value, onCheckedChange = null)
     }
 }
 
@@ -743,7 +814,8 @@ private fun LocationSheet(c: SkyController, onUseDevice: () -> Unit, onDone: () 
         for (city in matches) {
             Text(city.label, fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
-                    .clickable { c.updateLocation(city.toLocation()); onDone() }.padding(vertical = 10.dp, horizontal = 4.dp))
+                    .clickable { c.updateLocation(city.toLocation()); onDone() }.heightIn(min = 48.dp)
+                    .padding(vertical = 10.dp, horizontal = 4.dp).wrapContentHeight(Alignment.CenterVertically))
         }
         HorizontalDivider(Modifier.padding(vertical = 16.dp))
         Text("Or enter coordinates", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface)
