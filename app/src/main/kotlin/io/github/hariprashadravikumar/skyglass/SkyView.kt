@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
 import android.view.GestureDetector
+import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.ScaleGestureDetector
 import android.view.View
@@ -24,6 +25,24 @@ class SkyView(context: Context, private val controller: SkyController) : View(co
     private var lastTick = 0L
 
     val sensorAvailable get() = sensor.available
+
+    /**
+     * Draws the current view into a new bitmap of this view's size, with the same overlays.
+     * Must run on the main thread: the renderer is not thread-safe.
+     */
+    fun renderToBitmap(): android.graphics.Bitmap? {
+        val renderer = controller.renderer ?: return null
+        if (width <= 0 || height <= 0) return null
+        val bmp = android.graphics.Bitmap.createBitmap(width, height, android.graphics.Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bmp)
+        val p = AndroidPainter(resources.displayMetrics.density)
+        val snap = controller.snapshot()
+        p.begin(canvas, width, height)
+        renderer.render(p, snap, controller.camera, controller.settings, controller.selection)
+        renderer.lastProjection?.let { SkyOverlays.draw(p, controller, it, snap) }
+        invalidate()
+        return bmp
+    }
 
     private val scaleDetector = ScaleGestureDetector(context, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
         override fun onScale(detector: ScaleGestureDetector): Boolean {
@@ -62,6 +81,15 @@ class SkyView(context: Context, private val controller: SkyController) : View(co
             controller.selection = hit
             invalidate()
             return true
+        }
+
+        override fun onLongPress(e: MotionEvent) {
+            if (scaleDetector.isInProgress) return
+            val proj = controller.renderer?.lastProjection ?: return
+            val h = proj.unproject(e.x.toDouble(), e.y.toDouble())
+            controller.pointedAt = controller.describePoint(h)
+            performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+            invalidate()
         }
 
         override fun onDoubleTap(e: MotionEvent): Boolean {
@@ -151,6 +179,7 @@ class SkyView(context: Context, private val controller: SkyController) : View(co
         val snap = controller.snapshot()
         painter.begin(canvas, width, height)
         renderer.render(painter, snap, controller.camera, controller.settings, controller.selection)
+        renderer.lastProjection?.let { SkyOverlays.draw(painter, controller, it, snap) }
         // Readouts in the UI only need a few updates a second.
         val now = System.currentTimeMillis()
         if (now - lastTick > 250) { lastTick = now; controller.frameTick++ }
