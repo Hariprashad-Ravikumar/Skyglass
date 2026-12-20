@@ -37,9 +37,10 @@ interface Painter {
     fun textWidth(text: String, size: Float, bold: Boolean = false): Float
 
     /**
-     * Draws a square ARGB image ([size] x [size] pixels, not premultiplied) centred on ([x], [y])
-     * and scaled to [drawSize] pixels across. The same [pixels] array may come back on later
-     * frames with new contents, so implementations must not keep it.
+     * Draws a square ARGB image ([size] x [size] pixels, not premultiplied) centred on ([x], [y]),
+     * scaled to [drawSize] pixels across and turned clockwise by [rotationDeg].
+     * [slot] identifies the picture (one per body) and [version] changes whenever the pixels do,
+     * so an implementation can keep an uploaded copy and skip re-uploading unchanged images.
      */
-    fun image(pixels: IntArray, size: Int, x: Float, y: Float, drawSize: Float)
+    fun image(pixels: IntArray, size: Int, x: Float, y: Float, drawSize: Float, rotationDeg: Float, slot: Int, version: Int)
 }

@@ -149,13 +149,13 @@ fun SkyglassApp(c: SkyController) {
 
         val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
             if (granted.values.any { it }) {
-                LocationHelper.requestOnce(context) { loc -> if (loc != null) c.updateLocation(loc.copy(name = c.cities?.nearest(loc.latitude, loc.longitude)?.let { "Near ${it.name}" } ?: "Current location")) }
+                LocationHelper.requestOnce(context) { loc -> if (loc != null) c.updateLocation(loc.copy(name = c.cities?.nearest(loc.latitude, loc.longitude)?.let { "Near ${it.name}" } ?: "Current location", timeZoneId = java.util.TimeZone.getDefault().id)) }
             } else if (!c.hasLocation) sheet = Sheet.LOCATION
         }
         LaunchedEffect(Unit) {
             if (!c.hasLocation) {
                 if (LocationHelper.hasPermission(context)) {
-                    LocationHelper.requestOnce(context) { loc -> if (loc != null) c.updateLocation(loc.copy(name = c.cities?.nearest(loc.latitude, loc.longitude)?.let { "Near ${it.name}" } ?: "Current location")) }
+                    LocationHelper.requestOnce(context) { loc -> if (loc != null) c.updateLocation(loc.copy(name = c.cities?.nearest(loc.latitude, loc.longitude)?.let { "Near ${it.name}" } ?: "Current location", timeZoneId = java.util.TimeZone.getDefault().id)) }
                 } else permissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION))
             }
         }
@@ -239,7 +239,7 @@ fun SkyglassApp(c: SkyController) {
                     Sheet.LOCATION -> LocationSheet(c,
                         onUseDevice = {
                             if (LocationHelper.hasPermission(context)) {
-                                LocationHelper.requestOnce(context) { loc -> if (loc != null) c.updateLocation(loc.copy(name = c.cities?.nearest(loc.latitude, loc.longitude)?.let { "Near ${it.name}" } ?: "Current location")) }
+                                LocationHelper.requestOnce(context) { loc -> if (loc != null) c.updateLocation(loc.copy(name = c.cities?.nearest(loc.latitude, loc.longitude)?.let { "Near ${it.name}" } ?: "Current location", timeZoneId = java.util.TimeZone.getDefault().id)) }
                             } else permissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION))
                         },
                         onDone = { sheet = Sheet.NONE })
@@ -278,8 +278,7 @@ private fun TopBar(c: SkyController, now: Long, onSearch: () -> Unit, onTime: ()
                 Row(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Filled.AccessTime, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(Modifier.width(6.dp))
-                    Text(DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(now)),
-                        color = MaterialTheme.colorScheme.onSurface, fontSize = 13.sp)
+                    Text(c.formatDateTime(now), color = MaterialTheme.colorScheme.onSurface, fontSize = 13.sp)
                     Spacer(Modifier.width(8.dp))
                     val live = c.clock.isLive
                     val rate = c.clock.rate
@@ -543,12 +542,12 @@ private fun TimeSheet(c: SkyController, now: Long) {
     val context = LocalContext.current
     Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 28.dp)) {
         SheetTitle("Time")
-        Text(DateFormat.getDateTimeInstance(DateFormat.FULL, DateFormat.MEDIUM).format(Date(now)),
+        Text(c.dateTimeFormat(DateFormat.FULL, DateFormat.MEDIUM).format(Date(now)) + (c.zoneLabel(now)?.let { " $it" } ?: ""),
             fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurface)
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilledTonalButton(onClick = {
-                val cal = Calendar.getInstance().apply { timeInMillis = c.clock.now() }
+                val cal = Calendar.getInstance(c.timeZone).apply { timeInMillis = c.clock.now() }
                 DatePickerDialog(context, { _, y, m, d ->
                     cal.set(y, m, d); c.clock.setTime(cal.timeInMillis); c.invalidate()
                 }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).also {
@@ -556,7 +555,7 @@ private fun TimeSheet(c: SkyController, now: Long) {
                 }
             }) { Text("Pick date") }
             FilledTonalButton(onClick = {
-                val cal = Calendar.getInstance().apply { timeInMillis = c.clock.now() }
+                val cal = Calendar.getInstance(c.timeZone).apply { timeInMillis = c.clock.now() }
                 TimePickerDialog(context, { _, h, min ->
                     cal.set(Calendar.HOUR_OF_DAY, h); cal.set(Calendar.MINUTE, min); c.clock.setTime(cal.timeInMillis); c.invalidate()
                 }, cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE), android.text.format.DateFormat.is24HourFormat(context)).also {

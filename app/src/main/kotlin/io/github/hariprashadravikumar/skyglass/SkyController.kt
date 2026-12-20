@@ -97,17 +97,40 @@ class SkyController(private val context: Context) {
     fun info(ref: SkyObjectRef): ObjectInfo? = infoBuilder?.build(ref, snapshot())
 
     fun updateLocation(loc: GeoLocation) {
-        location = loc
+        // Places typed in as coordinates borrow the time zone of a nearby city.
+        val withZone = if (loc.timeZoneId != null) loc else {
+            val near = cities?.nearest(loc.latitude, loc.longitude)
+            val km = near?.let { io.github.hariprashadravikumar.skyglass.core.search.CityIndex.distanceKm(loc.latitude, loc.longitude, it.latitude, it.longitude) }
+            if (near != null && km != null && km < 600 && near.timeZone.isNotEmpty()) loc.copy(timeZoneId = near.timeZone) else loc
+        }
+        location = withZone
         hasLocation = true
-        prefs.edit().putFloat("lat", loc.latitude.toFloat()).putFloat("lon", loc.longitude.toFloat())
-            .putFloat("elev", loc.elevationMeters.toFloat()).putString("loc_name", loc.name).apply()
+        prefs.edit().putFloat("lat", withZone.latitude.toFloat()).putFloat("lon", withZone.longitude.toFloat())
+            .putFloat("elev", withZone.elevationMeters.toFloat()).putString("loc_name", withZone.name)
+            .putString("loc_tz", withZone.timeZoneId).apply()
         invalidate()
     }
 
+    /** The observing site's time zone; times in the app are shown in it. */
+    val timeZone: java.util.TimeZone
+        get() = location.timeZoneId?.let { java.util.TimeZone.getTimeZone(it) } ?: java.util.TimeZone.getDefault()
+
+    /** Short zone name, shown next to times when it differs from the phone's own zone. */
+    fun zoneLabel(millis: Long): String? {
+        val tz = timeZone
+        if (tz.getOffset(millis) == java.util.TimeZone.getDefault().getOffset(millis)) return null
+        return tz.getDisplayName(tz.inDaylightTime(Date(millis)), java.util.TimeZone.SHORT)
+    }
+
+    fun timeFormat(): DateFormat = DateFormat.getTimeInstance(DateFormat.SHORT).apply { timeZone = this@SkyController.timeZone }
+    fun dateFormat(style: Int = DateFormat.MEDIUM): DateFormat = DateFormat.getDateInstance(style).apply { timeZone = this@SkyController.timeZone }
+    fun dateTimeFormat(dateStyle: Int = DateFormat.MEDIUM, timeStyle: Int = DateFormat.SHORT): DateFormat =
+        DateFormat.getDateTimeInstance(dateStyle, timeStyle).apply { timeZone = this@SkyController.timeZone }
+
     private fun loadLocation(): GeoLocation = if (prefs.contains("lat")) GeoLocation(
         prefs.getFloat("lat", 0f).toDouble(), prefs.getFloat("lon", 0f).toDouble(),
-        prefs.getFloat("elev", 0f).toDouble(), prefs.getString("loc_name", "") ?: "",
-    ) else GeoLocation(51.4779, -0.0015, 46.0, "Greenwich")
+        prefs.getFloat("elev", 0f).toDouble(), prefs.getString("loc_name", "") ?: "", prefs.getString("loc_tz", null),
+    ) else GeoLocation(51.4779, -0.0015, 46.0, "Greenwich", "Europe/London")
 
     fun toggleNightMode() {
         nightMode = !nightMode
@@ -214,5 +237,5 @@ class SkyController(private val context: Context) {
     }
 
     fun formatDateTime(millis: Long): String =
-        DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(millis))
+        dateTimeFormat().format(Date(millis)) + (zoneLabel(millis)?.let { " $it" } ?: "")
 }

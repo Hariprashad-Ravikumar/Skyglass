@@ -152,7 +152,8 @@ class InfoBuilder(private val data: SkyData, private val formatTime: (Long) -> S
             rows += InfoRow("Distance", "%.4f AU".format(b.distanceAu))
         }
         rows += InfoRow("Apparent diameter", angularSize(b.angularRadiusDeg * 2))
-        if (def == SolarBody.SATURN) rows += InfoRow("Ring tilt", "%.1f°".format(b.ringTiltDeg))
+        // Shown with the usual sign: positive when we see the north face of the rings.
+        if (def == SolarBody.SATURN) rows += InfoRow("Ring tilt", "%+.1f°".format(-b.ringTiltDeg))
         rows += positionRows(b.eqj, snap, b.hor)
         rows += riseSetRows(bodyRiseSet(def.body, snap))
         val subtitle = when {

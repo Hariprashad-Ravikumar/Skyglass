@@ -134,13 +134,17 @@ class Java2DPainter(override val width: Int, override val height: Int, override 
         g.drawString(text, left, y)
     }
 
-    override fun image(pixels: IntArray, size: Int, x: Float, y: Float, drawSize: Float) {
+    override fun image(pixels: IntArray, size: Int, x: Float, y: Float, drawSize: Float, rotationDeg: Float, slot: Int, version: Int) {
         val img = BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB)
         img.setRGB(0, 0, size, size, pixels, 0, size)
-        val old = g.getRenderingHint(RenderingHints.KEY_INTERPOLATION)
+        val old = g.transform
         g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR)
-        g.drawImage(img, (x - drawSize / 2).toInt(), (y - drawSize / 2).toInt(), drawSize.toInt(), drawSize.toInt(), null)
-        if (old != null) g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, old)
+        g.rotate(Math.toRadians(rotationDeg.toDouble()), x.toDouble(), y.toDouble())
+        g.drawImage(img, java.awt.geom.AffineTransform().apply {
+            translate((x - drawSize / 2).toDouble(), (y - drawSize / 2).toDouble())
+            scale(drawSize.toDouble() / size, drawSize.toDouble() / size)
+        }, null)
+        g.transform = old
     }
 
     override fun textWidth(text: String, size: Float, bold: Boolean): Float {

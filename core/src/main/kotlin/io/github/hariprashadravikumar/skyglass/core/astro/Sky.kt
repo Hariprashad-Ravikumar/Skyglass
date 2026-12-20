@@ -29,6 +29,8 @@ data class GeoLocation(
     val longitude: Double,
     val elevationMeters: Double = 0.0,
     val name: String = "",
+    /** IANA time zone such as "America/Los_Angeles", or null to use the phone's zone. */
+    val timeZoneId: String? = null,
 ) {
     val observer get() = Observer(latitude, longitude, elevationMeters)
 }

@@ -23,6 +23,8 @@ class City(
     val latitude: Double,
     val longitude: Double,
     val population: Int,
+    /** IANA time zone, empty when unknown. */
+    val timeZone: String = "",
 ) {
     /** For example "San Jose, California, United States". The region is left out when it repeats the name. */
     val label: String by lazy {
@@ -34,7 +36,7 @@ class City(
     }
 
     /** The city as an observing site. Natural Earth has no heights, so elevation is sea level. */
-    fun toLocation(): GeoLocation = GeoLocation(latitude, longitude, 0.0, label)
+    fun toLocation(): GeoLocation = GeoLocation(latitude, longitude, 0.0, label, timeZone.ifEmpty { null })
 
     override fun toString(): String = label
 }
@@ -192,6 +194,7 @@ class CityIndex(cities: List<City>) {
                         latitude = lat,
                         longitude = lon,
                         population = f[7].toIntOrNull() ?: 0,
+                        timeZone = f.getOrElse(8) { "" },
                     )
                 }
             }

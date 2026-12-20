@@ -24,7 +24,7 @@ private class NullPainter(override val width: Int, override val height: Int, ove
     override fun polygon(xy: FloatArray, pointCount: Int, color: Int) {}
     override fun text(text: String, x: Float, y: Float, size: Float, color: Int, align: Int, bold: Boolean) {}
     override fun textWidth(text: String, size: Float, bold: Boolean): Float = text.length * size * 0.55f
-    override fun image(pixels: IntArray, size: Int, x: Float, y: Float, drawSize: Float) {}
+    override fun image(pixels: IntArray, size: Int, x: Float, y: Float, drawSize: Float, rotationDeg: Float, slot: Int, version: Int) {}
 }
 
 /** Turns off every overlay so only the sky itself is drawn. */
@@ -42,6 +42,7 @@ fun main(args: Array<String>) {
     val t0 = System.nanoTime()
     val data = SkyData.load(FolderDataSource(File("skydata")))
     println("data loaded in ${(System.nanoTime() - t0) / 1e6} ms: ${data.stars.size} stars")
+    io.github.hariprashadravikumar.skyglass.core.render.BodySurface.warmUp()
     val renderer = SkyRenderer(data)
     val sanJose = GeoLocation(37.3382, -121.8863, 25.0, "San Jose")
 

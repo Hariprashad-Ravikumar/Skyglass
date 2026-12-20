@@ -36,32 +36,39 @@ import io.github.hariprashadravikumar.skyglass.core.astro.TonightPlanner
 import io.github.hariprashadravikumar.skyglass.core.render.SkyObjectRef
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.text.DateFormat
 import java.util.Date
 
 /** "What's up tonight" plus the next two months of sky events, worked out for the current place. */
 @Composable
 fun TonightSheet(c: SkyController, onShow: (SkyObjectRef, Long?) -> Unit) {
-    var night by remember { mutableStateOf<NightSummary?>(null) }
-    var events by remember { mutableStateOf<List<SkyEvent>>(emptyList()) }
     val loc = c.location
+    // Results are tied to the place they were worked out for, so a new place never shows old numbers.
+    var night by remember(loc) { mutableStateOf<NightSummary?>(null) }
+    var events by remember(loc) { mutableStateOf<List<SkyEvent>?>(null) }
+    var failed by remember(loc) { mutableStateOf(false) }
     LaunchedEffect(loc) {
         val start = c.clock.now()
-        withContext(Dispatchers.Default) {
-            val planner = TonightPlanner(loc)
-            night = runCatching { planner.night(start) }.getOrNull()
-            events = runCatching { planner.events(start, 60) }.getOrDefault(emptyList())
-        }
+        val planner = TonightPlanner(loc)
+        val n = withContext(Dispatchers.Default) { try { planner.night(start) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { null } }
+        night = n
+        failed = n == null
+        events = withContext(Dispatchers.Default) { try { planner.events(start, 60) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { emptyList() } }
     }
-    val time = DateFormat.getTimeInstance(DateFormat.SHORT)
-    val date = DateFormat.getDateInstance(DateFormat.MEDIUM)
+    val time = c.timeFormat()
+    val date = c.dateFormat()
     fun t(ms: Long?) = ms?.let { time.format(Date(it)) } ?: "—"
 
     Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 28.dp).verticalScroll(rememberScrollState())) {
         Text("Tonight", fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
-        Text(loc.name.ifBlank { "%.2f°, %.2f°".format(loc.latitude, loc.longitude) }, fontSize = 13.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        val zone = c.zoneLabel(c.clock.now())
+        Text(loc.name.ifBlank { "%.2f°, %.2f°".format(loc.latitude, loc.longitude) } + (zone?.let { " · times in $it" } ?: ""),
+            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         val n = night
+        if (n == null && failed) {
+            Spacer(Modifier.height(16.dp))
+            Text("Skyglass couldn't work out tonight's sky for this place.", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            return@Column
+        }
         if (n == null) {
             Spacer(Modifier.height(24.dp))
             CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
@@ -74,7 +81,7 @@ fun TonightSheet(c: SkyController, onShow: (SkyObjectRef, Long?) -> Unit) {
                 n.polarNight -> Line("Sun", "Below the horizon all day")
                 else -> {
                     Line("Sunset", t(n.sunset))
-                    Line("Fully dark", "${t(n.astronomicalDusk)} to ${t(n.astronomicalDawn)}")
+                    Line("Fully dark", if (n.darkness == null) "Not fully dark tonight" else "${t(n.astronomicalDusk)} to ${t(n.astronomicalDawn)}")
                     Line("Sunrise", t(n.sunrise))
                 }
             }
@@ -82,7 +89,12 @@ fun TonightSheet(c: SkyController, onShow: (SkyObjectRef, Long?) -> Unit) {
         Spacer(Modifier.height(10.dp))
         Card(onClick = { onShow(SkyObjectRef.Planet(io.github.hariprashadravikumar.skyglass.core.astro.SolarBody.MOON), null) }) {
             Line("Moon", "${n.moonPhaseName}, %.0f%% lit".format(n.moonIlluminatedFraction * 100))
-            Line("Moonrise / moonset", "${t(n.moonrise)} / ${t(n.moonset)}")
+            val moonUpAtMidnight = io.github.hariprashadravikumar.skyglass.core.astro.SkySnapshot(n.solarMidnight, loc).moon.altitudeDeg > 0
+            Line("Moonrise / moonset", when {
+                n.moonrise == null && n.moonset == null && moonUpAtMidnight -> "Up all night"
+                n.moonrise == null && n.moonset == null -> "Below the horizon all night"
+                else -> "${t(n.moonrise)} / ${t(n.moonset)}"
+            })
             val h = n.moonFreeDarkMillis / 3_600_000.0
             Line("Dark sky without the Moon", if (h < 0.1) "None tonight" else "%.1f hours".format(h))
         }
@@ -103,10 +115,13 @@ fun TonightSheet(c: SkyController, onShow: (SkyObjectRef, Long?) -> Unit) {
             }
         }
         Section("Coming up")
-        if (events.isEmpty()) {
+        val ev = events
+        if (ev == null) {
             Text("Working out the next two months…", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else if (ev.isEmpty()) {
+            Text("No events found for the next two months.", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        for (e in events.take(40)) {
+        for (e in ev.orEmpty().take(40)) {
             val body = e.body
             Row(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))

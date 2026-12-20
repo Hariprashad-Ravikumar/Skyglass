@@ -118,20 +118,29 @@ class AndroidPainter(override val density: Float) : Painter {
         canvas?.drawText(text, x, y, p)
     }
 
-    // One bitmap per source array: the renderer keeps one array per body, and the GPU uploads
-    // bitmaps after the frame is recorded, so two bodies must never share a bitmap.
-    private val bitmaps = HashMap<Long, Bitmap>()
+    // One bitmap per body. The GPU uploads bitmaps after the frame is recorded, so two bodies
+    // must never share one, and pixels are copied only when their version changes.
+    private class Slot(var bitmap: Bitmap, var version: Int)
+    private val slots = HashMap<Int, Slot>()
     private val imagePaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
 
-    override fun image(pixels: IntArray, size: Int, x: Float, y: Float, drawSize: Float) {
+    override fun image(pixels: IntArray, size: Int, x: Float, y: Float, drawSize: Float, rotationDeg: Float, slot: Int, version: Int) {
         val c = canvas ?: return
-        if (bitmaps.size > 24) bitmaps.clear()
-        val key = (System.identityHashCode(pixels).toLong() shl 16) or size.toLong()
-        val bmp = bitmaps.getOrPut(key) { Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888) }
-        bmp.setPixels(pixels, 0, size, 0, 0, size, size)
+        var s = slots[slot]
+        if (s == null || s.bitmap.width != size) {
+            s = Slot(Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888), version - 1)
+            slots[slot] = s
+        }
+        if (s.version != version) {
+            s.bitmap.setPixels(pixels, 0, size, 0, 0, size, size)
+            s.version = version
+        }
         val half = drawSize / 2
         rect.set(x - half, y - half, x + half, y + half)
-        c.drawBitmap(bmp, null, rect, imagePaint)
+        c.save()
+        c.rotate(rotationDeg, x, y)
+        c.drawBitmap(s.bitmap, null, rect, imagePaint)
+        c.restore()
     }
 
     override fun textWidth(text: String, size: Float, bold: Boolean): Float {

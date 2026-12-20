@@ -77,9 +77,14 @@ object BodySurface {
     private val planetMaps = PlanetKind.entries.map { kind -> lazy { PlanetMapBuilder.build(kind) } }
 
     /** Builds every surface map now. Call it once from a background thread to avoid a first-frame stall. */
+    /** True once every surface map exists, so drawing a body never has to build one. */
+    @Volatile var isReady = false
+        private set
+
     fun warmUp() {
         moonMap
         for (k in PlanetKind.entries) planetMap(k)
+        isReady = true
     }
 
     private fun planetMap(kind: PlanetKind): SurfaceMap = planetMaps[kind.ordinal].value

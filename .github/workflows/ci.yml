@@ -73,6 +73,16 @@ jobs:
           profile: pixel_6
           disable-animations: true
           script: ./gradlew --no-daemon :app:connectedDebugAndroidTest || (adb pull /sdcard/Download/skyglass device-screenshots; exit 1); adb pull /sdcard/Download/skyglass device-screenshots
+      - name: Print screenshots into the log
+        if: always()
+        # Lets tools without artifact access fetch the images from the job log.
+        run: |
+          for f in device-screenshots/*.png; do
+            [ -f "$f" ] || continue
+            echo "=====BEGIN $(basename "$f")====="
+            base64 -w 0 "$f"; echo
+            echo "=====END $(basename "$f")====="
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -24,6 +24,7 @@ import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.exp
 import kotlin.math.hypot
+import kotlin.math.ln
 import kotlin.math.log10
 import kotlin.math.max
 import kotlin.math.min
@@ -582,7 +583,7 @@ class SkyRenderer(val data: SkyData) {
                     val r = max(realR, 9f * d)
                     val sunAngle = screenAngleToward(proj, h, snap.sun.hor)
                     if (settings.atmosphere) p.glow(x, y, r * 5f, Colors.argb(((70 * b.phaseFraction + 10) * horizonFade).roundToInt(), 200, 215, 240))
-                    if (r * 2 >= 12f) drawMoonSurface(p, proj, snap, b, x, y, r, sunAngle)
+                    if (r * 2 >= 12f && BodySurface.isReady) drawMoonSurface(p, proj, snap, b, x, y, r, sunAngle)
                     else drawPhaseDisk(p, x, y, r, sunAngle, b.phaseAngleDeg, Colors.rgb(236, 234, 224), Colors.argb(235, 34, 36, 44))
                     addBodyPick(b, x, y, r)
                 }
@@ -621,7 +622,7 @@ class SkyRenderer(val data: SkyData) {
             val r = realR
             if (b.def == SolarBody.SATURN) drawSaturnRings(p, proj, b, x, y, r, back = true)
             val kind = PlanetKind.of(b.def)
-            if (kind != null && r * 2 >= 7f) {
+            if (kind != null && r * 2 >= 7f && BodySurface.isReady) {
                 drawPlanetSurface(p, proj, snap, b, kind, x, y, r)
             } else if (b.def == SolarBody.MERCURY || b.def == SolarBody.VENUS || b.def == SolarBody.MARS) {
                 drawPhaseDisk(p, x, y, r, screenAngleToward(proj, b.hor, snap.sun.hor), b.phaseAngleDeg, color, Colors.argb(200, 20, 20, 24))
@@ -636,7 +637,7 @@ class SkyRenderer(val data: SkyData) {
 
     // ------------------------------------------------------------------ textured disks
 
-    private class SurfaceCache(var key: Long = Long.MIN_VALUE, var size: Int = 0, var pixels: IntArray = IntArray(0))
+    private class SurfaceCache(var key: Long = Long.MIN_VALUE, var size: Int = 0, var pixels: IntArray = IntArray(0), var version: Int = 0)
     private val surfaces = HashMap<SolarBody, SurfaceCache>()
 
     private fun quant(v: Double, step: Double) = Math.round(v / step)
@@ -647,50 +648,66 @@ class SkyRenderer(val data: SkyData) {
         return h
     }
 
-    /** Re-renders a body's image only when what it shows has changed enough to see. */
-    private fun cachedSurface(body: SolarBody, size: Int, key: Long, render: (IntArray) -> IntArray): IntArray {
-        val c = surfaces.getOrPut(body) { SurfaceCache() }
-        if (c.key == key && c.size == size) return c.pixels
-        if (c.pixels.size < size * size) c.pixels = IntArray(size * size)
-        c.pixels = render(c.pixels)
-        c.key = key; c.size = size
-        return c.pixels
+    /**
+     * Images are rendered with the body's north pointing up and turned on screen afterwards, and
+     * their size snaps to steps 12% apart. Panning and zooming then reuse the same image.
+     */
+    private fun surfaceSize(r: Float, max: Int): Int {
+        val want = kotlin.math.ceil(r * 2.0).coerceIn(8.0, max.toDouble())
+        val step = kotlin.math.ceil(ln(want / 8.0) / ln(1.12))
+        return (8.0 * 1.12.pow(step)).roundToInt().coerceIn(8, max)
     }
 
+    private fun cachedSurface(body: SolarBody, size: Int, key: Long, render: (IntArray) -> IntArray): SurfaceCache {
+        val c = surfaces.getOrPut(body) { SurfaceCache() }
+        if (c.key == key && c.size == size) return c
+        if (c.pixels.size < size * size) c.pixels = IntArray(size * size)
+        c.pixels = render(c.pixels)
+        c.key = key; c.size = size; c.version++
+        return c
+    }
+
+    private val northUp = -Math.PI / 2
+
     private fun drawMoonSurface(p: Painter, proj: Projection, snap: SkySnapshot, b: BodyState, x: Float, y: Float, r: Float, sunAngle: Double) {
-        val size = kotlin.math.ceil(r * 2.0).toInt().coerceIn(8, 320)
+        val size = surfaceSize(r, 320)
         val axis = snap.axis(b.def.body)
         val north = poleScreenAngle(proj, b, axis.ra * 15.0, axis.dec) { snap.toHorizontal(it, withAberration = false) }
         val lib = snap.moonLibration
         val sky = lastFrame.skyBrightness
         val earthshine = ((1 - b.phaseFraction).pow(1.5) * (1 - sky)).toFloat()
         val darkAlpha = (1f - sky * 0.95f).coerceIn(0f, 1f)
-        val key = surfaceKey(size.toLong(), quant(sunAngle, 0.01), quant(b.phaseAngleDeg, 0.25), quant(north, 0.01),
+        val sunRel = sunAngle - north + northUp
+        val key = surfaceKey(size.toLong(), quant(sunRel, 0.01), quant(b.phaseAngleDeg, 0.25),
             quant(lib.elat, 0.1), quant(lib.elon, 0.1), quant(earthshine.toDouble(), 0.02), quant(darkAlpha.toDouble(), 0.05))
-        val px = cachedSurface(b.def, size, key) { out ->
-            BodySurface.renderMoon(size, BodySurface.sunDirection(sunAngle, b.phaseAngleDeg), lib.elat, lib.elon, north,
+        val c = cachedSurface(b.def, size, key) { out ->
+            BodySurface.renderMoon(size, BodySurface.sunDirection(sunRel, b.phaseAngleDeg), lib.elat, lib.elon, northUp,
                 earthshine, darkAlpha, out)
         }
-        p.image(px, size, x, y, r * 2f)
+        p.image(c.pixels, size, x, y, r * 2f, Math.toDegrees(north - northUp).toFloat(), b.def.ordinal, c.version)
     }
 
     private fun drawPlanetSurface(p: Painter, proj: Projection, snap: SkySnapshot, b: BodyState, kind: PlanetKind, x: Float, y: Float, r: Float) {
-        val size = kotlin.math.ceil(r * 2.0).toInt().coerceIn(6, 256)
+        val size = surfaceSize(r, 256)
         val sunAngle = screenAngleToward(proj, b.hor, snap.sun.hor)
         val north = poleScreenAngle(proj, b, kind.poleRaDeg, kind.poleDecDeg) { snap.toHorizontal(it, withAberration = false) }
         val phaseAware = kind != PlanetKind.URANUS && kind != PlanetKind.NEPTUNE
         var meridian = 0.0
         if (kind == PlanetKind.JUPITER) {
             val axis = snap.axis(b.def.body)
-            meridian = BodySurface.subObserverPoint(axis.ra * 15.0, axis.dec, BodySurface.jupiterSystemIISpinDeg(snap.time.tt), -b.eqj)[1]
+            // We see Jupiter as it was when the light left, about 35 to 50 minutes earlier.
+            val emitted = snap.time.tt - b.distanceAu * 0.0057755183
+            meridian = BodySurface.subObserverPoint(axis.ra * 15.0, axis.dec, BodySurface.jupiterSystemIISpinDeg(emitted), -b.eqj)[1]
         }
-        val subLat = if (kind == PlanetKind.SATURN) b.ringTiltDeg else 0.0
-        val key = surfaceKey(size.toLong(), quant(sunAngle, 0.02), quant(b.phaseAngleDeg, 0.5), quant(north, 0.01), quant(meridian, 1.0), quant(subLat, 0.2))
-        val px = cachedSurface(b.def, size, key) { out ->
-            BodySurface.renderPlanet(kind, size, BodySurface.sunDirection(sunAngle, b.phaseAngleDeg), north, phaseAware,
+        // Astronomy Engine's ringTilt has the opposite sign to the usual B (north face toward us > 0).
+        val subLat = if (kind == PlanetKind.SATURN) -b.ringTiltDeg else 0.0
+        val sunRel = sunAngle - north + northUp
+        val key = surfaceKey(size.toLong(), quant(sunRel, 0.02), quant(b.phaseAngleDeg, 0.5), quant(meridian, 1.0), quant(subLat, 0.2))
+        val c = cachedSurface(b.def, size, key) { out ->
+            BodySurface.renderPlanet(kind, size, BodySurface.sunDirection(sunRel, b.phaseAngleDeg), northUp, phaseAware,
                 centralMeridianDeg = meridian, subObserverLatDeg = subLat, out = out)
         }
-        p.image(px, size, x, y, r * 2f)
+        p.image(c.pixels, size, x, y, r * 2f, Math.toDegrees(north - northUp).toFloat(), b.def.ordinal, c.version)
     }
 
     private fun drawJovianMoons(p: Painter, proj: Projection, snap: SkySnapshot, jupiter: BodyState, d: Float) {
@@ -730,7 +747,8 @@ class SkyRenderer(val data: SkyData) {
         }
         // Then only the near half again, on top of the globe. With the north face toward us
         // (positive tilt) the near half lies on the side away from the north pole.
-        val side = if (b.ringTiltDeg >= 0) -1.0 else 1.0
+        // Astronomy Engine's ringTilt has the opposite sign to the usual B (north face toward us > 0).
+        val side = if (-b.ringTiltDeg >= 0) -1.0 else 1.0
         val major = Math.toRadians(rot.toDouble())
         val mx = cos(major); val my = sin(major)
         val nx = -my; val ny = mx                    // ring minor axis direction on screen
