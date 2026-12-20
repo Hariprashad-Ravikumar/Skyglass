@@ -276,7 +276,7 @@ class SkyController(private val context: Context) {
 
     /** The observing site's time zone; times in the app are shown in it. */
     val timeZone: java.util.TimeZone
-        get() = location.timeZoneId?.let { java.util.TimeZone.getTimeZone(it) } ?: java.util.TimeZone.getDefault()
+        get() = location.timeZone()
 
     /** Short zone name, shown next to times when it differs from the phone's own zone. */
     fun zoneLabel(millis: Long): String? {

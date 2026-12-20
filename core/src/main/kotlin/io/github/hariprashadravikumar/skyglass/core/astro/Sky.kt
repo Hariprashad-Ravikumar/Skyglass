@@ -33,6 +33,10 @@ data class GeoLocation(
     val timeZoneId: String? = null,
 ) {
     val observer get() = Observer(latitude, longitude, elevationMeters)
+
+    /** The site's time zone, or [fallback] (the phone's zone) when the place has none. */
+    fun timeZone(fallback: java.util.TimeZone = java.util.TimeZone.getDefault()): java.util.TimeZone =
+        timeZoneId?.let { java.util.TimeZone.getTimeZone(it) } ?: fallback
 }
 
 const val AU_KM = 149_597_870.7
