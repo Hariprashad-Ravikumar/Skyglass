@@ -3,6 +3,7 @@ package io.github.hariprashadravikumar.skyglass
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -10,7 +11,12 @@ import io.github.hariprashadravikumar.skyglass.core.astro.GeoLocation
 import io.github.hariprashadravikumar.skyglass.core.astro.InfoBuilder
 import io.github.hariprashadravikumar.skyglass.core.astro.ObjectInfo
 import io.github.hariprashadravikumar.skyglass.core.astro.SkySnapshot
+import io.github.hariprashadravikumar.skyglass.core.astro.Refraction
 import io.github.hariprashadravikumar.skyglass.core.astro.horizontalAzimuth
+import io.github.hariprashadravikumar.skyglass.core.astro.horizontalVector
+import io.github.hariprashadravikumar.skyglass.core.math.lat
+import io.github.hariprashadravikumar.skyglass.core.math.lon
+import io.github.hariprashadravikumar.skyglass.core.math.wrap360
 import io.github.hariprashadravikumar.skyglass.core.data.DataSource
 import io.github.hariprashadravikumar.skyglass.core.data.SkyData
 import io.github.hariprashadravikumar.skyglass.core.math.Vec3
@@ -59,6 +65,71 @@ class SkyController(private val context: Context) {
     var frameTick by mutableIntStateOf(0)
 
     var invalidate: () -> Unit = {}
+
+    /** True until the first-run tips have been dismissed once. */
+    var showTips by mutableStateOf(!prefs.getBoolean("tips_seen", false))
+        private set
+
+    fun dismissTips() {
+        showTips = false
+        prefs.edit().putBoolean("tips_seen", true).apply()
+    }
+
+    /** Hides the tips for this run only, for scripted screenshots. */
+    fun hideTipsForSession() { showTips = false }
+
+    /** Which eyepiece or binocular circle to draw in the middle of the screen. */
+    var fovCircle by mutableStateOf(FovCircle.entries.getOrElse(prefs.getInt("fov_mode", 0)) { FovCircle.NONE })
+        private set
+    /** Size of the custom circle in degrees. */
+    var fovCustomDeg by mutableFloatStateOf(prefs.getFloat("fov_custom", 2f))
+        private set
+
+    fun setFovCircle(mode: FovCircle) {
+        fovCircle = mode
+        prefs.edit().putInt("fov_mode", mode.ordinal).apply()
+        invalidate()
+    }
+
+    fun setFovCustom(deg: Float) {
+        fovCustomDeg = deg
+        prefs.edit().putFloat("fov_custom", deg).apply()
+        invalidate()
+    }
+
+    /** Diameter of the field-of-view circle in degrees, or null when none is chosen. */
+    val fovCircleDeg: Double?
+        get() = when (val m = fovCircle) {
+            FovCircle.NONE -> null
+            FovCircle.CUSTOM -> fovCustomDeg.toDouble()
+            else -> m.degrees
+        }
+
+    /** Text drawn next to the circle. */
+    val fovCircleLabel: String
+        get() = when (val m = fovCircle) {
+            FovCircle.CUSTOM -> "Field of view ${formatDegrees(fovCustomDeg.toDouble())}"
+            else -> m.label
+        }
+
+    /** The point the user long-pressed, with its coordinates; null when nothing is shown. */
+    var pointedAt by mutableStateOf<SkyPoint?>(null)
+
+    /** Works out the coordinates under a screen point given as an apparent (refracted) horizontal vector. */
+    fun describePoint(apparent: Vec3): SkyPoint {
+        val snap = snapshot()
+        val az = horizontalAzimuth(apparent)
+        val appAlt = Math.toDegrees(asin(apparent.z.coerceIn(-1.0, 1.0)))
+        // Take the refraction back out to get the true direction, then turn it into RA and Dec.
+        var geoAlt = appAlt
+        repeat(4) { geoAlt = appAlt - Refraction.angle(geoAlt) }
+        val hor = horizontalVector(az, geoAlt)
+        val eqj = ((snap.horToEqj * hor) - snap.aberration).normalized()
+        val eqd = snap.eqjToEqd * eqj
+        val raHours = wrap360(Math.toDegrees(eqd.lon())) / 15.0
+        val decDeg = Math.toDegrees(eqd.lat())
+        return SkyPoint(apparent, az, appAlt, raHours, decDeg)
+    }
 
     private var cachedSnap: SkySnapshot? = null
 
@@ -239,3 +310,27 @@ class SkyController(private val context: Context) {
     fun formatDateTime(millis: Long): String =
         dateTimeFormat().format(Date(millis)) + (zoneLabel(millis)?.let { " $it" } ?: "")
 }
+
+/** Circles that show what a pair of binoculars, a finder or a telescope would take in. */
+enum class FovCircle(val label: String, val degrees: Double) {
+    NONE("None", 0.0),
+    BINOCULARS("Binoculars 7°", 7.0),
+    FINDER("Finder 5°", 5.0),
+    TELESCOPE_WIDE("Telescope 1°", 1.0),
+    TELESCOPE_NARROW("Telescope 0.5°", 0.5),
+    CUSTOM("Custom", 0.0),
+}
+
+/** A long-pressed point: where it is on the screen's sky and its coordinates. */
+class SkyPoint(
+    /** Apparent horizontal direction, used to mark the spot. */
+    val hor: Vec3,
+    val azimuthDeg: Double,
+    val altitudeDeg: Double,
+    /** Right ascension of date in hours. */
+    val raHours: Double,
+    /** Declination of date in degrees. */
+    val decDeg: Double,
+)
+
+fun formatDegrees(deg: Double): String = if (deg >= 10) "%.0f°".format(deg) else if (deg >= 1) "%.1f°".format(deg) else "%.0f′".format(deg * 60)

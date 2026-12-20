@@ -19,6 +19,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -59,6 +60,8 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.BlurOn
 import androidx.compose.material.icons.outlined.Grid4x4
@@ -67,6 +70,8 @@ import androidx.compose.material.icons.outlined.Timeline
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -87,6 +92,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -104,7 +110,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import io.github.hariprashadravikumar.skyglass.FovCircle
 import io.github.hariprashadravikumar.skyglass.LocationHelper
+import io.github.hariprashadravikumar.skyglass.ShareSky
+import io.github.hariprashadravikumar.skyglass.SkyPoint
+import io.github.hariprashadravikumar.skyglass.formatDegrees
 import io.github.hariprashadravikumar.skyglass.SkyController
 import io.github.hariprashadravikumar.skyglass.SkyView
 import io.github.hariprashadravikumar.skyglass.core.astro.GeoLocation
@@ -112,15 +122,18 @@ import io.github.hariprashadravikumar.skyglass.core.render.SkyObjectRef
 import io.github.hariprashadravikumar.skyglass.core.render.SkySettings
 import io.github.hariprashadravikumar.skyglass.core.search.SearchResult
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import java.text.DateFormat
 import java.util.Calendar
 import java.util.Date
 import kotlin.math.abs
+import kotlin.math.log10
+import kotlin.math.pow
 import kotlin.math.roundToInt
 
-private val Accent = Color(0xFFFFC857)
-private val Glass = Color(0xCC0E1426)
-private val GlassStrong = Color(0xF00E1426)
+internal val Accent = Color(0xFFFFC857)
+internal val Glass = Color(0xCC0E1426)
+internal val GlassStrong = Color(0xF00E1426)
 
 private val SkyglassColors = darkColorScheme(
     primary = Accent,
@@ -136,7 +149,7 @@ private val SkyglassColors = darkColorScheme(
     outline = Color(0xFF3A4766),
 )
 
-private enum class Sheet { NONE, LAYERS, TIME, LOCATION, TONIGHT }
+private enum class Sheet { NONE, LAYERS, TIME, LOCATION, TONIGHT, ABOUT }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -146,6 +159,11 @@ fun SkyglassApp(c: SkyController) {
         var sheet by remember { mutableStateOf(Sheet.NONE) }
         var searching by remember { mutableStateOf(false) }
         var skyView by remember { mutableStateOf<SkyView?>(null) }
+        val scope = rememberCoroutineScope()
+        val shareView: () -> Unit = {
+            sheet = Sheet.NONE
+            skyView?.let { v -> scope.launch { ShareSky.share(context, v, c) } }
+        }
 
         val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
             if (granted.values.any { it }) {
@@ -195,6 +213,19 @@ fun SkyglassApp(c: SkyController) {
             )
 
             Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding()) {
+                val point = c.pointedAt
+                val lastPoint = remember { mutableStateOf<SkyPoint?>(null) }
+                if (point != null) lastPoint.value = point
+                // The coordinates card goes away by itself after a while.
+                LaunchedEffect(point) {
+                    if (point != null) {
+                        delay(12_000)
+                        if (c.pointedAt === point) { c.pointedAt = null; skyView?.invalidate() }
+                    }
+                }
+                AnimatedVisibility(visible = point != null, enter = slideInVertically { it } + fadeIn(), exit = slideOutVertically { it } + fadeOut()) {
+                    lastPoint.value?.let { shown -> PointCard(shown) { c.pointedAt = null; skyView?.invalidate() } }
+                }
                 val sel = c.selection
                 // Keep showing the last object while the card slides away.
                 val lastShown = remember { mutableStateOf<SkyObjectRef?>(null) }
@@ -220,6 +251,8 @@ fun SkyglassApp(c: SkyController) {
                 }
                 c.goTo(result.ref, zoom)
             }
+
+            if (c.showTips && c.data != null && !searching) FirstRunTips(onDone = { c.dismissTips() })
         }
 
         if (sheet != Sheet.NONE) {
@@ -229,7 +262,8 @@ fun SkyglassApp(c: SkyController) {
                 val sheetView = LocalView.current
                 DisposableEffect(c.nightMode) { applyRedFilter(sheetView.rootView, c.nightMode); onDispose {} }
                 when (sheet) {
-                    Sheet.LAYERS -> LayersSheet(c)
+                    Sheet.LAYERS -> LayersSheet(c, onShare = shareView, onAbout = { sheet = Sheet.ABOUT })
+                    Sheet.ABOUT -> AboutSheet()
                     Sheet.TIME -> TimeSheet(c, now)
                     Sheet.TONIGHT -> TonightSheet(c) { ref, atTime ->
                         sheet = Sheet.NONE
@@ -461,11 +495,18 @@ private fun ResultRow(r: SearchResult, onClick: () -> Unit) {
 // ---------------------------------------------------------------------- layers
 
 @Composable
-private fun LayersSheet(c: SkyController) {
+private fun LayersSheet(c: SkyController, onShare: () -> Unit, onAbout: () -> Unit) {
     @Suppress("UNUSED_EXPRESSION") c.settingsVersion
     val s = c.settings
     Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp).verticalScroll(rememberScrollState())) {
-        SheetTitle("Sky layers")
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f)) { SheetTitle("Sky layers") }
+            FilledTonalButton(onClick = onShare) {
+                Icon(Icons.Filled.Share, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("Share view")
+            }
+        }
         SectionLabel("Constellations")
         Toggle("Lines", s.constellationLines) { c.updateSettings { constellationLines = it } }
         Toggle("Names", s.constellationNames) { c.updateSettings { constellationNames = it } }
@@ -482,6 +523,7 @@ private fun LayersSheet(c: SkyController) {
         Toggle("Ecliptic", s.ecliptic) { c.updateSettings { ecliptic = it } }
         Toggle("Celestial equator", s.celestialEquator) { c.updateSettings { celestialEquator = it } }
         Toggle("Meridian", s.meridian) { c.updateSettings { meridian = it } }
+        FovSection(c)
         SectionLabel("Landscape")
         Toggle("Atmosphere", s.atmosphere) { c.updateSettings { atmosphere = it } }
         Toggle("Ground", s.ground) { c.updateSettings { ground = it } }
@@ -494,9 +536,43 @@ private fun LayersSheet(c: SkyController) {
         Slider(value = s.magnitudeBoost, onValueChange = { v -> c.updateSettings { magnitudeBoost = v } }, valueRange = -2f..2f)
         Spacer(Modifier.height(8.dp))
         OutlinedButton(onClick = { c.updateSettings { resetTo(SkySettings()) } }) { Text("Reset to defaults") }
-        Spacer(Modifier.height(16.dp))
-        Text("Skyglass is free and open source. Star data: HYG v4.1 (Hipparcos, Yale, Gliese). Planet positions: Astronomy Engine.",
-            fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        HorizontalDivider(Modifier.padding(vertical = 16.dp))
+        TextButton(onClick = onAbout) {
+            Icon(Icons.Outlined.Info, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text("About Skyglass, credits and licenses")
+        }
+    }
+}
+
+/** Lets the user draw a binocular or telescope circle in the middle of the view. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun FovSection(c: SkyController) {
+    SectionLabel("Show field of view")
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (mode in FovCircle.entries) {
+            FilterChip(
+                selected = c.fovCircle == mode,
+                onClick = { c.setFovCircle(mode) },
+                label = { Text(mode.label) },
+                colors = FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = Accent.copy(alpha = 0.22f),
+                    selectedLabelColor = Accent,
+                ),
+            )
+        }
+    }
+    if (c.fovCircle == FovCircle.CUSTOM) {
+        // A log scale so small telescope fields are as easy to set as wide binocular ones.
+        val minLog = log10(0.1f); val maxLog = log10(20f)
+        Text("Circle size: ${formatDegrees(c.fovCustomDeg.toDouble())}", fontSize = 13.sp,
+            color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(top = 8.dp))
+        Slider(
+            value = log10(c.fovCustomDeg).coerceIn(minLog, maxLog),
+            onValueChange = { v -> c.setFovCustom(10f.pow(v)) },
+            valueRange = minLog..maxLog,
+        )
     }
 }
 
@@ -515,13 +591,13 @@ private fun bortleName(b: Int) = when (b) {
 }
 
 @Composable
-private fun SheetTitle(t: String) {
+internal fun SheetTitle(t: String) {
     Text(t, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface,
         modifier = Modifier.padding(bottom = 8.dp))
 }
 
 @Composable
-private fun SectionLabel(t: String) {
+internal fun SectionLabel(t: String) {
     Text(t, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Medium,
         modifier = Modifier.padding(top = 14.dp, bottom = 4.dp))
 }

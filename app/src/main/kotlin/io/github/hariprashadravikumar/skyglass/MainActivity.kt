@@ -43,6 +43,8 @@ class MainActivity : ComponentActivity() {
     /** Debug builds accept a scripted scene so CI can take repeatable screenshots. */
     private fun applyTestExtras() {
         val e = intent?.extras ?: return
+        // Scripted scenes are for screenshots, so keep the first-run tips out of them.
+        if (e.keySet().any { it.startsWith("skyglass.") }) controller.hideTipsForSession()
         if (e.containsKey(EXTRA_LAT)) {
             controller.updateLocation(io.github.hariprashadravikumar.skyglass.core.astro.GeoLocation(
                 e.getDouble(EXTRA_LAT), e.getDouble(EXTRA_LON), 0.0, "San Jose"))
