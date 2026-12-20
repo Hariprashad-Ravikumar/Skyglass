@@ -44,7 +44,7 @@ class MainActivity : ComponentActivity() {
     private fun applyTestExtras() {
         val e = intent?.extras ?: return
         if (e.containsKey(EXTRA_LAT)) {
-            controller.setLocation(io.github.hariprashadravikumar.skyglass.core.astro.GeoLocation(
+            controller.updateLocation(io.github.hariprashadravikumar.skyglass.core.astro.GeoLocation(
                 e.getDouble(EXTRA_LAT), e.getDouble(EXTRA_LON), 0.0, "San Jose"))
         }
         if (e.containsKey(EXTRA_TIME)) { controller.clock.setTime(e.getLong(EXTRA_TIME)); controller.clock.setRate(0.0) }

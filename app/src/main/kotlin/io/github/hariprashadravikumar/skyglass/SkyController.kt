@@ -91,7 +91,7 @@ class SkyController(private val context: Context) {
 
     fun info(ref: SkyObjectRef): ObjectInfo? = infoBuilder?.build(ref, snapshot())
 
-    fun setLocation(loc: GeoLocation) {
+    fun updateLocation(loc: GeoLocation) {
         location = loc
         hasLocation = true
         prefs.edit().putFloat("lat", loc.latitude.toFloat()).putFloat("lon", loc.longitude.toFloat())

@@ -148,13 +148,13 @@ fun SkyglassApp(c: SkyController) {
 
         val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
             if (granted.values.any { it }) {
-                LocationHelper.requestOnce(context) { loc -> if (loc != null) c.setLocation(loc.copy(name = "Current location")) }
+                LocationHelper.requestOnce(context) { loc -> if (loc != null) c.updateLocation(loc.copy(name = "Current location")) }
             } else if (!c.hasLocation) sheet = Sheet.LOCATION
         }
         LaunchedEffect(Unit) {
             if (!c.hasLocation) {
                 if (LocationHelper.hasPermission(context)) {
-                    LocationHelper.requestOnce(context) { loc -> if (loc != null) c.setLocation(loc.copy(name = "Current location")) }
+                    LocationHelper.requestOnce(context) { loc -> if (loc != null) c.updateLocation(loc.copy(name = "Current location")) }
                 } else permissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION))
             }
         }
@@ -232,7 +232,7 @@ fun SkyglassApp(c: SkyController) {
                     Sheet.LOCATION -> LocationSheet(c,
                         onUseDevice = {
                             if (LocationHelper.hasPermission(context)) {
-                                LocationHelper.requestOnce(context) { loc -> if (loc != null) c.setLocation(loc.copy(name = "Current location")) }
+                                LocationHelper.requestOnce(context) { loc -> if (loc != null) c.updateLocation(loc.copy(name = "Current location")) }
                             } else permissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION))
                         },
                         onDone = { sheet = Sheet.NONE })
@@ -625,7 +625,7 @@ private fun LocationSheet(c: SkyController, onUseDevice: () -> Unit, onDone: () 
             if (la == null || lo == null || la !in -90.0..90.0 || lo !in -180.0..180.0) {
                 error = "Latitude runs from −90 to 90 and longitude from −180 to 180."
             } else {
-                c.setLocation(GeoLocation(la, lo, 0.0, name.trim()))
+                c.updateLocation(GeoLocation(la, lo, 0.0, name.trim()))
                 onDone()
             }
         }) { Text("Save location") }
