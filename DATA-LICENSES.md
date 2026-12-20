@@ -9,6 +9,7 @@ The app code is MIT licensed (see `LICENSE`). The sky data in `skydata/` is buil
 | `dsos.tsv` | [OpenNGC](https://github.com/mattiaverga/OpenNGC) by Mattia Verga (NGC, IC and Messier objects), plus Messier entries from d3-celestial for the few objects outside NGC/IC | CC BY-SA 4.0 (OpenNGC), BSD 3-Clause (d3-celestial) |
 | `constellations.tsv` | [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn: stick figures after the IAU constellation charts, label positions, and boundaries from Davenhall & Leggett (1989), VizieR VI/49 | BSD 3-Clause |
 | `milkyway.bin` | Milky Way outline contours from d3-celestial, after the Milky Way Outline Catalog by José R. Vieira, rasterised and smoothed by `tools/build_data.py` | BSD 3-Clause (d3-celestial) |
+| `cities.tsv` | [Natural Earth](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/) 1:10m Populated Places (simple), 7,342 cities and towns with region, country, position and population; built by `tools/build_cities.py`, which shortens a few country names and fixes one source typo | Public domain |
 
 Because two sources are CC BY-SA 4.0, anyone who redistributes changed versions of
 `stars.bin`, `stars_names.tsv` or `dsos.tsv` must share them under the same license and keep the credits above.
