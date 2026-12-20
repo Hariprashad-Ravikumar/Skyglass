@@ -1,0 +1,9199 @@
+0	Sirius	Alp	9	CMa	A0m...	
+1	Canopus	Alp		Car	F0Ib	
+2	Arcturus	Alp	16	Boo	K2IIIp	
+3	Rigil Kentaurus	Alp-1		Cen	G2V	
+4	Vega	Alp	3	Lyr	A0Vvar	
+5	Capella	Alp	13	Aur	M1: comp	
+6	Rigel	Bet	19	Ori	B8Ia	
+7	Procyon	Alp	10	CMi	F5IV-V	
+8	Achernar	Alp		Eri	B3Vp	Alp
+9	Betelgeuse	Alp	58	Ori	M2Ib	Alp
+10	Hadar	Bet		Cen	B1III	Bet
+11	Altair	Alp	53	Aql	A7IV-V	Alp
+12	Acrux	Alp-1		Cru	B0.5IV	
+13	Aldebaran	Alp	87	Tau	K5III	Alp
+14				Aur	G0 III	
+15	Spica	Alp	67	Vir	B1V	Alp
+16	Antares	Alp	21	Sco	M1Ib + B2.5V	Alp
+17	Pollux	Bet	78	Gem	K0IIIvar	
+18	Fomalhaut	Alp	24	PsA	A3V	
+19	Mimosa	Bet		Cru	B0.5III	Bet
+20	Deneb	Alp	50	Cyg	A2Ia	Alp
+21	Toliman	Alp-2		Cen	K1V	
+22	Regulus	Alp	32	Leo	B7V	
+23	Adhara	Eps	21	CMa	B2II	
+24	Castor	Alp	66	Gem	A2Vm	
+25	Gacrux	Gam		Cru	M4III	
+26	Shaula	Lam	35	Sco	B1.5IV+...	Lam
+27	Bellatrix	Gam	24	Ori	B2III	
+28	Elnath	Bet	112	Tau	B7III	
+29	Miaplacidus	Bet		Car	A2IV	
+30	Alnilam	Eps	46	Ori	B0Ia	Eps
+31	Alnair	Alp		Gru	B7IV	
+32	Alnitak	Zet	50	Ori	O9.5Ib SB	
+33		Gam-2		Vel	WC8 + O9I	Gam-2
+34	Alioth	Eps	77	UMa	A0p	Eps
+35	Mirfak	Alp	33	Per	F5Ib	
+36	Kaus Australis	Eps	20	Sgr	B9.5III	
+37	Dubhe	Alp	50	UMa	F7V comp	
+38	Wezen	Del	25	CMa	F8Ia	
+39	Alkaid	Eta	85	UMa	B3V SB	
+40	Avior	Eps		Car	K3III+B2V	
+41	Sargas	The		Sco	F1II	
+42	Menkalinan	Bet	34	Aur	A2V	Bet
+43	Atria	Alp		TrA	K2IIb-IIIa	
+44	Alhena	Gam	24	Gem	A0IV	
+45	Alsephina	Del		Vel	A1V	Del
+46	Peacock	Alp		Pav	B2IV	
+47	Polaris	Alp	1	UMi	F7:Ib-IIv SB	Alp
+48	Mirzam	Bet	2	CMa	B1II/III	Bet
+49	Alphard	Alp	30	Hya	K3III	
+50	Hamal	Alp	13	Ari	K2III	
+51	Algieba	Gam-1	41	Leo	K0III	
+52	Diphda	Bet	16	Cet	K0III	
+53	Nunki	Sig	34	Sgr	B2.5V	
+54	Menkent	The	5	Cen	K0IIIb	
+55	Alpheratz	Alp	21	And	B9p	Alp
+56	Mirach	Bet	43	And	M0IIIvar	
+57	Saiph	Kap	53	Ori	B0.5Iavar	
+58	Kochab	Bet	7	UMi	K4IIIvar	
+59	Tiaki	Bet		Gru	M5III	
+60	Rasalhague	Alp	55	Oph	A5III	
+61	Algol	Bet	26	Per	B8V	Bet
+62	Almach	Gam-1	57	And	B8V	
+63	Denebola	Bet	94	Leo	A3Vvar	
+64	Cih	Gam	27	Cas	B0IV:evar	Gam
+65		Gam		Cen	A1IV	
+66	Naos	Zet		Pup	O5IAf	Zet
+67	Aspidiske	Iot		Car	A8Ib	
+68	Alphecca	Alp	5	CrB	A0V	Alp
+69	Suhail	Lam		Vel	K4Ib-II	Lam
+70	Mizar	Zet	79	UMa	A2V	
+71	Sadr	Gam	37	Cyg	F8Ib	
+72	Schedar	Alp	18	Cas	K0II-IIIvar	Alp
+73	Eltanin	Gam	33	Dra	K5III	
+74	Mintaka	Del	34	Ori	O9.5II	Del
+75	Caph	Bet	11	Cas	F2III-IV	Bet
+76		Eps		Cen	B1III	Eps
+77	Dschubba	Del	7	Sco	B0.2IV	Del
+78	Larawag	Eps	26	Sco	K2IIIb	
+79		Alp		Lup	B1.5III	Alp
+80		Eta		Cen	B1Vn + A	Eta
+81	Merak	Bet	48	UMa	A1V	
+82	Izar	Eps	36	Boo	A0	
+83	Enif	Eps	8	Peg	K2Ibvar	Eps
+84		Kap		Sco	B1.5III	Kap
+85	Ankaa	Alp		Phe	K0III...	
+86	Phecda	Gam	64	UMa	A0V SB	
+87	Sabik	Eta	35	Oph	A2.5Va	
+88	Scheat	Bet	53	Peg	M2II-IIIvar	Bet
+89	Aludra	Eta	31	CMa	B5Ia	Eta
+90	Alderamin	Alp	5	Cep	A7IV-V	
+91	Markeb	Kap		Vel	B2IV	
+92	Aljanah	Eps	53	Cyg	K0III	
+93	Markab	Alp	54	Peg	B9.5III	
+94	Menkar	Alp	92	Cet	M2III	Alp
+95		Zet	13	Oph	O9.5V	Zet
+96		Zet		Cen	B2.5IV	
+97	Zosma	Del	68	Leo	A4V	
+98	Acrab	Bet-1	8	Sco	B0.5V	
+99	Arneb	Alp	11	Lep	F0Ib	
+100		Del		Cen	B2IVne	Del
+101	Gienah	Gam	4	Crv	B8III	
+102	Ascella	Zet	38	Sgr	A3IV	
+103	Zubeneschamali	Bet	27	Lib	B8V	
+104	Unukalhai	Alp	24	Ser	K2III	
+105	Sheratan	Bet	6	Ari	A5V...	
+106	Phact	Alp		Col	B7IV	
+107	Mahasim	The	37	Aur	A0p Si	The
+108	Kraz	Bet	9	Crv	G5II	
+109	Ruchbah	Del	37	Cas	A5Vv SB	Del
+110	Muphrid	Eta	8	Boo	G0IV	
+111		Bet		Lup	B2III	
+112	Hassaleh	Iot	3	Aur	K3IIvar	
+113		Mu		Vel	G5III SB	
+114		Alp		Mus	B2IV-V	Alp
+115	Lesath	Ups	34	Sco	B2IV	
+116		Pi		Pup	K3Ib	Pi
+117	Kaus Media	Del	19	Sgr	K3III	
+118	Tarazed	Gam	50	Aql	K3II	
+119	Yed Prior	Del	1	Oph	M1III	
+120	Athebyne	Eta	14	Dra	G8III	
+121		The		Car	B0Vp	
+122	Porrima	Gam	29	Vir	F0V+...	
+123	Hatysa	Iot	44	Ori	O9III	
+124		Iot		Cen	A2V	
+125	Zubenelgenubi	Alp-2	9	Lib	A3IV	
+126	Cebalrai	Bet	60	Oph	K2III	
+127	Cursa	Bet	67	Eri	A3IIIvar	
+128	Kornephoros	Bet	27	Her	G8III	
+129	Rasalgethi	Alp-1	64	Her	M5IIvar	Alp
+130	Imai	Del		Cru	B2IV	Del
+131	Rastaban	Bet	23	Dra	G2II	
+132		Gam		Lup	B2IV	
+133	Nihal	Bet	9	Lep	G5II	
+134		Zet	40	Her	F9IV	
+135		Bet		Hyi	G2IV	
+136	Paikauhale	Tau	23	Sco	B0V	
+137	Kaus Borealis	Lam	22	Sgr	K1IIIb	
+138	Algenib	Gam	88	Peg	B2IV	Gam
+139	Tureis	Rho	15	Pup	F2mF5IIp	Rho
+140		Bet		TrA	F2III	
+141		Zet	44	Per	B1Ib	
+142		Bet		Ara	K3Ib-II	
+143		Alp		Ara	B2Vne	Alp
+144	Alcyone	Eta	25	Tau	B7III	
+145	Vindemiatrix	Eps	47	Vir	G8IIIvar	
+146	Deneb Algedi	Del	49	Cap	A5mF2 (IV)	Del
+147	Castor B	Alp	66	Gem	A m	
+148		Alp		Hyi	F0V	
+149	Fawaris	Del	18	Cyg	B9.5III	
+150	Tejat	Mu	13	Gem	M3IIIvar	Mu
+151		Gam		TrA	A1V	
+152		Alp		Tuc	K3III	
+153	Acamar	The-1		Eri	A4III+...	
+154	Albaldah	Pi	41	Sgr	F2II/III	
+155	Gomeisa	Bet	3	CMi	B8Vvar	Bet
+156	Cor Caroli	Alp-2	12	CVn	A0spe...	Alp-2
+157	Fang	Pi	6	Sco	B1V + B2V	Pi
+158		Eps	45	Per	B0.5V	Eps
+159	Alniyat	Sig	20	Sco	B1III	Sig
+160	Sadalsuud	Bet	22	Aqr	G0Ib	
+161		Gam	23	Per	G8III+...	Gam
+162		Ups		Car	A9	
+163	Matar	Eta	44	Peg	G2II-III..	
+164		Tau		Pup	K0III...	
+165	Algorab	Del	7	Crv	B9.5V	
+166	Sadalmelik	Alp	34	Aqr	G2Ib	
+167	Zaurak	Gam	34	Eri	M1IIIb Ca-1	Gam
+168	Tianguan	Zet	123	Tau	B4IIIp	Zet
+169	Ras Elased Australis	Eps	17	Leo	G0II	
+170	Alnasl	Gam-2	10	Sgr	K0III	
+171		Gam	46	Hya	G8III	
+172		Iot-1		Sco	F3Ia	
+173	Okab	Zet	17	Aql	A0Vn	
+174		Bet	4	Tri	A5III	
+175		Psi	52	UMa	K1III	
+176	Pherkad	Gam	13	UMi	A3II-III	Gam
+177	Xamidimura	Mu-1		Sco	B1.5IV + B	Mu-1
+178	Aldhanab	Gam		Gru	B8III	
+179		Del	39	Per	B5III SB	Del
+180	Furud	Zet	1	CMa	B2.5V	
+181		Omi-2	24	CMa	B3Ia	Omi-2
+182		Eps	2	Crv	K2III	
+183	Almaaz	Eps	7	Aur	F0Ia	Eps
+184		Bet		Mus	B2V	
+185	Seginus	Gam	27	Boo	A7IIIvar	Gam
+186	Albireo	Bet-1	6	Cyg	K3II+...	
+187	Dabih	Bet	9	Cap	A5:n	
+188	Mebsuta	Eps	27	Gem	A3mA6-A9	
+189	Tania Australis	Mu	34	UMa	M0III SB	
+190	Altais	Del	57	Dra	G9III	
+191		Eta		Sgr	M2III	Eta
+192		Zet	16	Hya	G8III-IV	
+193		Nu		Hya	K0/K1III	
+194		Lam		Cen	B9II:	
+195		Alp		Ind	K0III	
+196	Wazn	Bet		Col	K1.5III	
+197	Talitha	Iot	9	UMa	A7IV	
+198		Zet		Ara	K5III	
+199	Sarin	Del	65	Her	A3IVv SB	
+200		Kap		Cen	B2IV	
+201		Alp	40	Lyn	M0IIIvar	
+202				Vel	K5III	N
+203		Pi	67	Her	K3IIvar	
+204		Nu		Pup	B8III SB	
+205		The	25	UMa	F6IV	
+206	Aldhibah	Zet	22	Dra	B6III	
+207		Phi	27	Sgr	B8.5III	
+208	Haedus	Eta	10	Aur	B3V	
+209		Alp		Cir	F1Vp	Alp
+210	Tabit	Pi-3	1	Ori	F6V	
+211		Eps	2	Lep	K4III	
+212		Kap	27	Oph	K2IIIvar	Kap
+213	Fuyue			Sco	K0/K1III	
+214		Zet	64	Cyg	G8II SB	
+215	Errai	Gam	35	Cep	K1IV	
+216		Del		Lup	B1.5IV	Del
+217	Yed Posterior	Eps	2	Oph	G8III	
+218		Eta	58	Ser	K0III-IV	
+219	Alfirk	Bet	8	Cep	B2IIIv SB	Bet
+220		Alp		Pic	A7IV	
+221		The	65	Aql	B9.5III	
+222		Sig		Pup	K5III SB	Sig
+223		Pi	49	Hya	K2III	
+224	Brachium	Sig	20	Lib	M3/M4III	Sig
+225	Sulafat	Gam	14	Lyr	B9III	
+226		Gam		Hyi	M2III	
+227		Del	31	And	K3III...	
+228		The	42	Oph	B2IV	The
+229	Skat	Del	76	Aqr	A3V	
+230		Mu	5	Lep	B9IV: HgMn	Mu
+231		Ome		Car	B8III	
+232	Edasich	Iot	12	Dra	K2III	
+233		Alp		Dor	A0V:	Alp
+234				Car	B4Vne	PP
+235	Propus	Eta	7	Gem	M3III	Eta
+236		Gam		Ara	B1Ib	
+237		Bet		Phe	G8IIIvar	
+238		Rho	25	Per	M3IIIvar	Rho
+239	Megrez	Del	69	UMa	A3Vvar	
+240		Eta		Sco	F3p	
+241		Nu	64	Oph	K0III	
+242		Tau	40	Sgr	K1/K2III	
+243		Alp		Ret	G7III	
+244	Chertan	The	70	Leo	A2V	
+245	Azmidi	Xi	7	Pup	G6Ia	
+246	Segin	Eps	45	Cas	B2pvar	
+247		Eta	28	Ori	B1V + B2	Eta
+248	Alzirr	Xi	31	Gem	F5IV	
+249	Muscida	Omi	1	UMa	G4II-III	
+250		Del	30	Aql	F0IV	
+251		Eps		Lup	B2IV-V	
+252	Ashlesha	Eps	11	Hya	G0III-IV	Eps
+253	Heze	Zet	79	Vir	A3V	
+254	Meissa	Lam	39	Ori	O...	
+255				Car	K3II	V337
+256	Minelauva	Del	43	Vir	M3III	
+257		Zet	21	Cep	K1Ibv SB	Zet
+258	Chamukuy	The-2	78	Tau	A7III	The-2
+259				Oph	A3 V	
+260		Gam		Phe	K5II-III	Gam
+261		Lam	35	Tau	B3V + A	Lam
+262		Nu		Cen	B2IV	Nu
+263		Zet		Lup	G8III	
+264		Eta	3	Cep	K0IV	
+265	Homam	Zet	42	Peg	B8.5V	
+266	Mothallah	Alp	2	Tri	F6IV	Alp
+267		Eta		Lup	B2.5IV	
+268		Mu	86	Her	G5IV	
+269		Bet		Pav	A5IV	
+270				Car	B2IV	V357
+271	Adhafera	Zet	36	Leo	F0III	
+272		Lam	16	Aql	B9Vn	
+273	Tania Borealis	Lam	33	UMa	A2IV	
+274	Achird	Eta	24	Cas	G0V SB	Eta
+275		Eta	31	Cet	K2III	
+276		Chi		Car	B3IVp	Chi
+277		Del	49	Boo	G8III	
+278	Kaffaljidhma	Gam	86	Cet	A3V	
+279		Mu		Cen	B2IV-Ve	Mu
+280		Eta	30	Leo	A0Ib	
+281		Eta	44	Her	G8III-IV	
+282		Tau	52	Cet	G8V	
+283	Nganurganity	Sig	22	CMa	K4III	Sig
+284	Alula Borealis	Nu	54	UMa	K3III SB	
+285	Nekkar	Bet	42	Boo	G8III	
+286		Alp		Tel	B3IV	
+287		Eps		Gru	A3V	
+288		Kap	13	CMa	B1.5IVne	Kap
+289	Wasat	Del	55	Gem	F0IV...	
+290		Iot	32	Cep	K0III	
+291		Gam	12	Sge	K5III	
+292	Sadalbari	Mu	48	Peg	M2III	
+293	Rana	Del	23	Eri	K0IV	Del
+294	Subra	Omi	14	Leo	A5V+...	
+295		Phi		Vel	B5Ib	
+296	Sheliak	Bet	10	Lyr	A8:V comp SB	Bet
+297		Xi-2	37	Sgr	G8/K0II/III	
+298	Biham	The	26	Peg	A2V	
+299		Gam	29	Vir	F0 V	
+300	Ain	Eps	74	Tau	K0III	
+301	Tarf	Bet	17	Cnc	K4III	
+302		Xi		Hya	G8III	
+303		Mu	32	Ser	A0V	
+304		Xi	55	Ser	F0IIIp	
+305		Ups-4	41	Eri	B9V	
+306		Zet	14	Lep	A2Vann	
+307		Iot		Lup	B2.5IV	
+308		Chi	44	Dra	F7Vvar	
+309		Del		Pav	G5IV-Vvar	
+310		Iot	8	Cet	K2III	
+311		Phi		Eri	B8IV-V	
+312		Del	12	Crt	K0III	
+313	Pipirima	Mu-2		Sco	B2IV	
+314		Kap	77	Gem	G8III	
+315	Alkaphrah	Kap	12	UMa	A1Vn	
+316		Rho	25	Boo	K3III	
+317		Phi-1		Lup	K5III	
+318		Lam	54	Gem	A3V...	
+319	Algedi	Alp-2	6	Cap	G6/G8III	
+320	Nembus		51	And	K3III	
+321		Tau	20	Ori	B5III	
+322		Gam	13	Lep	F7V	
+323	Zavijava	Bet	5	Vir	F8V	
+324	Ginan	Eps		Cru	K3/K4III	
+325		The	45	Cet	K0III	
+326		The	34	Gem	A3III	
+327		Omi		Vel	B3IV	Omi
+328		Psi		Vel	F2IV	
+329		Ups	39	Lib	K3III	
+330		Del		Ara	B8V	
+331	Bharani		41	Ari	B8Vn	
+332		Omi	1	Tau	G8III	
+333		Lam	41	Hya	K0III	
+334		Del		Mus	K2III	
+335		Eta		Pav	K1III	
+336	Alpherg	Eta	99	Psc	G8III	
+337	Atlas		27	Tau	B8III	
+338				Pup	K4III	
+339		Zet-2		Sco	K4III	
+340		Omi	1	And	B6pv SB	Omi
+341		Lam		Mus	A7III	
+342	Rotanev	Bet	6	Del	F5IV	
+343	Prima Hyadum	Gam	54	Tau	G8III	
+344			23	UMa	F0IV	
+345		Bet	28	Ser	A3V	
+346		The		Ara	B2Ib	
+347		Zet-1	55	Aqr	F3III-IV	
+348	Nusakan	Bet	3	CrB	F0p	Bet
+349		Tau	40	Lib	B2.5V	
+350	Thuban	Alp	11	Dra	A0III SB	
+351		Bet		Ind	K0III	
+352		Pi-4	3	Ori	B2III SB	
+353		Alp		Pyx	B1.5III	
+354		Del	7	Sge	M2II + B6	Del
+355			88	Aqr	K1III	
+356	Fulu	Zet	17	Cas	B2IV	
+357		Chi		Eri	G5IV	
+358	Saclateni	Zet	8	Aur	K4II comp	Zet
+359				Car	G5Iab/Ib	L
+360	Taiyangshou	Chi	63	UMa	K0III	
+361	Nashira	Gam	40	Cap	A7III:mp...	Gam
+362		Tau-4	16	Eri	M3/M4III	Tau-4
+363		Xi	92	Her	K0III	
+364		Gam	6	Psc	G7III	
+365		Pi-5	8	Ori	B2III SB	Pi-5
+366		Eta	16	Lep	F1V	
+367				Pup	G5III...	
+368		Eps	37	Ser	A2m	
+369			72	Oph	A4IVs	
+370	Alshain	Bet	60	Aql	G8IVvar	
+371	Ran	Eps	18	Eri	K2V	Eps
+372	Electra		17	Tau	B6III	
+373		Del	33	Aur	K0III	
+374		Xi	62	Cyg	K5Ibv SB	
+375		Xi	2	Tau	B9Vn	Xi
+376			109	Vir	A0V	
+377	Grumium	Xi	32	Dra	K2III	
+378		Nu		Oct	K0III	
+379		Lam	73	Aqr	M2IIIvar	Lam
+380	Baten Kaitos	Zet	55	Cet	K2III	
+381		Gam	20	Her	A9III	Gam
+382		Tau	65	Cyg	F1IV	Tau
+383				Vel	K2III	
+384		Gam	62	Oph	A0V	
+385		Bet		Dor	F6Ia	Bet
+386		Del	15	Lep	G8III/IV	
+387		Bet	11	Mon	B3Ve	Bet
+388		Omi	39	Sgr	K0III	
+389		Iot-2	10	Cyg	A5Vn	
+390		Alp	7	Lac	A1V	
+391	Miram	Eta	15	Per	K3Ib comp SB	
+392		Nu	41	Per	F5IIvar	
+393	Secunda Hyadum	Del-1	61	Tau	G8III	
+394		Sig	48	Ori	O9.5V...	
+395		Bet		Vol	K2IIIvar	
+396				Vel	F3Ia	
+397		Eta		Ara	K5III	
+398	Sualocin	Alp	9	Del	B9V	
+399		Zet	34	Cap	G4Ibp...	
+400		Iot	24	Peg	F5V	
+401		Gam-2		Vol	G8IIIvar	
+402		Iot	60	Gem	G9III+...	
+403		Ups	29	UMa	F0IV	Ups
+404				Car	K0III-IV...	
+405		Zet	30	Boo	A3IVn	
+406	Albali	Eps	2	Aqr	A1V	
+407	Misam	Kap	27	Per	K0III	
+408	Praecipua		46	LMi	K0III-IV	
+409	Dalim	Alp		For	F8V	
+410				Pup	B5IV	
+411		Del	13	Ser	F0IV	Del
+412		Kap	1	Cyg	K0III	
+413			31	Cyg	K2II+...	V695
+414	Theemin	Ups-2	52	Eri	G8III	
+415				Car	F2II	
+416		Gam	8	CrB	A1Vs	Gam
+417		Lam	16	And	G8III-IV	Lam
+418	Alrescha	Alp	113	Psc	A2	Alp
+419			38	Lyn	A1V	
+420	Giausar	Lam	1	Dra	M0IIIvar	
+421	Marfik	Lam	10	Oph	A2V	
+422		Iot	85	Her	B3V SB	Iot
+423		Mu	42	Hya	K4III	
+424		Phi		Cen	B2IV	
+425		Alp		Aps	K5III	
+426		Bet		Ret	K0IV SB	
+427	Atik	Omi	38	Per	B1III	Omi
+428		The-1	77	Tau	G7III	
+429				Car	B8III	
+430		Rho	47	Leo	B1Ib SB	
+431				Vel	A3m+...	
+432		Gam		Mus	B5V	Gam
+433		Omi	103	Her	B9.5V	Omi
+434	Polis	Mu	13	Sgr	B2III:	Mu
+435		Eps	63	Dra	G8III	
+436		Alp		Hor	K1III	
+437		Bet		Pic	A3V	
+438		Del		Col	G7II	
+439				Vel	A2V	
+440		Kap	5	Dra	B6IIIp	Kap
+441		Tau		Cen	A2V	
+442		Gam	41	Ser	F6V	
+443			109	Her	K2III	
+444		Alp		Sct	K2III	
+445		Mu	37	And	A5V	
+446	Sceptrum		53	Eri	K1III	
+447		Eps		Col	K1II/III	
+448		Del		TrA	G5II	
+449		Gam		Aps	K0IV SB	
+450		The	91	Her	K1IIvar	
+451	Sadachbia	Gam	48	Aqr	A0V	
+452	Maia		20	Tau	B8III	
+453				Vel	A1III	
+454		Ups-1		Cen	B2IV-V	
+455		Mu	107	Vir	F2III	
+456	Iklil	Rho	5	Sco	B2IV/V	
+457		Eta	55	Aql	F6Ibv SB	Eta
+458		Eps		Phe	K0III	
+459	Mesarthim	Gam-2	5	Ari	A1p Si	Gam
+460	Rasalas	Mu	24	Leo	K0III	
+461		Kap-1		Lup	B9V	
+462		Iot		Gru	K0III SB	
+463	Azha	Eta	3	Eri	K1III-IV	
+464		Omi-1	16	CMa	K3Iab	Omi-1
+465		The	22	Hya	B9.5V	
+466	Zaniah	Eta	15	Vir	A2IV	
+467		Eta	21	Cyg	K0IIIvar	
+468	Ukdah	Iot	35	Hya	K3IIIvar	
+469		Pi		Cen	B5Vn	
+470				Cen	G8II/III	
+471		Nu	38	Tau	A1V	
+472				Hya	A0V	
+473		Sig		Cen	B3V	
+474		Pi		Lup	B5	
+475	Zubenelhakrabi	Gam	38	Lib	K0III	
+476		Tau	22	Her	B5IV	
+477		Eps	58	Her	A0V	
+478		Rho-1	44	Sgr	F0III/IV	Rho-1
+479	Kitalpha	Alp	8	Equ	G0III+...	
+480		Kap		Phe	A7V	
+481		Del		Phe	K0III-IV	
+482		Tau	18	Per	G4III...	Tau
+483		Nu	48	Eri	B2III SB	Nu
+484		Zet		Vol	K0III	
+485				Car	G0Ia0	V382
+486		Ome-1	9	Sco	B1V	
+487			67	Oph	B5Ib	
+488	Wurren	Zet		Phe	B6V + B0V	Zet
+489		Alp	26	Mon	K0III	
+490			3	Pup	A2Iab	
+491	Asellus Australis	Del	47	Cnc	K0III	
+492		Nu	58	Cyg	A1Vn	
+493			50	Cas	A2V	
+494		Nu-2	7	CMa	K1III+...	
+495		Zet	79	UMa	A1 m	
+496			48	Per	B3Ve	MX
+497		Eta		Col	K0III	
+498				Lyn	F5V	
+499				Car	B3IV	
+500	Arkab Prior	Bet-1		Sgr	B9V	
+501	Rukbat	Alp		Sgr	B8V	
+502			32	Cyg	K3Ib-II comp	V1488
+503			98	Aqr	K0III	
+504	Beemim		43	Eri	K4III	
+505		Nu	32	Aur	K0III	
+506		Del		Vol	F6II	
+507		Bet		Pyx	G5II/III	
+508		Rho		Cen	B3V	
+509		Chi	5	Lup	B9.5III-IV	
+510		Eps		Pav	A0V	
+511		Del-1		Gru	G6/G8III	
+512		Lam	47	Peg	G8II-III	
+513	Menkib	Xi	46	Per	O7.5Iab:	Xi
+514		Rho	73	Cyg	G8III	
+515		Ups	59	Cet	K5/M0III	
+516		Gam	5	Mon	K3III	
+517				Car	F2IV	
+518	Alcor		80	UMa	A5V SB	
+519		Gam		Tuc	F1III	
+520		Alp		Vol	Am	
+521		Iot	78	Leo	F2IV SB	
+522	Jabbah	Nu	14	Sco	B2IV	
+523		Phi		Per	B2Vpe	Phi
+524		Mu	57	Eri	B5IV	Mu
+525	Mekbuda	Zet	43	Gem	G3Ibv SB	Zet
+526		Ome	28	CMa	B2IV/Ve	Ome
+527				Cen	B2.5V	
+528		The	13	Dra	F8IV-V	
+529		Gam-2		Nor	G8III	
+530		Zet		Pav	K2III	
+531			41	Cyg	F5II	
+532		Gam		Pyx	K3III	
+533	Alchiba	Alp	1	Crv	F0IV/V	
+534		Eps	13	Aql	K2III	
+535			12	Aql	K1IIIvar	
+536		Gam	9	Tri	A1Vnn	
+537		Bet	10	Cam	G0Ib	
+538		Iot	48	Cnc	G8Iab:	
+539		Mu-1		Cru	B2IV-V	
+540			70	Oph	K0V SB	V2391
+541	Aldulfin	Eps	2	Del	B6III	
+542		Ome	28	Psc	F4IV	
+543	Beid	Omi-1	38	Eri	F2II-III	Omi-1
+544		Nu	3	Vir	M0III	Nu
+545		The	23	Boo	F7V	
+546		Eta	62	Aqr	B9IV-Vn	
+547		Iot		Per	G0V	
+548		Alp		Cha	F5III	
+549				Vel	G5III	
+550		Sig	77	Leo	B9.5Vs	
+551		Ups	5	Boo	K5IIIvar	
+552		Psi		Cen	A0IV	
+553		Rho		Lup	B5V	
+554		Tau-2	71	Aqr	K5III	
+555		Omi-2	9	Ori	K2III	
+556		Ups	69	Gem	K5III	
+557		Gam	15	Crt	A9V	
+558		Eps		Mus	M5III	Eps
+559		Zet		Cru	B2.5V	
+560				Cen	K3III	
+561		Eps-1		Ara	K4III	
+562	Syrma	Iot	99	Vir	F7V	
+563		Lam		Lup	B3V	
+564		Bet		Cir	A3V	
+565		Del	27	Cep	G2Ibvar	Del
+566		Zet	34	And	K1II	Zet
+567		Del		Hyi	A3V	
+568		Del	82	Cet	B2IV	Del
+569		Tau-3	11	Eri	A4V	
+570		The	14	CMa	K4III	
+571				Car	B5II	
+572	Alkes	Alp	7	Crt	K1III	
+573			13	Lyr	M5IIIvar	R
+574		The	23	Cap	A1V	
+575			1	Peg	K1III	
+576		Phi-2	40	Ori	G8III-IV	
+577	Gudja	Kap	35	Ser	M1III	
+578	Titawin	Ups	50	And	F8V	
+579		The	13	Per	F7V	
+580				Pup	B0III	
+581		Zet		Tel	G8/K0III	
+582		Bet		CrA	K0II/IIICN.	
+583		Iot		Eri	K0III	
+584	Muliphein	Gam	23	CMa	B8II	
+585				Vel	A6II	
+586	Zhang	Ups-1	39	Hya	G6/G8III	
+587		Gam		Cha	M0III	
+588				Cen	G0II	
+589		Eps		TrA	K0III	
+590	Meridiana	Alp		CrA	A0/A1V	
+591		Zet		Gru	G8III	
+592		Eps		Hyi	B9III	
+593		Mu	51	Per	G0Ib...	
+594		Mu	61	Ori	Am...	
+595		Omi	9	Vir	G8III	
+596		Iot		Sgr	K0III	
+597		Ome	18	Cap	K4III	
+598		Del-2		Gru	M4.5IIIa	
+599			29	Ori	G8III	
+600		Nu	18	Gem	B6III	
+601		The	46	Lib	K0III	
+602		Psi	16	Cap	F5V	
+603		Bet		Oct	A9IV/V	
+604		Iot	17	Psc	F7V	
+605			5	Tau	K0II-III...	
+606	Merope		23	Tau	B6IV	V971
+607		Del	4	Hya	A1Vnn	
+608		Eta		Cru	F2III	
+609		The	4	CrB	B6Vnn	The
+610		Eps	13	CrB	K3III	
+611		Kap	10	Peg	F5IV	
+612			1	Lac	K3III	
+613		Del	22	Mon	A2V	
+614		Rho	75	Her	B9.5III	
+615		Kap	19	And	B9IVn	
+616			1	Gem	G7III	
+617		Rho	62	Gem	F0V...	
+618			44	Oph	A3IV:m	
+619		Kap	15	Cas	B1Ia	Kap
+620				Eri	G8III	
+621	Ancha	The	43	Aqr	G8III-IV	
+622	Kang	Kap	98	Vir	K3III	
+623	Xuange	Lam	19	Boo	A0sh	
+624				Sco	K5III	
+625		Eps	23	Cep	F0IV	Eps
+626		Eps	18	PsA	B8V	
+627			2	Cen	M5III	V806
+628			110	Her	F6V	
+629			32	Ori	B5V	
+630			11	Pup	F7/F8II	
+631		Bet	31	LMi	G8III-IV	
+632		Sig	35	Her	B9Vvar	
+633		Xi	46	Peg	F7V	
+634		Del	23	PsA	G8III	
+635				Cam	B9Ia	CS
+636		Kap-1	65	Tau	A7IV-V	
+637		Eps	22	UMi	G5IIIvar	Eps
+638		The	2	Cep	A7III	
+639		Gam		Pav	F6V	
+640			16	Per	F2III	
+641		Tau-6	27	Eri	F3/F5V	
+642				Pup	B0.5Ib	
+643		The		Lup	B2.5Vn	
+644		Chi	7	Oph	B2Vne	Chi
+645		Phi	43	Dra	A0p (Si)	Phi
+646		Bet		Sct	G5II...	
+647		Lam		Pav	B2II-III	Lam
+648		Del-2	12	Lyr	M4IIvar	Del-2
+649			52	Cyg	K0III	
+650		Sig	67	Cyg	B9Iab	
+651		Phi	90	Aqr	M2III	
+652		Zet		Tuc	F9V	
+653		Sig	75	Gem	K1III SB	Sig
+654		Bet	43	Com	G0V	
+655			1	Cen	F3V	
+656		Tau	93	Vir	A3V	
+657		Phi	11	Her	B9MNp...	
+658		Bet		Aps	K0III	
+659		Gam		CrA	F7IV-V	
+660		Mu		Cep	M2Ia	Mu
+661		Pi-2	81	Cyg	B3III	
+662				Cep	K2II-III	
+663		Kap		Eri	B5IV	
+664		Pi	89	Cet	B7IV	
+665		Bet		Cha	B5Vn	
+666	Chara	Bet	8	CVn	G0V	
+667				Sco	B2III-IV	
+668		Omi	56	Ser	A2Va	Omi
+669		Psi-1	91	Aqr	K0III	
+670		Kap		Tuc	F6IV	
+671		Lam	47	Per	A0IVn	
+672			88	Tau	A5m	
+673			58	Per	G8II comp	
+674		Lam	69	Eri	B2IVn	Lam
+675	Alsciaukat		31	Lyn	K5III	BN
+676				Cen	A4IV	
+677			5	UMi	K4III	
+678		Nu	10	Cep	A2Iavar	Nu
+679		Phi	42	And	B7III	
+680	Torcular	Omi	110	Psc	K0III	
+681	82 G. Eri			Eri	G8V	
+682		Tau-5	19	Eri	B9V	
+683		Gam		Dor	F4III	Gam
+684		Alp	9	Cam	O9.5Ia SB:	
+685	Acubens	Alp	65	Cnc	A5m	
+686				Sco	G8/K0III/IV	
+687			95	Her	G5	
+688	Kurhah	Xi	17	Cep	Am	
+689		Eps	71	Psc	K0III	
+690		Mu	87	Cet	F1III-IV	
+691		Mu	49	Tau	B3IV	
+692			90	Tau	A6V	
+693		Tau	94	Tau	B3V	
+694		Xi-2		Cen	B1.5V	
+695		Mu		Lup	B8V	
+696	Arkab Posterior	Bet-2		Sgr	F2III	
+697		Gam-2	12	Del	K1IV	
+698		The	10	Psc	K1III	
+699		Ups	69	Tau	A8Vn	Ups
+700				Dra	K3III	
+701		Alp		Ant	K4III	
+702			45	Oph	F3III	
+703			33	Cyg	A3IV-Vn	
+704		Iot	32	Cap	G8III	Iot
+705		Pi-2	29	Peg	F5III	
+706		The		Gru	F5me...	
+707			10	Tau	F9V	
+708		Lam	6	Lep	B0.5IV	
+709				Vel	G2II	
+710		Bet		Hya	Ap Si	Bet
+711		Zet	16	UMi	A3Vn	
+712		Phi	8	Oph	G8/K0III	
+713		Iot	33	Aqr	B8V	
+714		Bet	17	PsA	A1V	
+715		Iot	17	And	B8V	
+716		Alp		Scl	B7IIIp	Alp
+717		Xi-2	73	Cet	B9III	
+718	Taygeta		19	Tau	B6V	
+719				Eri	A+...	
+720		Del-3	68	Tau	A2IV	V776
+721		Pi	35	Aur	M3IIvar	Pi
+722		Eta	7	Hya	B3V...	Eta
+723			54	Leo	A1	
+724		Ups	91	Leo	G9III	
+725				Cen	B3V	
+726		Eta	8	Crv	F2V	
+727				Cen	B6Ib	
+728		Alp-1	5	Cap	G3Ib	
+729				Car	B1.5III	V343
+730		Del		Oct	K2III	
+731	Alkalurops	Mu-1	51	Boo	F0V	
+732		Ome-2	10	Sco	G6/G8III	
+733			71	Aql	G8III SB	
+734		Psi	37	Per	B5Ve	Psi
+735			54	Eri	M3/M4III	DM
+736			119	Tau	M2Ib	CE
+737		Kap	44	Aur	G8IIIvar	
+738			12	Hya	G8III	
+739	Alterf	Lam	4	Leo	K5IIIvar	
+740		The-1		Cru	Am	
+741	Diadem	Alp	42	Com	F5V	
+742			3	Cen	B5	V983
+743		Omi		Lup	B5IV	
+744		Nu	53	Ser	A0/A1V	
+745		Gam	4	CMi	K3III SB	
+746				Cen	K3/K4III	
+747		Tau-2		Lup	A7:+...	
+748	Guniibuu		36	Oph	K2:III:	
+749		Pi		Pav	Am	
+750		Kap	1	Lyr	K2IIIvar	
+751	Alula Australis	Xi	53	UMa	G0 Ve	
+752		Pi	29	And	B5V	
+753		Eps	30	And	G5III...	
+754		The	33	Cas	A7Vvar	
+755		Del		Dor	A7V	
+756		Xi-1	4	CMa	B1III	Xi-1
+757		The		Cha	K0III-IV	
+758				Car	M1III	
+759				Vel	A5V	
+760		Ups-2		Cen	F6II	
+761		Ome		Lup	K4.5III	
+762		Sig	49	Oph	K3IIvar	
+763		Zet-1	6	Lyr	Am	
+764			111	Her	A5III	
+765			9	Peg	G5Ib	
+766			5	Lac	M0II	
+767	Botein	Del	57	Ari	K2IIIvar	
+768		Pi-2	2	Ori	A1Vn	
+769				Car	B9III	
+770			15	Lyn	G5III-IV	
+771		Eps		Vol	B6IV	
+772		Rho	13	Hya	A0Vn	
+773		Gam	15	Com	K2IIICN+...	
+774			2	Lup	K1II/III	
+775	Yildun	Del	23	UMi	A1Vn	
+776		Xi		Pav	M1III SB	
+777		The	21	Lyr	K0II	
+778		Iot	9	PsA	B9.5V	
+779		Bet-1		Tuc	B9V	
+780		Eta		Phe	A0IV	
+781		Xi-1	65	Cet	G8II:	
+782		Sig	35	Per	K3III	
+783			37	Tau	K0III	
+784		Ome	61	Eri	A9IV	
+785		Kap	4	Lep	B7V	
+786		Gam		Col	B2.5IV	
+787		Iot	20	CMa	B3Ib/II	Iot
+788		Zet	29	Mon	G2Ib	
+789		Chi		Cen	B2V	Chi
+790		Iot	41	Aql	B5III	
+791			30	Psc	M3III	YY
+792		Kap		Col	G8II	
+793		Tau	30	CMa	O9Ib	Tau
+794				Vel	A3IV	
+795			102	Her	B2IV	
+796		The-1		Sgr	B2.5IV	
+797		The	51	Vir	A1V	
+798		Kap	1	Cep	B9III	
+799			99	Aqr	K4III	
+800		Bet		Scl	B9.5IVMNpe.	
+801		Psi		Phe	M4III SB	Psi
+802				Cam	M1III	BE
+803		Phi-1	37	Ori	B0IV...	
+804		Chi-1	54	Ori	G0V	Chi-1
+805		Eps	8	Mon	A5IV	
+806				CMi	K2III	
+807			31	Leo	K4III	
+808			110	Vir	K0III	
+809		Iot	25	Oph	B8V	
+810		Xi	40	Oph	F2/F3V	
+811	Sham	Alp	5	Sge	G0II	
+812		Bet	6	Sge	G8II	
+813		The		Ind	A5V	
+814		Eta	38	And	G8III-IV	
+815		Omi		Pup	B1IV:nne	Omi
+816			16	Pup	B5V	
+817		Kap		Pav	F5Ib-II:	Kap
+818		Del		Ind	F0IV	
+819				Car	G6II	V415
+820		Tau	46	Gem	K2III	
+821				Cen	B2V	V761
+822	Maasym	Lam	76	Her	K3IIIvar	
+823		Nu	94	Her	F2II	Nu
+824		Ups	66	Cyg	B2Vne	Ups
+825		Pi	33	Cep	G2III	
+826		Psi-2	93	Aqr	B5Vn	Psi-2
+827		Gam		Scl	K1III	
+828		Nu	67	Ori	B3IV	
+829		Nu-3	8	CMa	K0II/III	
+830				Pup	M5e	L-2
+831			27	CMa	B3III	EW
+832				Pup	K1II/III	
+833			60	Leo	A1m	
+834			58	Hya	K3III	
+835		Lam	27	Ser	G0Vvar	
+836			68	Oph	A2Vn	
+837		Bet	3	Lac	G9III	
+838	Alkarab	Ups	68	Peg	F8IV	
+839		Pi	26	Eri	M1III	Pi
+840	Keid	Omi-2	40	Eri	K1V	
+841			7	Cam	A1V	
+842	Aladfar	Eta	20	Lyr	B2.5IV	
+843			62	Sgr	M4III	V3872
+844			39	Cyg	K3III	
+845		Del	11	Del	A7IIIp d Del	Del
+846			3	Aqr	M3IIIvar	EN
+847			7	Cet	M1III	AE
+848		Del	63	Psc	K5III	
+849		Eps		Ret	K2IV	
+850		Alp		Cae	F2V	
+851			2	Lyn	A2Vs	UZ
+852				Pup	F6V	
+853				Pup	K4III	NS
+854				Pup	A4m...	
+855		Sig		Lup	B2III	Sig
+856	Anser	Alp	6	Vul	M0 comp	
+857		Nu	106	Psc	K3III	
+858		Bet		For	G8III	
+859		Iot	3	Lep	B8V	
+860		Xi	70	Ori	B3IV	
+861	Minchir	Sig	5	Hya	K2III	
+862				Vel	Fp	
+863				Car	K3/K4II	
+864		Del-2		Cha	B2.5IV	
+865		Phi	74	Leo	A7IVn	
+866		Ome	9	Oph	Ap	Ome
+867		Tau	60	Dra	K3III	
+868		Mu	38	Aql	K3III	
+869		Iot		Cas	A5p Sr	Iot
+870			32	Eri	G8III	
+871		Rho	17	Ori	K3III...	
+872			15	UMa	Am	
+873		Bet	11	Crt	A1V	
+874				Cen	B2IIIne	V863
+875		Eps		Nor	B4V	
+876		Gam	22	PsA	A0III	
+877		Tau-1	1	Eri	F5/F6V	
+878				Ari	K2II-III	
+879		Pi-6	10	Ori	K2IIvar	
+880		Lam		CMa	B4V	
+881			13	Mon	A0Ib	
+882				Pup	B1Vp + B2	V
+883				Car	F6II-III	
+884		Kap	1	Leo	K2III	
+885			26	UMa	A2V	
+886				Cen	K4III	
+887		Sig	28	Boo	F3Vwvar	
+888			16	Lib	F0V	
+889		Del	7	Equ	F5V+...	
+890		Lam		Gru	M0III	
+891		Omi	22	Cas	B5III	Omi
+892		Gam		Ret	M4III	Gam
+893			71	Tau	F0V...	V777
+894			18	Mon	K0III	
+895		Alp	15	Sex	A0III	
+896		Gam		Cir	B5III + F8	Gam
+897		Psi	4	Oph	K0III	
+898	Fumalsamakah	Bet	4	Psc	B6Ve	
+899			86	Aqr	G8III	
+900			48	Cas	A3IV	
+901		Ups-1	50	Eri	K0III	
+902			30	Gem	K1III	
+903				Pup	F0IV	QW
+904				Pup	B2V	QZ
+905			21	LMi	A7V	
+906		Pi-1	29	Boo	B9p MnHg	
+907		The	13	Cyg	F4V	
+908			24	Cap	K5/M0III	
+909		Mu-1	78	Cyg	F6V	
+910		Lam	18	Psc	A7V	
+911		Ome-2	105	Aqr	B9V	
+912		Eps		Tuc	B9IV	
+913		Ome	47	Ori	B3IIIe	Ome
+914		Gam		Pic	K1III	
+915				Car	B3Vne	V344
+916				Vel	B3III	MV
+917			93	Leo	A comp SB	
+918		Tau	4	Boo	F7V	
+919			23	Vul	K3III	
+920		Nu	13	Aqr	G8III	
+921			36	Cap	K0III	
+922		Mu	14	PsA	A2V	
+923				Lac	K3III	
+924			11	Lac	K3III	
+925		Sig	25	And	A2V	
+926		Tau	83	Psc	K0III-IV...	
+927		Tau	29	Aur	G8III	
+928		Eps		Ant	K3III	
+929				Car	B9V	
+930		Iot	21	Ser	A1V	
+931		Rho	67	Dra	K3III	
+932		Eta		Ind	A6:var	
+933		Eps	39	Cap	B3V:p	Eps
+934		Del		Tuc	B8V	
+935		Rho	7	Cas	F8Iavar	Rho
+936	Lilii Borea		39	Ari	K1III	
+937				Cen	B3V	
+938				Cen	G5III-IV	
+939	Khambalia	Lam	100	Vir	A1V	
+940		Psi	43	Boo	K2III	
+941		Eps		Tel	G5III	
+942		Ups	46	Sgr	F2p	Ups
+943				Cep	F8IV-V	
+944			2	Peg	M1III	
+945			6	Lac	B2IV	
+946		Bet-2		Tuc	A2V	
+947		Nu	35	And	B5V SB	
+948				Ori	K2IIIvar	
+949				Pup	B8IV/V	
+950		Kap-2	17	Boo	A8IV	Kap-2
+951				Oph	F3V	
+952			3	Sgr	F7II	X
+953		Lam	54	Cyg	B6IV	
+954			7	And	F0V	
+955			16	Aur	K3III...	
+956		Xi-2	5	CMa	A0III	
+957		Tau-2	32	Hya	A3V	
+958			10	LMi	G8III	SU
+959			24	UMa	G4III-IV	DK
+960		Xi	37	Boo	G8V + K4V	Xi
+961		Iot-1	24	Lib	Asp...	
+962		Phi-2		Lup	B4V	
+963			59	Sgr	K3III	
+964			55	Peg	M2III	
+965			70	Peg	G8III	
+966			2	Cet	B9IVn	
+967				Cam	A0Ia SB:	CE
+968		Gam-1		Cae	K2III	
+969				Cam	K4III	
+970			6	CMi	K2III	
+971		Phi	30	UMa	A3IV	
+972				Lup	B3IVp	
+973		Omi	19	Sco	A4II/III	
+974				Sgr	K0IIICNpvar	
+975			11	Cep	K0III	
+976			2	Lac	B6V	
+977			4	Lac	B9Iab	
+978			17	Per	K5III	
+979		Del		Ret	M2III	
+980			136	Tau	A0V	
+981				Lyn	G8Ib-II	
+982			72	Leo	M3III	
+983		Tau-1		Lup	B2IV	Tau-1
+984		Sig	1	Ara	A0V	
+985			31	Vul	G8III	
+986			63	Cyg	K4II	
+987				Eri	K0III	
+988	Cujam	Ome	24	Her	B9p Cr	Ome
+989		Rho	5	Oph	B2V	
+990	Dziban	Psi-1	31	Dra	F5IV-V	
+991			113	Her	G4III+...	
+992		Del		CrA	K1III	
+993			13	Vul	B9.5III	
+994			42	Ori	B2III...	
+995				Vel	G5Ib	
+996				Car	K3Ib	V520
+997				Cen	B8V	V831
+998			10	Dra	M3III	CU
+999			13	Sco	B2V	
+1000		Mu	57	Oph	B8II-IIIMNp	
+1001	Salm	Tau	62	Peg	A5V	Tau
+1002		Mu		Phe	G8III	
+1003				Eri	K2IIICN...	
+1004		Gam		Cam	A2IVn	
+1005		Psi-2	30	Ori	B2IV	Psi
+1006		Pi-2	4	UMa	K2III	
+1007		Tau-1	31	Hya	F6V	
+1008				Vel	K3II	GZ
+1009				Car	A6Ia	V533
+1010		Del	10	CrB	G5III-IV	Del
+1011			2	Sco	B2.5Vn	
+1012		Eps-2	5	Lyr	A8Vn	
+1013			52	Sgr	B8/B9V	
+1014		Del		Scl	A0V	
+1015				Per	A2V	B
+1016		Ups-2	40	Hya	B8V	
+1017		Iot		Ant	K0III	
+1018		Omi	35	Boo	K0III	
+1019				Lup	A0V	
+1020		Chi	1	Her	F9V	
+1021		Pi	58	Dra	A2IIIs	
+1022			33	Psc	K1III	BC
+1023		The	24	And	A2V	
+1024		Xi	111	Psc	K0III SB	
+1025		Ome	28	Per	K1III	
+1026			21	Lyn	A1V	
+1027				Pup	A1V	
+1028			37	Lib	K1IV	
+1029			47	Cyg	K2Ib comp	
+1030	Castula	Ups-2	28	Cas	G8III-IV	
+1031		Tau-9	36	Eri	Ap Si	Tau-9
+1032		Iot	102	Tau	A7V	
+1033		Ups	36	Ori	B0V	
+1034		Kap		Pyx	K4/K5III	
+1035		Chi	63	Leo	F2III-IVvar	
+1036				Car	G8III	
+1037				Cen	B9V	
+1038				Cru	B3V	
+1039		Lam		Cru	B4Vn	Lam
+1040		Ups	3	Oph	A3m	
+1041		Zet	57	Ser	F3V	
+1042		The		CrA	G5III	
+1043	Alya	The-1	63	Ser	A5V	
+1044		Eps	48	Ari	A2Vs	
+1045			1	Pup	K5III	
+1046				Pup	B1.5Vp	
+1047				Hya	G2Ib	
+1048				Vel	F3/F5V	
+1049				Cen	B8II/III	
+1050			83	UMa	M2IIIvar	IQ
+1051				UMi	M5III	RR
+1052			1	Sco	B1.5Vn	
+1053		Iot-1		Nor	A7IV	
+1054		Nu		Pav	B8III	Nu
+1055		Omi	47	Dra	K0II-III SB	Omi
+1056		Psi	84	Peg	M3III	
+1057		Tau-8	33	Eri	B5V	Tau-8
+1058		Pi-1	7	Ori	A0V	
+1059		Chi-2	62	Ori	B2Iavar	
+1060				Cen	G8/K0III	
+1061		Zet-1	7	CrB	B7V+...	
+1062				Lup	F5IV-V	
+1063			20	Oph	F7IV	
+1064			69	Her	A2V	
+1065			71	Oph	G8III-IV	
+1066		Nu	32	Aql	F2Ib	
+1067		Zet	4	Del	A3V	
+1068			9	Lac	A8IV	
+1069			3	And	K0III	
+1070			35	Ari	B3V	
+1071		Rho	86	Tau	A8V	Rho
+1072			11	Ori	A0p Si	V1032
+1073				Dor	K1III/IV	
+1074				Pup	B2V+...	NV
+1075				Pup	G2Ib...	
+1076				Pup	B8V	
+1077				Car	A6Ia	V399
+1078		Pi	8	Vir	A5V	
+1079		Eta		Nor	G8III	
+1080				Vel	F0 IV	
+1081		Chi	84	Psc	K0III	
+1082		Chi	53	Cet	F3III	
+1083			15	Mon	O7	S
+1084		Pi	19	CMa	F2IV/V	
+1085				CMa	M2III	
+1086	Asellus Borealis	Gam	43	Cnc	A1IV	
+1087				Car	B2IVe	V345
+1088		Ome	45	UMa	A1Vs	
+1089		Chi	26	Vir	K2III	
+1090				Cen	K0III	
+1091		Psi-1	3	Lup	G8/K0III	
+1092		Gam-1		Sgr	G0Ib/II	W
+1093				Sgr	K3III	
+1094		Zet		Sct	K0III	
+1095			15	Vul	A4III	NT
+1096		Phi	85	Psc	K0III...	
+1097			34	Per	B3V	
+1098			52	Per	G5II comp	
+1099		Sig-2	92	Tau	A5Vn	
+1100		The	18	Lep	A0V	
+1101	Tegmine	Zet-2	16	Cnc	G0V	
+1102		Tau	14	UMa	Am	
+1103			93	Her	K0II-III	
+1104		Gam		Sct	A1IV/V	
+1105		Eps-1	4	Lyr	F1V	
+1106	Alsafi	Sig	61	Dra	K0V	
+1107		Gam		Mic	G8III	
+1108		Chi	39	Cas	K0III	
+1109		Eta-2		Hyi	G5III	
+1110		Nu		For	B9.5p (Si)	Nu
+1111		Pi	22	Per	A2Vn	
+1112				Vel	B5V	
+1113				Hya	K3III	
+1114		Pi	29	Leo	M2III	
+1115			37	LMi	G0II	
+1116			74	Vir	M3III	
+1117			24	CVn	A5V	
+1118		Del-1		Aps	M5III	Del-1
+1119		Phi	12	Cyg	G8III-IV...	
+1120	Bunda	Xi	23	Aqr	A7V	
+1121			66	Aqr	K3III	
+1122		Pi	73	Tau	G8III	
+1123		Lam	15	Aur	G0V	
+1124				Pup	B8IV	PU
+1125				Pup	K0III	
+1126			28	Mon	K4III	V645
+1127				Car	K4/K5III:	
+1128		Iot		Cru	K1III	
+1129	Azelfafage	Pi-1	80	Cyg	B3IV	
+1130		Eps		Ind	K5V	
+1131		Iot		Phe	A2V	Iot
+1132				Lep	A0V	
+1133		The	21	Crt	B9.5Vn	
+1134		Omi		Hya	B9V	
+1135		Zet-1		Sco	B1Iae	Zet-1
+1136		Del		Sct	F2IIIp d Del	Del
+1137	Terebellum	Ome	58	Sgr	G3/G5III	
+1138		Gam	5	Equ	F0p	Gam
+1139				Cep	K4III	
+1140			101	Aqr	A0V	
+1141		Lam	91	Cet	B6III	
+1142		Kap		Ret	F5IV-V	
+1143		Omi-1	4	Ori	M3Sv	Omi-1
+1144		Zet		Dor	F7V	
+1145			31	Ori	K5III	CI
+1146		Chi	25	Aur	B5Iab	
+1147		The		Pyx	M0III	
+1148		Lam		Pyx	G8III	
+1149		Zet	27	Crt	G8III	
+1150				Cen	B5V	
+1151				Cen	K4III	
+1152	Libertas	Xi	59	Aql	K0III	
+1153		Eps		Mic	A0V	
+1154			89	Aqr	A3IV:	
+1155		Psi	36	Cas	K0III	
+1156			22	Ori	B2IV-V	
+1157		Ups	31	Aur	M1III	
+1158		Del		Pic	B0.5IV	Del
+1159			19	Pup	K0III	
+1160				Hya	K1III	
+1161			30	LMi	F0V	
+1162				Car	A2III	
+1163				UMa	A7IV	
+1164		The-2		Cru	B2IV	The-2
+1165			11	Com	G8III	
+1166			20	CVn	F3III	AO
+1167		Ups	6	Her	B9III	
+1168			41	Oph	K2III	
+1169		Kap	43	Cap	G8III	
+1170			65	And	K4III	
+1171			38	Gem	F0Vp	
+1172				Pup	A7Ib	
+1173			61	Leo	K5III	
+1174		Del		Nor	Am	
+1175		Tau	16	CrB	K0III-IV	
+1176		Mu	6	Aqr	A3m	
+1177		Lam	14	Cas	B8Vn	
+1178		Ups	90	Psc	A3V	
+1179		Sig	76	Cet	F5V	
+1180				Eri	A2V	
+1181				Cam	B2.5Vne	BK
+1182			17	Eri	B9Vs	
+1183				Car	F5V	
+1184				Vel	A5II	
+1185		Rho	8	UMa	M3III	
+1186			61	Vir	G5V	
+1187				Cen	G8III	
+1188		Rho	38	Ser	K5III	
+1189			4	Sgr	B9V	
+1190		Zet		CrA	A0Vn	
+1191			8	Cyg	B3IV	
+1192			59	Cyg	B1ne	V832
+1193		Omi	31	Aqr	B7IVe	Omi
+1194				Phe	A2V	
+1195				Pup	B8/B9V	
+1196		Mu		Mus	K4III	Mu
+1197			4	Cen	B4IV	
+1198		Iot	21	Boo	A9V	Iot
+1199		Kap	43	Lib	K5III	
+1200		Psi-2	4	Lup	B5V	
+1201		Phi-1		Pav	F1III	
+1202		Omi	34	Cep	K0III	
+1203		Lam-1		Phe	A0V	
+1204		Nu		Hyi	K3III	
+1205	Angetenar	Tau-2	2	Eri	K0III	
+1206			56	Ori	K2IIvar	
+1207				Cam	A0Vn	
+1208				Pup	A7III	
+1209				Hya	B5V	
+1210				Car	B3V	V518
+1211			55	UMa	A2V	
+1212			5	CVn	G7III	
+1213			36	Com	M0III	
+1214			69	Vir	K1IIICN...	
+1215				CVn	K5III	AW
+1216				Cen	G8/K1 + F/G	
+1217		Zet		Aps	K1III	
+1218		Lam		Ara	F3IV	
+1219			1	Vul	B4IV	
+1220			9	Cep	B2Ib	V337
+1221			56	Peg	K0IIp	
+1222		Phi-1	17	Cet	K0IIIvar	
+1223				Per	K0II-III	
+1224			49	Ori	A4V	
+1225			17	Mon	K4III	
+1226			26	Hya	G8III	
+1227			87	Leo	K4III	
+1228		Psi	40	Vir	M3IIIvar	Psi
+1229		Ome	28	Dra	F5V	
+1230		Tau	69	Oph	F5V+...	
+1231			45	Dra	F7Ib	
+1232				Sgr	K4III	
+1233			34	Cyg	B2pe	P
+1234	Alshat	Nu	8	Cap	B9IV	
+1235		Rho	11	Cap	F3V	
+1236				Cep	K3III	
+1237		The		Oct	K2III	
+1238			20	Cet	M0III	
+1239			58	And	A5IV-V	
+1240				Cam	A3V...	
+1241				Tau	A6IV	
+1242			64	Eri	F0V	S
+1243				Ori	B0.5V	
+1244			27	Lyn	A2V	
+1245				Pup	B2ne	MX
+1246		The		Ant	A7V+...	
+1247			40	Leo	F6IV	
+1248			12	Com	F8:p...	
+1249		Sig	60	Vir	M2III	
+1250				Lup	F0IV	
+1251			51	Hya	K3III	
+1252			51	Oph	A0V	
+1253		Iot-2		Sco	A6Ib	
+1254				Pav	A7V	
+1255			32	Peg	B9III	
+1256			35	Peg	K0III	
+1257		Chi	89	Peg	M2III	
+1258		Lam	9	Ari	F0V	
+1259			2	Aur	K3III	
+1260				Vel	B1V	
+1261				Car	G6III	
+1262		Eta		Mus	B8V	Eta
+1263		Kap	11	CrB	K0III-IV	
+1264			22	Sco	B3V	
+1265				Sco	B8Ib/II	
+1266			66	Oph	B2Ve	V2048
+1267				Vul	B3V	QR
+1268			24	Cep	G8III	
+1269		Mu-1		Gru	G8III+...	
+1270		Xi	19	Cas	B2.5V	
+1271				Cas	F8V	
+1272	Zibal	Zet	13	Eri	A5m	
+1273			53	Per	B4IV	V469
+1274		Del-2	64	Tau	A7V	
+1275		Psi	65	Eri	B3V	
+1276		Psi-2	50	Aur	K3III	
+1277		Sig-2	13	UMa	F7IV-V	
+1278			18	UMa	A5V	DD
+1279			27	Hya	F5V+...	
+1280				Car	B5Vn	
+1281			23	Com	A0IV	
+1282			41	Com	K5III	
+1283			4	UMi	K3III	
+1284				Boo	K1III	
+1285			34	Boo	M3III	W
+1286		Ome	41	Boo	K4III	
+1287				Sco	A0V:	
+1288			68	Her	B1.5Vp	U
+1289			30	Cyg	A5IIIn	
+1290			57	Cyg	B5V	
+1291		The-1		Mic	A2p	The-1
+1292		Pi	52	Aqr	B1Ve	Pi
+1293		Omi	43	Peg	A1IV	
+1294	Alula Australis B	Xi	53	UMa	G0 Ve	
+1295			15	Ori	F2IV	
+1296		The		Dor	K2III	
+1297		Omi		Col	K0/K1III/IV	
+1298			139	Tau	B1Ib	
+1299				Car	B3V	
+1300				Lyn	K0III	
+1301		Eps	14	Crt	K5III	
+1302	Elgafar	Phi	105	Vir	G2III	
+1303			21	Sgr	A1/A2V	
+1304			29	Vul	A0V	
+1305			55	Cyg	B3Ia	V1661
+1306				Phe	G8III	
+1307		Mu	11	Aur	A4m	
+1308				CMa	K2III	
+1309			15	CMa	B1Ib	EY
+1310				Pup	A4Ia	KQ
+1311				Vel	K1IIIvar	
+1312			36	UMa	F8V	
+1313				Cen	B3Vn	
+1314			25	CVn	A7III	
+1315			12	Boo	F9IVw	
+1316		Pi	44	Ser	A3V	
+1317		Sig	50	Ser	F0V	
+1318			52	Her	A2p...	V637
+1319			30	Oph	K4III	
+1320	Fafnir		42	Dra	K2III	
+1321		Ups	52	Dra	K0III	
+1322		Eta	22	Cap	A5V	
+1323			31	Peg	B2IV-V	IN
+1324		Sig	57	Aqr	A0IVs	
+1325			8	And	M2III	
+1326			104	Aqr	G2Ib/II	
+1327		Ups-1	26	Cas	K2III	
+1328		Ome	48	And	F5IV	
+1329		Eps	83	Cet	F5V	
+1330		Zet		Hyi	A2IV/V	
+1331				Pup	B3IV/V	
+1332				CMa	K4III	
+1333				Pup	K2/K3III	
+1334				Vel	B3IV	HY
+1335		Xi-1		Cen	A0V	
+1336			44	Boo	G2V + G2V	I
+1337				Lup	B3IV	
+1338			30	Her	M6III:var	G
+1339				Sco	B2Iab	V1073
+1340				Lyr	K3III	
+1341		Eta		Sct	K1III	
+1342		Eps		CrA	F3IV/V	Eps
+1343		Mu	98	Psc	K4III	
+1344			60	And	K4III	
+1345		Del	8	Tri	G0V	
+1346		Kap-1	96	Cet	G5Vvar	Kap-1
+1347			47	Tau	G5III	
+1348			126	Tau	B3IV...	
+1349				Pup	B3V	
+1350				Car	K0III	
+1351			58	Leo	K1III	
+1352		Xi	2	Vir	A4V	
+1353			20	Boo	K3III	
+1354			29	Her	K4III	
+1355			18	Dra	K1p	
+1356				Dra	F2V	
+1357			60	Sgr	G8II/III	
+1358		Rho		Gru	K0III	
+1359		Eta		Gru	K2IIICNIV	
+1360			1	Cas	B0.5IV	
+1361	Graffias	Xi		Sco	F6 IV-V	
+1362				Cas	A2Vnn	
+1363				Per	K2II	
+1364				Pup	A6Ib/II	
+1365				Vel	B3IV	
+1366				Cen	G3V	
+1367		Eps		Cir	K2.5III	
+1368				Sco	K2III	
+1369			74	Oph	G8III	
+1370		Lam		Tel	A0V	
+1371		Eta		Scl	M2/M3III	Eta
+1372			15	Eri	K0III	
+1373			12	Lyn	A3V	
+1374		Zet		Pyx	G5III	
+1375				Dra	K0III	
+1376				Mus	K2Ib/II	
+1377				Boo	A0V	
+1378			31	Boo	G8IIIvar	
+1379		Xi	19	CrB	K0III	
+1380		Mu		Nor	B0Ia	Mu
+1381			42	Her	M2.5III	
+1382		Nu-2	25	Dra	Am	
+1383			58	Oph	F6/F7V	
+1384				Sgr	B2V	
+1385	Ainalrami	Nu-1	32	Sgr	K1II	
+1386		Psi	42	Sgr	K0/K1III+..	
+1387		Rho		Pav	Fm delta Del	Rho
+1388		Nu	22	Peg	K4III	
+1389	Adhil	Xi	46	And	K0III-IV	
+1390		Nu	78	Cet	G8III	
+1391		Zet	58	Ari	A1V	
+1392			39	Eri	K3III	
+1393				Pup	Ap	OU
+1394			9	Hya	K0IIICN...	
+1395		Del		Pyx	A3IV	
+1396				Hya	K2III	
+1397				Hya	M1III	
+1398				Car	B3IV	
+1399			56	Sgr	K0III	
+1400			72	Cyg	K1III	
+1401		Rho	72	Cet	A0V	
+1402			114	Tau	B2.5IV	
+1403			132	Tau	G8IIIvar	
+1404		Lam		Col	B5V	Lam
+1405			29	CMa	O7f	UW
+1406		Eps		Cha	B9Vn	
+1407		Rho	30	Vir	A0V	Rho
+1408			37	Com	K1IIIp	LU
+1409			19	Dra	F6Vvar	
+1410				Sco	M0III	
+1411		Eps		Sct	G8II	
+1412			43	Sgr	K0III	
+1413		Iot		Tel	G9III	
+1414		Tau	5	Cas	K1III	
+1415			27	Psc	G9III	
+1416		Sig	8	Cas	B1V...	
+1417			6	Cet	F5V	
+1418				Per	K4II	
+1419		Psi-1	25	Ori	B1V:pe	V1086
+1420			134	Tau	B9IV	
+1421	Jishui	Omi	71	Gem	F3III	
+1422			81	Gem	K5III	
+1423				Vel	F6V	
+1424				Hya	C	U
+1425				Cen	G3/G5V	
+1426				Mus	B4V	
+1427			35	Com	G8III	
+1428		Eta		Aps	A2m...	
+1429			60	Her	A4IV	
+1430		Nu-1	24	Dra	Am...	
+1431			15	Cyg	G8III	
+1432		Alp		Mic	G8III	
+1433			10	Lac	O9V	
+1434				Cas	B3IV	AR
+1435		Nu	25	Cas	B9III	
+1436			46	Cet	K2III	
+1437			51	Ori	K1III	
+1438			16	Lyn	A2Vn	
+1439				Cen	B9V	
+1440				Cen	F7IV	
+1441				Lup	B6III/IV	
+1442	Acrab B	Bet-2	8	Sco	B2V	
+1443		Zet		TrA	F9V	
+1444			12	Vul	B2.5V	V395
+1445		Zet		Ind	K5III	
+1446			12	Per	F9V	
+1447			45	Eri	K3II-III	
+1448				Lep	B9V	
+1449			104	Tau	G4V	
+1450				Ori	M1III	
+1451			20	Mon	K0III	
+1452			63	Aur	K4II-III	
+1453		Phi-3		Hya	G8III	
+1454				Cru	B6IV	CH
+1455				CVn	F2IV SB	BH
+1456		Del	19	Lib	B9.5V	Del
+1457			1	Lup	F3III	
+1458				Oph	G8II/III	
+1459		Mu	21	Dra	F5	
+1460		Psi	24	Cyg	A4Vn	
+1461			69	Aql	K2III	
+1462			70	Aql	K5II	
+1463		Nu		Tuc	M4III	Nu
+1464		Rho	50	Peg	A1V	
+1465			56	Cet	K3III	
+1466			3	Mon	B5III	
+1467			17	Lep	Ap shell	SS
+1468		Psi-1	46	Aur	K5Iabvar	Psi-1
+1469				Pup	A4IV	
+1470				Cam	M4IIIa	VZ
+1471				Vel	K1III	
+1472		Chi-1		Hya	F3IV/V	
+1473			14	Com	F0p	
+1474			78	Vir	A1p SrCrEu	CW
+1475			6	Boo	K4III	
+1476				Cen	A0V	
+1477		Eps	31	Lib	F5IV	
+1478				CrA	A5V	
+1479			106	Her	M1III	
+1480		Del-1		Tel	B6IV	
+1481				Dra	G8III	
+1482			30	Vul	K2III	
+1483		Del		Hor	A9V	
+1484		Ome-2	50	Tau	A3m	
+1485			54	Per	G8III	
+1486		Ome	4	Aur	A1V	
+1487				Car	K3III	
+1488			24	Lyn	A3IVn	
+1489			27	Mon	K2III	
+1490				Car	B2IV-V	V376
+1491				Hya	G0V	
+1492				Hya	F8V	
+1493				Cen	G3Ib	
+1494			7	Com	K0III	
+1495			31	Com	G0III	LS
+1496			78	UMa	F2V	
+1497				Vir	M1III	ET
+1498			11	Lib	G8...	
+1499			45	Boo	F5V	
+1500		Psi	15	Sco	A3IV	
+1501		Kap	39	Aql	B0.5III	
+1502		Xi		Tel	M1II	
+1503			28	Cyg	B2.5V	V1624
+1504			29	Cyg	A2V	V1644
+1505				Cyg	K3IIIvar	T
+1506		Chi	92	Aqr	M3III	Chi
+1507			78	Peg	K0III	
+1508			6	Tri	F5V comp SB	TZ
+1509			24	Per	K2III	
+1510				Pup	M1III	
+1511				CMa	B5II/III	
+1512		Chi		Gem	K2III	
+1513				Vel	A2III	
+1514	Felis			Hya	K5III	
+1515				UMa	A0sp...	ET
+1516				Car	K4/K5III	
+1517		Psi	45	Hya	K0III	
+1518				CVn	K0III	
+1519			15	Dra	A0III	
+1520		Lam	15	Lyr	K3III	
+1521		Rho	67	Aql	A2V	
+1522		Ome-1	45	Cyg	B2.5IV	V2014
+1523		Tau	15	PsA	F6V	
+1524		Pi	20	Cas	A5V	Pi
+1525		Phi	34	Cas	F0Ia	
+1526				Cam	B9.5V	
+1527				Ori	B2IV-V	
+1528			69	Ori	B5Vn	
+1529		Tau	84	Leo	G8II-III	
+1530			6	Dra	K2III	
+1531			48	Lib	B8Ia/Iab	FX
+1532		Kap		Nor	G4III	
+1533		Eta	21	UMi	F5V	
+1534			22	Cyg	B5IV	
+1535				Pav	M6III	NU
+1536			15	Lac	M0III	
+1537		Kap	8	Psc	A0p	Kap
+1538			19	Psc	C5II	TX
+1539		Tau	53	And	B8III	
+1540				And	G2V	
+1541		Ome		For	B9V	
+1542			32	Per	A3V	
+1543			75	Tau	K2IIIvar	
+1544			109	Tau	G8III	
+1545		Xi	30	Aur	A2V	
+1546			89	Vir	K0III	
+1547				Dra	F0IV	CL
+1548				Sco	K3III	
+1549			98	Her	M3IIIa+...	
+1550			1	Sgr	K0III	
+1551			104	Her	M3III	V669
+1552			4	Cas	M1III	
+1553		Nu		Phe	F8V	
+1554		Ome	46	Cas	B8III	
+1555			40	Per	B0.5V	
+1556		Iot		Ret	K4III	
+1557		Phi	52	Tau	K1III	
+1558		Xi		Col	K1IIICN...	
+1559		Phi	83	Gem	A3V	
+1560				Car	B8V	
+1561			16	Vir	K1III	
+1562			70	Vir	G5V	
+1563			52	Hya	B7/B8V	
+1564			42	Lib	K3III	
+1565		Gam-1		Nor	F9Ia	
+1566				Her	M3III	
+1567			72	Peg	K4III	
+1568		Ome-1	102	Aqr	A7IV	
+1569		Psi	20	And	G5Ib	
+1570				Cet	K3II-III	
+1571			14	Ari	F2III	
+1572		Bet		Hor	A5III	
+1573			9	Aur	F0V	V398
+1574		The-1	41	Ori	O7	V1016
+1575		The-2	43	Ori	O9.5Vpe	
+1576				Pup	K3III	
+1577			6	Hya	K3III	
+1578			59	Leo	A5III	
+1579				Mus	G5Ib	
+1580			16	Com	A4V	
+1581		Nu-2	53	Boo	A5V	
+1582		Iot	14	CrB	A0p...	
+1583			39	Dra	A3V	
+1584	Alya B	The-2	63	Ser	A5Vn	
+1585			26	Aql	G8III-IV...	
+1586				Cyg	K5II-III	
+1587			3	Cet	K3Ibvar	
+1588			4	Per	B8III	
+1589				Per	B5V	
+1590		Del		For	B5III	
+1591				Cam	K3I-II	
+1592				Eri	A0V	
+1593			23	Ori	B1V	
+1594		Psi-7	58	Aur	K3III	
+1595				Pup	K2/K3III	
+1596			19	Mon	B1V	V637
+1597		Eps	2	CMi	G8III	
+1598			20	Pup	G5Ib/II	
+1599		Ome	18	Hya	K2II-III	
+1600				Vel	B5Ia	GX
+1601		Xi	5	Leo	K0IIIvar	
+1602			56	UMa	G8II	
+1603				Com	K1III	
+1604				Cen	B8Vn+...	
+1605				Vir	B9p Si	CU
+1606		Nu-1		Lup	F8V	
+1607		Eta	2	CrB	G2V	
+1608				Lup	G8III	
+1609			36	Dra	F5V	
+1610			2	Cyg	B3IV	
+1611				Sgr	K1III/IV	
+1612		Ups		PsA	K4III	
+1613				Lac	K5Ibvar	
+1614		Psi-3	95	Aqr	A0V	
+1615				Cam	F0II	
+1616			111	Tau	F8V SB	V1119
+1617	Elkurud	The		Col	B8:IV	
+1618				CMa	B9V	
+1619		Mu	18	CMa	B9.5V	
+1620				Lyn	A4IIIn	
+1621			10	Leo	K1IIIvar	
+1622				Cen	K4III	
+1623				Cen	F9Ia	V810
+1624		The	15	UMi	K5III	
+1625	Marsic	Kap	7	Her	G8III	
+1626				Sgr	K5/M0III	
+1627				Her	G8III...	
+1628		Nu-2	35	Sgr	K1Ib/II	
+1629			16	Lyr	A7V	
+1630			54	Dra	K2III	
+1631			9	Vul	B8IIIn	
+1632			17	Cyg	F5	
+1633		Eta		Tuc	A1V	
+1634				Vel		
+1635		Xi		Sco	F6 IV-V	
+1636		Gam		CrA	F8 V	
+1637			22	And	F2II	
+1638			47	Psc	M3IIIvar	TV
+1639		Chi	52	And	G8III...	
+1640				Lep	K1III	
+1641			14	Aur	A9IV	KW
+1642		Eta-2		Dor	M2.5III	
+1643			1	Lyn	M3III	UW
+1644			65	Gem	K2III	
+1645				Pup	F3/F5V	
+1646				Vel	K1/K2II	
+1647				Vel	B1.5IV	
+1648				UMa	K3III	
+1649				Mus	G2III + A	GT
+1650				Cen	M1III	
+1651			6	CVn	G8III-IV	
+1652			4	Dra	M3IIIa	CQ
+1653				Her	M2III	V656
+1654		Zet	8	Sge	A3V	
+1655			61	Sgr	A2V	
+1656			79	Tau	A7V	
+1657		Sig	21	Aur	K4III	
+1658				Hya	K0III	
+1659				Vel	K4III	
+1660			46	UMa	K1III	
+1661			9	Boo	K3IIIvar	
+1662				Cen	B7II/III	V1019
+1663			11	UMi	K4III	
+1664			30	Dra	A2V	
+1665			35	Dra	F6IV-Vs	
+1666				Dra	M2III	
+1667			4	Aql	B9V	
+1668		Xi-1	36	Sgr	B9.5Ib	
+1669		Chi-1	47	Sgr	A4IV/V	
+1670		The	10	PsA	A1V	
+1671		Kap	12	Ari	A2m	
+1672			60	Eri	K0III	
+1673				Lep	K3II/IIICNv	
+1674				Pup	B3V	
+1675			4	Pup	F2V	
+1676				Vel	B+...	
+1677	Chalawan		47	UMa	G0V	
+1678			24	Com	K2III	
+1679			82	Vir	M2III	
+1680				Cen	B4Vne	V795
+1681			51	Her	K2II-III	
+1682				Sco	B8V	
+1683				Oph	K4II-III	
+1684			46	Dra	B9.5p...	
+1685		Eta		Tel	A0Vn	
+1686			36	Aql	M1IIIvar	
+1687			20	Cyg	K3IIIvar	
+1688			32	Vul	K4III	
+1689		Zet		Scl	B4V	
+1690			41	And	A3m	
+1691				Eri	A1V	
+1692				Per	G5II	
+1693		Bet		Cae	F3V	
+1694			2	Mon	A6m	
+1695				Pic	K2/K3III	
+1696			74	Ori	F5IV-V	
+1697		Psi-4	55	Aur	K5III	
+1698			57	Gem	G8III	
+1699			74	Gem	M0III	
+1700				Pup	G5IV	
+1701				Vel	K3III	
+1702		Kap		Cha	K4III	
+1703			53	Vir	F6V	
+1704		Iot-1		Mus	K0III	
+1705				Cen	A0V	
+1706		Del		Cir	O8.5V	Del
+1707			5	Ser	F8III-IV	MQ
+1708		Nu-1	52	Boo	K5III	
+1709		Lam	45	Lib	B3V	Lam
+1710			68	Cyg	O8	V1809
+1711			74	Cyg	A5V	
+1712			16	Cep	F5V	
+1713	Situla	Kap	63	Aqr	K2III	
+1714			31	Per	B5V	
+1715	Pleione		28	Tau	B7p	BU
+1716		Eta-2		Pic	M2IIIvar	
+1717			19	Aur	A5IIvar	
+1718				Pup	G8III	
+1719				Cep	M2III	OV
+1720				Pyx	G3/G5V	
+1721			99	Her	F7V	
+1722		Lam	22	Cep	O6e	
+1723			57	Peg	M4Sv	GZ
+1724			7	Psc	K2III	
+1725				Cep	A1Vn	
+1726				Cam	S5.3 SB:	BD
+1727				Lep	B9V	
+1728				Lep	A2/A3	
+1729		Nu		Dor	B8V	
+1730				Mon	B2V	
+1731			10	Mon	B2V	
+1732				Pup	F6V	
+1733				Vol	K1III	
+1734				Vel	K0IV	
+1735			49	UMa	Am	
+1736		Eps		Aps	B4V	Eps
+1737				Sco	G8/K0III+..	
+1738				Cyg	F5II	
+1739			55	Sgr	F3IV/V	
+1740			26	Cyg	K1II-III	
+1741			28	Vul	B5IV	
+1742			56	Cyg	A4me...	
+1743		Iot		Ind	K1II/III	
+1744		Omi		Pav	M2III	
+1745		Phi	81	Peg	M2III	Phi
+1746		Bet-3		Tuc	A0V	
+1747			64	Psc	F8V...	
+1748			94	Cet	F8V	
+1749		Del		Cae	B2IV-V	
+1750			3	Cam	K0III SB	
+1751			27	Ori	K0III	
+1752				Pup	B4IV/V	
+1753			51	Gem	K3V	BQ
+1754			64	Gem	A4V	
+1755				Pup	B2IV/V	
+1756			6	Leo	K3III	
+1757		Zet		Cha	B5V	Zet
+1758		Kap	38	Hya	B4IV/V	
+1759		Gam	8	Sex	A2V	
+1760			48	Leo	G8II-III	
+1761		Omi-1		Cen	G0Ia	Omi-1
+1762			50	Hya	K2III	
+1763			17	Dra	B9V	
+1764				Her	K3III	
+1765			27	Dra	K0III	
+1766		Del-2		Tel	B3III	
+1767			18	Aql	B8III	Y
+1768		Kap	7	Del	G5IV+...	
+1769			14	Peg	A1Vs	
+1770			19	Cep	O9.5Ib	
+1771	Guniibuu B		36	Oph	K1 Ve	
+1772				Cas	B7III	
+1773			30	Tau	B3V	
+1774		Sig-1	91	Tau	A4m	
+1775			97	Tau	A7IV-V	V480
+1776				Cam	F6V	
+1777		Phi	24	Aur	K4IIIp	
+1778		Alp		Men	G5V	
+1779				Mon	M1II	
+1780				Pup	B2.5IV	
+1781				Vel	A9/F0III/IV	GU
+1782				UMa	G2V	
+1783		Bet	30	Sex	B6V	Bet
+1784			44	Hya	K5III	
+1785				Car	K1III	
+1786			41	LMi	A3Vn	
+1787		Lam	13	Crt	F3IV	
+1788		Mu-2		Cru	B5Vne	Mu-2
+1789		The		Cir	B4Vnp	The
+1790				Sct	B3II	
+1791			17	Vul	B3V	
+1792		Pi	10	Cap	B4V	
+1793		Mu	51	Cap	F3IV	
+1794			31	Cep	F3III-IV	
+1795		Lam		Hyi	K5III	
+1796		Iot	8	Ari	K1p...	
+1797				Cam	A1V	
+1798				Cep	K3III	
+1799				Mon	B5Vn	
+1800			56	Gem	M0III	
+1801				Car	K0III	
+1802			12	Pup	G8II	
+1803				Pup	B2V:	OS
+1804				Vel	B0III	KX
+1805				Vel	B6V	
+1806				UMa	M3III	CS
+1807				Vel	B7III	
+1808				Mus	B5	
+1809			6	Com	A3V	
+1810			36	Ser	A3Vn	
+1811				Sco	K0III	
+1812			87	Her	K2III	
+1813				CrA	K4/K5III	
+1814		Eta	16	Sge	K2III	
+1815			75	Cyg	M1IIIvar	
+1816			16	Peg	B3V	OQ
+1817				Lac	K5III	
+1818		Eps		Oct	M6III	Eps
+1819			2	And	A3Vn	
+1820			66	Peg	K3III	
+1821			77	Peg	M2III	
+1822			21	Per	B9p...	LT
+1823		Tau-2	63	Ari	K3III	
+1824				Cep	G8III+...	
+1825			66	Tau	A3V	
+1826		Eps		Dor	B6V	
+1827				Hya	M4III	II
+1828				Cen	K0III	
+1829				Vir	A5V	
+1830			5	Her	G8III	
+1831				TrA	Ap	LP
+1832				Sco	B7III	
+1833			101	Her	A8III	
+1834			23	Aql	K2II-IIIvar	
+1835			25	Aqr	K0III	
+1836			46	Cap	G8II-III	
+1837				Cas	G0Ia	V509
+1838		Gam-1		Oct	G7III	
+1839			48	Cet	A0V	
+1840				Eri	B6/B7V	
+1841			68	Eri	F2V	
+1842			43	Cam	B7III	
+1843				Pup	A0V	NW
+1844			19	LMi	F6Vs	
+1845				Car	B9Ia	V371
+1846				Cen	Kp...	
+1847		Kap		TrA	G6VII	
+1848		Mu	2	Lyr	A3IVn	
+1849		Lam		CrA	A0/A1V	
+1850			59	Dra	A9V	
+1851		Phi-2		Pav	F8V	
+1852		Iot		Mic	F1IV	
+1853				Cep	M2 comp	VV
+1854		Mu-2		Gru	G8III	
+1855				Lac	M4III	
+1856			13	Lac	K0III	
+1857		Phi		Phe	A3V	
+1858		Mu		Hor	F0IV	
+1859			66	Eri	B9.5V	EN
+1860				Pup	K2III	
+1861			65	Aur	K0III	
+1862				Pup	K1III	
+1863		Zet	13	CMi	B8II	
+1864				Vel	K3Ib	
+1865				Vel	B4IV	
+1866			38	UMa	K2IIIvar	
+1867			44	UMa	K3III	
+1868		Omi-2		Cen	A3Ia	Omi-2
+1869				Cen	A7III	
+1870			27	Com	K3III	
+1871	Cervantes	Mu		Ara	G5V	
+1872			107	Her	A7V	
+1873				Sgr	B9/B9.5V	
+1874				Sct	G8III	
+1875	Albireo B	Bet-2	6	Cyg	B8V	
+1876			37	Aql	G8III	
+1877		Omi	54	Aql	F8V	
+1878		Nu		Mic	K0III	
+1879			47	Aqr	K0III	
+1880		Pi		PsA	A9V	
+1881			29	Psc	B7III-IV	
+1882				Cet	M3IIIvar	AD
+1883			89	Psc	A3V	
+1884		Phi		For	A2/A3V	
+1885				Cam	M0II	CQ
+1886		The-1	41	Ori	O6pe	
+1887		Chi	18	Cnc	F6V	
+1888				Cnc	G8II	
+1889				Hya	M1/M2III	
+1890				Boo	M4.2III	BY
+1891				Lup	G8III	
+1892			36	Lib	K2/K3III	
+1893		The		Nor	B8V	
+1894			70	Her	A2V	
+1895			53	Dra	G8III	
+1896		Alp		Oct	F4III	Alp
+1897		Pi		Phe	K1III	
+1898				And	K5III	V428
+1899			37	Cet	F5V	
+1900			4	Tau	A0Vn	
+1901			42	Per	A3V	V467
+1902		Lam		Dor	G6III	
+1903			64	Ori	B8V	
+1904				Pup	F5III	
+1905			42	Cam	B4IV	
+1906				Car	M1III	
+1907				Gem	K3III	
+1908				Car	A0p:	V386
+1909			25	Mon	F6III	
+1910		Pi	80	Gem	M0III	
+1911				Pup	K2III	
+1912			8	Cnc	A1V	
+1913				Vel	B2.5IV	NO
+1914				Vel	B8/B9III	
+1915				Cen	B9V	
+1916				Cen	K1III	
+1917				Cam	A5m	CO
+1918				Crv	K0III	
+1919			21	CVn	A0V	BK
+1920		Ups	102	Vir	G9III	
+1921		Mu	6	CrB	M2III	
+1922		Xi-1		Lup	A3V	
+1923		Omi	39	Oph	K:...	
+1924		Ome		Pav	K1III-IV	
+1925			21	Aql	B8II-III	V1288
+1926			4	Vul	K0III	
+1927			23	Cyg	B5V	
+1928			35	Cyg	F5Ib	
+1929		Ups		Pav	B8Vvar	
+1930			82	Psc	F0V	
+1931		Chi		Phe	K5III	
+1932			14	Tri	K5III	
+1933				CMa	K1III	
+1934				Lyn	M3III	DU
+1935				Vel	B0IIIn	
+1936			35	Lyn	K0III	
+1937		Sig-1	11	UMa	K5III	
+1938			27	UMa	K0III	
+1939				Car	Am	
+1940				Cen	Ap SrCrEu	V815
+1941				Cen	B9IV	
+1942				Cen	F6V	
+1943		Zet-2		Mus	Am	
+1944			49	Vir	K2III	
+1945				Cen	A0V	
+1946			54	Hya	F0V + G/K	
+1947		Alp-1	8	Lib	F3V	
+1948				UMi	F9IV	
+1949				Lup	F:+...	
+1950			10	Ser	A8IV	
+1951			43	Her	K5III	
+1952			25	Cyg	B3IV	V1746
+1953			1	Aqr	K1III	
+1954		Ups	15	Cap	M1III	
+1955		Gam-1	12	Del	A2Ia+...	
+1956			59	Peg	A5Vn	
+1957		Rho	27	And	F5III	
+1958			9	Per	A2Ia	V474
+1959				Eri	A3Vn	
+1960			29	Per	B3V	
+1961				Pic	G8III	
+1962				CMa	K1III	
+1963			9	Pup	G2V	
+1964				Car	A+...	
+1965	Nahn	Xi	77	Cnc	K0III	
+1966			37	UMa	F1V	
+1967			90	Vir	K2III	
+1968		Eta		Cir	G8III	
+1969		Tau-1	9	Ser	M1III	
+1970				Lib	B6IV	
+1971				CrA	A3V	
+1972		Bet	10	Equ	A3V	
+1973			42	Cap	G2V	BY
+1974		Sig	49	Peg	F7IV	
+1975				Cet	A3V	
+1976		Phi-2	19	Cet	F7IV-V	
+1977		Mu	30	Cas	G5Vp	
+1978				Cas	G8III	
+1979			38	Ari	A7III-IV	UV
+1980		Xi	42	Eri	A2V	
+1981			6	Pup	K3III	
+1982				Vel	Am	FZ
+1983				Car	F3V	
+1984		Eta	30	Crt	A0V	
+1985				Mus	K2II/III	
+1986			13	Com	A3V	GN
+1987				Crv	F3IV	VV
+1988				Cen	B8V	V945
+1989			90	Her	K3III	
+1990		Rho		Tel	F7V	
+1991			31	Aql	G8IVvar	
+1992			4	Cyg	B9sp...	V1741
+1993				Cyg	K0III	
+1994		Mu		Ind	K2III	
+1995		Phi	28	Cap	K0II/III	
+1996			108	Aqr	Ap Si	ET
+1997		Alp	42	Com	F5 V	
+1998		Iot		Scl	K0III	
+1999				And	A2Vs	
+2000			42	Cas	B9V	
+2001			41	Tau	B9p Si	GS
+2002			6	Ori	A3V	
+2003				Ori	K5III	
+2004		Gam		Men	K4III	
+2005			125	Tau	B3IV	
+2006		Mu		Col	B1IV/V	
+2007				Vol	K3III	
+2008				CMa	B2Vne	FW
+2009				Pup	B2IV-V+...	
+2010				Vel	B2V	
+2011				Vel	B4IV	NZ
+2012			16	UMa	F9V	
+2013				UMa	F5III	
+2014			75	Leo	M0III comp	
+2015				Cen	F7V	
+2016				UMi	M2III	
+2017				Cir	K1III	
+2018		Kap		Tel	G8/K0III	
+2019		Sig	44	Aql	B3V + B3V	Sig
+2020			19	Cyg	M2IIIa	V1509
+2021			22	Vul	G2Ib SB	QS
+2022			73	Dra	A0p...	AF
+2023				Cep	K0III	
+2024		Sig		Phe	B3V	
+2025		Kap		For	G2V	
+2026			64	And	G8III	
+2027				Dor	M3III	WZ
+2028				Mon	B2Vne+	V696
+2029				Mon	K1II	
+2030				Car	M0II	V460
+2031		The		Vol	A0V	
+2032				Pyx	G8III	
+2033		Del	29	Sex	B9.5V	
+2034			2	Dra	K0III	
+2035			59	Vir	G0Vs	
+2036		Nu	21	Lib	K5III	
+2037				Dra	A2IV	
+2038				TrA	K0II/IIICN.	
+2039		Kap		Ara	K1III	
+2040			21	Vul	A7IVn	NU
+2041			17	Del	K0III	
+2042			6	Cep	B3IVe	V382
+2043			30	Cep	A3IV	
+2044			97	Aqr	A3V	
+2045			28	And	A7III	GN
+2046			13	Cet	F8V...	BU
+2047				Cam	A2Vn	
+2048			47	Eri	M3III	DV
+2049			31	Cam	A2V	TU
+2050			71	Ori	F6V	
+2051				Pic	K0III	
+2052			26	Gem	A2V	
+2053		Ome	42	Gem	G5II	Ome
+2054				Pup	Am	
+2055			18	Lyn	K2III	
+2056			63	Gem	F5IV-V...	
+2057				Vel	B2IV-V	
+2058				Vel	Ap (SiCr)	NY
+2059				Vel	B5Iab	LN
+2060				Hya	K5III	
+2061		Zet	5	Crv	B8V	
+2062			14	CVn	B9V	
+2063			47	Hya	B8V	
+2064		Nu-1	20	CrB	M2III	
+2065			59	Ser	G0III+...	D
+2066		Mu		CrA	G5/G6III	
+2067				Lyr	G0V	
+2068			17	Lyr	F0V	
+2069				Mic	K2III	
+2070			61	Cyg	K5V	V1803
+2071			94	Aqr	G6/G8IV	
+2072		Ups		Phe	A3V	
+2073	Revati	Zet	86	Psc	A7IV	
+2074		Zet		Hor	F4IV	
+2075		Psi	42	Tau	F1V	
+2076			60	Ori	A1Vs	
+2077				CMa	K3III	
+2078			5	Lyn	K4III	
+2079				Mon	M0III	
+2080				Cen	K0III	
+2081			57	Vir	K1III	
+2082			76	Vir	K0III	
+2083		Ome	34	Ser	G8III	
+2084		Iot		Ara	B2IIIne	Iot
+2085		Ups	59	Aqr	F7V	
+2086				Cet	F0V	
+2087			49	Cas	G8III	
+2088				Eri	A2IV	
+2089				Tau	B9Vn	
+2090			51	Eri	F0V	
+2091			11	Cam	B2.5Ve	BV
+2092		Rho	20	Aur	B5V	
+2093				Mon	A3V	
+2094		Psi-6	57	Aur	K1III	
+2095				Mon	M2III	
+2096		Eta	5	CMi	F0III	
+2097				Pup	B1V	
+2098				Pup	F3V	
+2099		Omi-1	62	Cnc	A5III	
+2100				Car	B9V	
+2101				Cen	B3IV	
+2102			67	UMa	A7m	DP
+2103			32	Vir	A8m	FM
+2104				Cen	Am	
+2105				Lup	G6III	
+2106			45	Her	B9p (Cr)	V776
+2107			29	Sgr	K2III	
+2108		Nu-2	9	Lyr	A3V	
+2109			3	Vul	B6III	V377
+2110			64	Dra	M1III	
+2111			71	Cyg	K0III	
+2112	Veritate		14	And	K0III	
+2113			91	Psc	K5III	
+2114		Eta	17	Ari	F5V	
+2115				Eri	M3III	
+2116			10	CMa	B2V	FT
+2117			66	Aur	K0III	
+2118				Vel	B1IVe	IS
+2119		Rho-2	58	Cnc	G8II-III	
+2120		Sig-3	64	Cnc	G9III	
+2121				Vel	Ap Si	OY
+2122		Kap	76	Cnc	B8IIIMNp	Kap
+2123		Eta		Ant	A8IV	
+2124				Car	B7IV	
+2125				Hya	F6V	
+2126	Taiyi		8	Dra	A5n	IR
+2127			56	Hya	G8/K0III	
+2128				Lup	G8/K0III	
+2129		Sig	17	CrB	F8V	TZ
+2130				Sco	O9e	V973
+2131			23	Oph	K2III	
+2132			26	Dra	G0V	
+2133			19	Aql	F0III-IV	
+2134			16	Vul	F2III	
+2135		The		Scl	F3/F5V	
+2136		Rho		Phe	F2III	Rho
+2137			107	Psc	K1V	
+2138				Per	B7V	
+2139		Zet-2		Ret	G1V	
+2140			20	Eri	B8/B9III	EG
+2141			24	Eri	B7V	
+2142		Tau-7	28	Eri	A1V	
+2143				Tau	A2V	
+2144		Eta		Ret	G7III	
+2145				Eri	K4III	
+2146			16	Cam	A0Vn	
+2147			45	Ori	F0III	
+2148		Psi-5	56	Aur	G0V	
+2149				Pup	A0V	
+2150		Del-1	7	CMi	F0III	
+2151		Eta		Pyx	A0V	
+2152				Vel	B4V+...	
+2153			23	Hya	K2III	
+2154		Ome	1	Vir	M4III	Ome
+2155				Cen	K1/K2III	
+2156				Boo	G8III	
+2157		Chi	17	Sco	K3III	
+2158				Oph	M2 comp	V2105
+2159				Her	G8p	
+2160				CrA	B2.5Vn	
+2161				Pav	B9.5IV	
+2162		Tau	14	Cap	B7III	
+2163				Equ	G0V	
+2164			41	Cap	K0III	
+2165				Cep	F8V	
+2166			68	Aqr	G8III	
+2167			106	Aqr	B9V	
+2168		Tau	69	Oph	dF3   J	
+2169		Pi		Scl	K1II/III	
+2170			7	Tri	A0V	
+2171		Nu		Hor	A2V	
+2172			8	Lep	B2IV	
+2173				Col	G8III	
+2174				CMa	K1III	
+2175			11	CMi	A1Vnn	
+2176				Pup	M2II	MZ
+2177		Eps	22	Sex	F2III	
+2178				Cam	F2V	
+2179		Phi	54	Boo	G8III-IV	
+2180		Pi		Ara	A7V	
+2181			96	Her	B3IV	V820
+2182				Her	K3III	
+2183				Dra	K0II-III	
+2184		Iot	18	Lyr	B6IV	
+2185				Mic	F5V	
+2186			12	Lac	B2IIIv SB	DD
+2187				Cep	K3III	
+2188		Pi	42	Ari	B6V	
+2189		Rho-3	10	Eri	A8V	
+2190			58	Tau	F0V	V696
+2191				Cam	G5III	
+2192			52	Ori	A5V	
+2193			49	Aur	A0Vnn	
+2194				Vel	G8II/III	
+2195				Vel	B7/B8III	
+2196		Nu	27	Leo	B9IV	
+2197				Car	K0III	
+2198				Car	B9Ia	V524
+2199				Cen	A7m	
+2200			92	Leo	K1III	
+2201				Hya	G8III	
+2202				Cen	B9Vn	
+2203			13	Boo	M2III	CF
+2204				Lup	K4III	
+2205			16	Ser	K0p	
+2206				Dra	K2III	
+2207				Lyr	K2III	
+2208			18	Cep	M5III	MO
+2209			49	And	K0III	
+2210			47	Cas	F0Vn	
+2211		Mu		For	A0V	
+2212				Cet	K3III	
+2213		Mu		Hyi	G4III	
+2214		Tau-1	61	Ari	B5IV	Tau-1
+2215		Kap-2	67	Tau	A7V	
+2216			7	Mon	B2.5V	
+2217				Pup	B8/B9V	
+2218			68	Gem	A1Vn	
+2219				Car	B3V+...	
+2220			31	UMa	A3III	
+2221				Vel	A7V	LW
+2222				Car	K3Ib	
+2223				UMa	K3III	
+2224				Cru	B2pe	BZ
+2225			68	Vir	K5III	
+2226			12	Lib	K2/K3III	
+2227		Del-2		Aps	K3III	
+2228			59	Her	A3IV	
+2229		Eps-2		Ara	F6V	
+2230			11	Aql	F8V	
+2231				Cyg	K5II	
+2232		Lam		Oct	G8/K0III+..	
+2233			20	Cep	K4III	
+2234				Cep	B9.5Vn	
+2235				Aqr	K3III	
+2236			40	Cas	G8II-IIIvar	
+2237			43	Per	F5IV	
+2238			35	Eri	B5V	
+2239		Kap		Dor	A8/A9III/IV	
+2240			106	Tau	A5V	
+2241		Nu-2		Col	F5V	
+2242			133	Tau	B2IV-V	
+2243			19	Lep	M1III	
+2244				Pup	F2V	
+2245			11	CMa	B8/B9III	
+2246			36	Gem	A2V	
+2247		Eta		Vol	A0/A1IV/V	
+2248				Hya	A3V	
+2249			17	UMa	K5III	
+2250				Car	A1V	
+2251			42	Lyn	F0V	
+2252				Cen	B6III	
+2253				Crv	B2IV	TY
+2254			3	CVn	M0III	
+2255		Chi	48	Boo	A2V	
+2256		Iot		TrA	F4IV	Iot
+2257				Dra	K1III	
+2258				Ara	B8V	
+2259				Sgr	B2III/IV	
+2260		Ome-1	25	Aql	F0IV	
+2261		Chi	47	Aql	F3V:+...	
+2262		Phi	61	Aql	A1IV	
+2263		Sig	7	Cap	K2III	
+2264		Nu		Ind	A3V: + F9V	
+2265			107	Aqr	F2:V+...	
+2266		Gam-3		Oct	K1/K2III	
+2267				Cet	K4III	
+2268		Eps		Scl	F2IV	
+2269				Cas	A0Vn	
+2270			10	Tri	A2V	
+2271			69	Cet	M2III	
+2272			12	Tri	F0III	
+2273			46	Tau	F3V...	
+2274				Per	K1III	
+2275			4	Cam	A3m	
+2276		Nu	7	Lep	B7/B8V	
+2277				Col	B9/B9.5V	WZ
+2278				Pic	F0Ve...	
+2279				CMa	B2/B3III	
+2280				CMa	G2II	
+2281			22	Leo	A5IV	
+2282			17	Com	A0p	AI
+2283			15	Boo	K1III	
+2284			15	Sgr	B0/1Ia/ab	
+2285		Chi		Oct	K3III	
+2286				Cyg	A6pe...	
+2287		Xi		Gru	K0III	
+2288			12	Peg	K0Ib	
+2289			32	Aqr	A5m	
+2290			32	And	G8III	
+2291		Eta		Hor	A6V	
+2292			33	Ari	A3V	
+2293			36	Per	F4IIIvar	
+2294		Lam		Pic	K0/K1III	
+2295			59	Per	A1Vn	
+2296		Bet		Men	G8III	
+2297				CMa	A1IV/V	
+2298				Pup	A3p...	
+2299			76	Gem	K5III	
+2300			14	CMi	K0III	
+2301		Mu-2	10	Cnc	G2IV	
+2302			14	Hya	B9MNp...	KX
+2303			36	Lyn	B8IIIMNp	EI
+2304				Car	A3IV	
+2305				Hya	F2/F3IV/V	
+2306			57	UMa	A2V	
+2307			43	Oph	K4/K5III	
+2308			105	Her	K4II SB	
+2309			54	Sgr	K1III	
+2310		The-2		Sgr	A4/A5IV	
+2311			24	Vul	G8III	
+2312				Aql	G8III-IV	
+2313			33	Vul	K4III	
+2314		Eps	1	Equ	F5III...	
+2315		Chi	25	Cap	A0V	
+2316			70	Cyg	B3V	
+2317			7	Peg	M2III	
+2318			4	And	K5III	
+2319		Mu		Scl	K0III	
+2320			82	Peg	A4Vn	HT
+2321				And	G8III:var	
+2322			62	And	A1V	
+2323				Pic	K0/K1II	
+2324				Lyn	A0IIIn	
+2325				Vel	Am	
+2326				Vel	K2III	
+2327			73	Leo	K3III	
+2328			61	UMa	G8Vvar	
+2329			4	Vir	A1	
+2330				Cen	K3III	
+2331			55	Vir	G8III/IV	
+2332				Sco	B1Ia	V1058
+2333				Oph	G8IV-V	
+2334				Pav	G8/K0III/IV	
+2335			29	Cap	M2III	
+2336				Tuc	F9V	
+2337			31	Cas	A0Vnn	
+2338		Rho-2	9	Eri	K0II-III	
+2339				Per	B5V	V575
+2340			40	Tau	B3V	V1133
+2341				Tau	B7V	
+2342			38	Ori	A2V	
+2343				Pup	G2	
+2344				Pup	K4/K5III	
+2345			53	Leo	A2V	
+2346			3	Dra	K3III	
+2347				Cen	B8/B9V	
+2348				Cen	F2III	
+2349		Mu	7	Lib	Ap	
+2350				Cen	A0V	
+2351			3	Ser	K0III	
+2352				Nor	B6IV	
+2353			37	Oph	M2III	
+2354				Sgr	A0p	V3961
+2355		Mu-2		Pav	K2IVCN...	
+2356				Sgr	K2V	
+2357		Zet		Mic	F3V	
+2358		Xi		Oct	B6IV	Xi
+2359		Psi-1	74	Psc	A1Vn	
+2360				Hor	K2III	
+2361			5	Ori	M1III	
+2362				Ori	K1III	
+2363			14	Ori	Am	
+2364				Pup	A3Ib/II	
+2365		Kap-1		Vol	B9III/IV	
+2366				Vel	B2IV	
+2367		The	31	Cnc	K5III	
+2368		Eta	33	Cnc	K3III	
+2369				Car	B7:V	
+2370				Vir	K3III	
+2371				Sgr	B7Ib/II	V4050
+2372				Aql	F8Ib	FF
+2373		Nu		Tel	A9Vn	
+2374			13	Sge	M4IIIa	VZ
+2375			41	Aqr	K1III	
+2376			71	Peg	M5IIIa	HW
+2377		Pi		For	G8III	
+2378			20	Per	F4Vvar	
+2379			29	Tau	B3V	
+2380			56	Tau	A0p Si	V724
+2381			21	Ori	F5IIvar	
+2382				Ori	B1IV	
+2383				Dor	G8/K0III	
+2384			72	Ori	B7V	
+2385			45	Aur	F5III...	
+2386		Psi-3	52	Aur	B8III	
+2387			13	Lyn	K0III	
+2388			14	Lyn	G4III...	
+2389				Gem	K0III	
+2390				UMa	G8II	
+2391				Vol	F5IV	
+2392		Iot		Cha	F3/F5IV	
+2393				Ant	A8V	
+2394				Mus	A0V	
+2395				Cen	A1V	
+2396				Cru	O9Ib	
+2397				Lib	K0III	
+2398		Chi	20	Ser	A0p Sr	Chi
+2399			53	Her	F0V	
+2400				Cyg	A2V	
+2401				Mic	K2III	
+2402			13	Peg	F2III-IV	V373
+2403				Peg	K2III	
+2404			42	Aqr	K1III	
+2405				Lac	B4IIIpe	EW
+2406				Cas	A4V comp SB	
+2407		Phi-3	22	Cet	K4III	
+2408		Rho	93	Psc	F2V:var	
+2409				Ori	Am...	
+2410			40	Aur	A4m	
+2411			37	Cam	G8III	
+2412				CMa	K1III	
+2413			22	Lyn	F6V	
+2414			34	Lyn	G0IV	
+2415				Vel	G8III	
+2416			84	Vir	K1III	
+2417			6	Ser	K3III	
+2418			2	Her	M3III	
+2419				Sco	M2III	
+2420				Nor	B1.5Iap	QU
+2421			54	Her	K4III	
+2422			82	Her	K1III	
+2423				CrA	G6III-IV	
+2424			20	Aql	B3V	
+2425		Rho	46	Aqr	B8IIIMNp...	
+2426			64	Peg	B6III	
+2427			18	And	B9V	
+2428			55	Psc	F3V...	
+2429			57	Psc	M4III	EL
+2430		Iot		Tuc	G5III	Iot
+2431		Lam		Hor	F2III	
+2432			75	Cet	G3III:	
+2433				Tau	F6IV	
+2434			2	Cam	A8V	
+2435				Ori	B1V	VV
+2436			55	Ori	B2IV-V	
+2437			36	Cam	K2II-III	
+2438				Mon	K1III	
+2439				CMi	K0III	
+2440				CMa	B2V	
+2441				Pup	G0V	
+2442				Pup	B2.5V	
+2443				Hya	G8III	
+2444		Pi-2	82	Cnc	K1III	
+2445		Psi	16	Leo	M2III	
+2446				Car	B2.5Ia	V519
+2447			42	LMi	A1Vn	
+2448			7	Vir	A1V	
+2449			63	Vir	K0III	
+2450				Cir	A7Vn	
+2451		Ups		Lup	Ap...	
+2452			41	Lib	G8III/IV	
+2453				Her	A3III	
+2454				Tel	B3IIIpe	QV
+2455				CrA	B3V	V686
+2456				Dra	K1III	
+2457				Gru	G1V	
+2458			103	Aqr	K4/K5III	
+2459				Cet	K4III	
+2460		Eta-1		Pic	F2V	
+2461			121	Tau	B2.5IV	
+2462				Mon	B5IV	
+2463			40	Cam	K3III	
+2464		Pi-2		Dor	G8III	
+2465				CMa	K4III	
+2466			1	CMi	A5IV	
+2467				Cam	K3III	
+2468			20	LMi	G1V	
+2469				Cen	A2III	
+2470			74	UMa	A5e...	
+2471			9	Dra	K2III	
+2472				Aps	K4III	R
+2473				Dra	M4IIIa	AT
+2474				Sco	G3/G5V	
+2475			7	Sgr	F2/F3II/III	
+2476				Sgr	A5V	
+2477			28	Sgr	K5III	
+2478			50	Dra	A1Vn	
+2479				PsA	A5IV	
+2480				Cep	K1III	
+2481			30	Peg	B5IV	
+2482		Kap		Gru	K5III	
+2483			41	Psc	K3III	
+2484			12	Cas	B9III	
+2485			52	Psc	K0III	
+2486		Rho		Tuc	F6V	
+2487			15	Tri	M3III	
+2488				Eri	F5V	
+2489				Eri	A0V	
+2490		Chi	59	Tau	B9V	
+2491				Tau	A5m	
+2492				Aur	A0p...	IQ
+2493				Car	B9V	
+2494			85	Gem	A0Vs	
+2495				Car	F4V	
+2496				Hya	G2V	
+2497				Cru	B9V	
+2498				Cru	M4/M5III	BL
+2499				Cam	A1IIIsh	
+2500				Cen	B9IV	
+2501				Lup	A1V	
+2502				Lup	A2III	
+2503			50	Boo	B9Vn	
+2504				Sco	B5V	
+2505			72	Her	G0V	
+2506			60	Ser	K0III	
+2507				Dra	K0III	
+2508				Oph	F5III	
+2509				Sct	K0Ibpvar	R
+2510				Tel	K3III	
+2511			51	Aql	F0V	
+2512			27	Cyg	K0IV	V2008
+2513			75	Dra	G9III	
+2514			60	Cyg	B1V	V1931
+2515			33	Cap	K0III	
+2516				Lac	A5V	
+2517				Phe	G8III	
+2518		Gam-2		For	A1V	
+2519				Per	B6V	
+2520			44	Tau	F2IV-V	IM
+2521				Ori	F0V	
+2522			63	Eri	G4V	
+2523			75	Ori	A2V	
+2524				Car	K1II/IIIp+G:	
+2525				CMa	B7IV	
+2526				Cam	A0p...	
+2527			8	LMi	M1III	
+2528			79	Leo	G8IIICN...	
+2529				Cen	A2IV/V	
+2530				Lup	K0III	
+2531			33	Boo	A1V	
+2532			25	Ser	B8III	PT
+2533		Rho	15	CrB	G2V	
+2534				Ser	K4III	
+2535				Her	G8III	
+2536		Iot		Aps	B8/B9Vn...	
+2537				Ser	K3III	
+2538				Dra	B2.5IV	LV
+2539			9	Cyg	A0V+...	
+2540				Pav	A4III	
+2541		Eta	3	Del	A3IVs	
+2542			35	Vul	A1V	
+2543			58	Peg	B9III	
+2544			25	Cet	K0III-IV	
+2545		Iot		Hor	G3IV	
+2546				Cam	A2m	
+2547				Cam	M0III	
+2548			83	Tau	F0V	
+2549			115	Tau	B5V	
+2550			26	Aur	A2V + GIII	
+2551				Aur	C5II	UU
+2552				CMa	B3V	NO
+2553			57	Cnc	G7III	
+2554		Ome	2	Leo	F9V	
+2555	Intercrus			UMa	K0III-IV	
+2556			11	LMi	G8IV-V	SV
+2557			69	Leo	A0V	
+2558				UMa	A1Vn	
+2559			22	Boo	F0m	
+2560		Kap-1		Aps	B1npe	Kap-1
+2561		Nu-2	21	CrB	K5III	
+2562				Sco	G0	
+2563				CrA	K1/K2III+..	
+2564			14	Aql	A1V	
+2565			51	Dra	A0Vn	
+2566			15	Aql	K1III	
+2567			66	Dra	K3III	
+2568			30	Cap	B5II/III	
+2569				Her	K0 V	
+2570				Equ	F7 V	
+2571		Kap-2		Scl	K2III	
+2572				Cas	A2Vs	
+2573			50	Cet	K1III	
+2574		Iot		Vol	B7IV	
+2575				CMa	B0.5IV	FN
+2576				CMa	B2/B3II/III	
+2577				Pup	B3V	
+2578				Pup	B3V	
+2579				Hya	F0V	
+2580			87	Vir	M2III	
+2581			18	Boo	F5IV	
+2582		Eta	44	Lib	A6IV	
+2583				Sco	B2V	V1040
+2584				Oph	K4IIIp	
+2585				Her	A5m	
+2586				Oph	A8V	
+2587				Oph	K2III	
+2588				Her	K5III	
+2589				Lyr	B8II-IIIp..	
+2590			14	Cyg	B9III	
+2591				Pav	A0IV	
+2592			51	Cyg	B2V	
+2593		Sig		Pav	K0III	
+2594				Mic	K3III	
+2595		Kap-1		Scl	F3V	
+2596				Phe	M0III	
+2597			23	Cas	B8III	
+2598			39	Cet	G5III-IVe	AY
+2599				Phe	K0III	
+2600			55	And	K1III	
+2601			60	Cet	A5III	
+2602			70	Cet	F0Vn	
+2603				Cep	G6III:	
+2604				Col	K3III	
+2605			28	Gem	K4III	
+2606				Pup	B2Vne	OW
+2607				Pyx	B9.5IV/V	
+2608		Tau	72	Cnc	G8III	
+2609			37	Leo	M1III	
+2610				Cen	K5III	V918
+2611				CVn	K0IIICN...	
+2612	La Superba			CVn	C7Iab	Y
+2613			106	Vir	K5III	
+2614				Sco	B8V	
+2615				CrA	M2III	V718
+2616		Iot	5	Del	A2V	
+2617			7	Cep	B7V	
+2618			5	Psc	G8IV	
+2619			57	Cet	M0/M1III	
+2620				Cet	M3III	AR
+2621				Cet	F0V	
+2622			14	Per	G0Ib	
+2623			16	Ori	A2m	
+2624			17	Cam	M1III	
+2625				Mon	K2III	
+2626				Vel	B3Ia	OP
+2627		Zet		Oct	F0III	
+2628		Nu		Cha	G8III	
+2629			46	Leo	M2III	
+2630				Ant	A0V	
+2631				Hya	A1V	
+2632	Tianyi		7	Dra	K5III	
+2633				Cir	O7Iab:	
+2634				Nor	B9V	
+2635		Lam	12	CrB	F0IV	
+2636				Sco	B5V	V913
+2637			16	Sco	A4V	
+2638				Oph	F5IV	
+2639		Psi-2	34	Dra	F2.5II-III	
+2640				Oph	F3V	
+2641			112	Her	B9p...	
+2642		Eta	12	PsA	B8/B9V+...	
+2643			38	Aqr	B5III	
+2644				Lac	K1III	
+2645				Gru	K3III	
+2646			2	Psc	K1III:	
+2647			6	Cas	A3Ia comp	V566
+2648			68	Psc	G6III	
+2649			4	Eri	A5IV/V	
+2650				Cep	A6V	
+2651				Tau	B8V	
+2652			37	Eri	G8III	
+2653				Cam	B9p Si	BN
+2654		Zet		Pic	F7III-IV	
+2655				Col	G6/G8III	
+2656			73	Ori	B9II-III	
+2657				Cam	F8V	
+2658				Mon	A4IV	
+2659			21	Mon	F2V	V571
+2660				Pup	K1IIICN...	
+2661			60	Cnc	K5III	
+2662		Sig-2	59	Cnc	A7IV	
+2663				Vel	A2/A3V	
+2664				Hya	A3V	
+2665				Cru	B8III	
+2666		The		Mus	WC6 + O9.5I	The
+2667				Lup	M0III	
+2668				Dra	A0Vn	
+2669		Lam		Nor	A3Vn	
+2670				Oph	G9III	
+2671				Tel	K0/K1III+..	
+2672			66	Aql	K5III	
+2673		Ome-2	46	Cyg	M2III	
+2674			83	Aqr	F2V	
+2675			11	And	K0III	
+2676				And	G5III	
+2677				Cas	K5III	
+2678		Lam-2		Tuc	G7III	
+2679		Nu	32	Ari	A7V	
+2680			52	Ari	B7Vn	
+2681	Celaeno		16	Tau	B7IV	
+2682				Tau	F2V	
+2683				Eri	B5IV	
+2684				Ret	K0III	
+2685			93	Tau	B8IV	
+2686				Col	K2/K3III	
+2687		The		Men	B9.5V	
+2688				CMa	F3V	
+2689				Gem	K2III	
+2690				Pup	B3V	
+2691				Car	K0III	
+2692				Vel	B5V	HW
+2693		Nu	69	Cnc	A0III	
+2694				Vel	B8V	
+2695				Leo	G8III	
+2696			3	Crv	A1V	
+2697				Cen	B8/B9V	
+2698		Iot		Oct	K0III	
+2699				Lup	B3V	
+2700				Lup	G2Ib/II	
+2701				Ser	M0III	QY
+2702				Nor	M2IV	V368
+2703				CrA	G8/K0III	
+2704		Chi-3	49	Sgr	K3III	
+2705			42	Aql	F3IV	
+2706	Polaris Australis	Sig		Oct	F0III	Sig
+2707				Gru	A3V	
+2708		Lam	16	PsA	B7V	
+2709		Rho-2	29	Cep	A3V	
+2710	Helvetios		51	Peg	G5V	
+2711			36	And	K1IV	
+2712			36	Tau	G0III...	
+2713				Per	A7V	
+2714				Eri	K0III	
+2715				Aur	A3V	
+2716				Pic	G3IV	
+2717			33	Ori	B1.5V	
+2718		Omi	27	Aur	A0p...	
+2719		Kap		Men	B9.5V	
+2720				Lep	A2V	
+2721				CMa	G8III	
+2722				Lyn	M3III	UY
+2723				CMa	A1V	
+2724		Eta		Cha	B9IV	
+2725				Car	K2III	
+2726				Car	K4III	
+2727		Del-1		Cha	K0III	
+2728				UMa	F6V	
+2729				Cen	K2III	
+2730				Hya	K3III	
+2731				Cen	M0III	
+2732			82	UMa	A3Vn	
+2733				Cen	K2III	
+2734			95	Vir	F2IV	
+2735				Boo	K4III	
+2736				Lup	B5V	
+2737			9	Her	K5III	
+2738				Sco	O9Ia	V918
+2739				Sco	B0.5Ia	
+2740		Eta-1		CrA	A2Vn	
+2741				Lyr	G8III	
+2742			2	Vul	B0.5IV	ES
+2743			27	Aql	B9III	
+2744				Sgr	K1/K2III	
+2745				Sgr	F7V	
+2746				Cyg	B5V	
+2747			5	Peg	F1IV	
+2748				Cet	K1III	
+2749				Per	G4p	
+2750				Per	B8IIIp Mn	V396
+2751				Cep	G8III	
+2752			81	Tau	Am	
+2753				Cam	M2III	
+2754		Eta		Men	K6III	
+2755			118	Tau	B9Vn	
+2756			130	Tau	F0III	
+2757			45	Gem	G8III	
+2758			26	Lyn	K4III	
+2759			2	UMa	A2m	
+2760				Vel	A2/A3IV	
+2761			20	Hya	G8II	
+2762				Car	A0Ia	V370
+2763				UMa	K5III	
+2764				Dra	A1V	
+2765			18	Com	F5III	
+2766			21	Com	A2pvar	UU
+2767				Cen	B6V	V964
+2768				Hya	K2/K3III	
+2769				Boo	K0III-IV	
+2770			49	Lib	F7V	
+2771				Ara	M0V	
+2772			89	Her	F2Iavar	V441
+2773		Iot		Pav	G0V	
+2774				CrA	B2.5III	V692
+2775		Phi		Oct	A0V	
+2776				Sct	K3Iab	V450
+2777				Lyr	B8IV	
+2778				Mic	K1III	
+2779				Cyg	K5III	
+2780				Pav	M5III	SX
+2781				Cep	K2III	
+2782		Nu		Gru	G8III	
+2783		Xi	24	Ari	B7IV	
+2784		Eta-3		For	K2III	
+2785			30	Eri	B8+...	
+2786				Lep	G8IV	
+2787				CMa	B1Vpe SB	FR
+2788			5	Pup	F5+...	
+2789				Pup	B2V	
+2790				Vel	B1.5Vn	HX
+2791				UMa	F6II-III	
+2792		Iot	24	Crt	F7V	
+2793			21	Vir	A0V	
+2794				Dra	K4III	
+2795		Xi-2	15	Lib	K4III	
+2796				Boo	B9p...	BP
+2797			19	UMi	B8V	
+2798				Her	F3IV-V	
+2799				Sco	K0III	
+2800			47	Her	A3m	
+2801			27	Sco	K5III	
+2802				Mic	B8/B9V	
+2803				Cyg	K0II	
+2804			18	Aqr	F0V	
+2805			21	Aqr	K4III	
+2806				Cet	G8/K0III	
+2807				Scl	K1/K2III	
+2808				Phe	M3III	
+2809				Cep	F7IV comp SB	
+2810			30	Per	B8V...	
+2811				Per	B1.5V	
+2812			58	Eri	G3V	IX
+2813				Lep	G8III	
+2814				Lep	A0V	
+2815				Mon	K5III	
+2816				Vel	B8...	KT
+2817			24	Hya	B9III	
+2818				Ant	K2IIICNII	
+2819			23	LMi	A0Vn	
+2820			52	Leo	G4III:	
+2821				Cru	F5III	BG
+2822			26	Com	G9III	
+2823			18	Sco	G1V	
+2824				Her	K2III	
+2825			14	Sgr	K2III	
+2826			24	Sgr	K3III	
+2827				Sgr	A0V	
+2828				Sgr	F5V	
+2829			7	Aqr	K5III	
+2830		Psi		Oct	F3III	
+2831			75	Peg	A1Vn	KS
+2832			20	Psc	G8III	
+2833		Pi		Tuc	B9V	
+2834		Sig		Scl	A1/A2IV	Sig
+2835		Sig	69	Psc	B9.5V	
+2836			94	Psc	K1III	
+2837		Eps	3	Tri	A2V	
+2838				Eri	G8III	
+2839			64	Ari	K4III	
+2840			53	Tau	B9IV	V1024
+2841			62	Eri	B6V	
+2842			103	Tau	B2V...	
+2843				Ori	K4III	
+2844				Tau	B7III	
+2845		Pi-2		Col	A0V	
+2846				Car	B9IV	V450
+2847				Car	F2	
+2848				UMa	K5III	
+2849				Ant	C	U
+2850			51	Leo	K3III	
+2851				Cen	K1III/IV	
+2852				UMi	K2III	
+2853			86	Vir	G8III	
+2854				Lib	A2IV	
+2855			11	Ser	K0III	
+2856				Sco	B8V	
+2857				Aps	K1IIICN...	
+2858		The		TrA	G8/K0III	
+2859				Oph	K2III	
+2860			10	Vul	G8III	
+2861			25	Vul	B8IIIn	
+2862				Mic	Am	
+2863				Gru	K1II/III	
+2864		Tau		Oct	K2III	
+2865		Lam-2		Phe	F6V	
+2866			58	Psc	G8II	
+2867			80	Psc	F0III-IV	
+2868			47	Cet	F0V	
+2869			67	Cet	G8III	
+2870		The		Hyi	B8III/IV	
+2871		Iot		Hyi	F4III	
+2872		Ome-1	43	Tau	K2III	
+2873				Cep	B5V	V408
+2874				Tau	K1III	
+2875				CMa	B2/B3V	
+2876				Vol	A0V	
+2877				Vel	G8II	
+2878				Car	B9p Si	V364
+2879			40	LMi	A4Vn	
+2880				Crt	G7III...	
+2881				Cen	B3IV	V817
+2882				CVn	K0III+...	
+2883				Lup	B8Vn	
+2884				Vir	K1III	
+2885		Omi	1	CrB	K0III	
+2886			21	Oph	A2Vs	
+2887			74	Her	M0III	
+2888				Her	K1III	
+2889				Dra	G9IVa	
+2890				Tel	M0III	
+2891				Sgr	B4V	
+2892			49	Dra	G5IIbCN...	
+2893				Sgr	K3III	
+2894				Sgr	B8III	
+2895				Cyg	B9Vn	
+2896		Tau	63	Aql	K0III	
+2897			18	Vul	A3III	
+2898			19	Vul	K3II-III	
+2899	Musica		18	Del	G6III:	
+2900				Cep	B3Vv comp	V381
+2901				Cyg	M2III	
+2902			37	Peg	F5IVs	
+2903				PsA	F0V	WX
+2904				Eri	F8V	
+2905		Sig	43	Ari	B7V	
+2906		Rho		For	G6III	
+2907			50	Per	F7V	V582
+2908			5	Cam	B9.5V	
+2909			18	Ori	A0V	
+2910			116	Tau	B9.5Vn	
+2911		Sig		Col	F2III	
+2912				Mon	B8V	
+2913				Pup	Ap Si	V336
+2914				Car	K3/K4III	
+2915				Vel	M1III	
+2916				Lyn	A3V	
+2917				Pup	K1/K2III	
+2918				Ant	B9.5Ib/II	AG
+2919			28	LMi	K1III	
+2920				Cam	F0IV	
+2921			65	Leo	G9IIICN...	
+2922				Com	K2III-IV	
+2923			75	Vir	K1III	
+2924				Lib	M0III	
+2925				Boo	G8III:	
+2926				Lib	K2III	
+2927				Her	B5V	
+2928				Sgr	K0III	
+2929				Sgr	K0III	
+2930				Pav	A4IV/V	
+2931				Mic	K3III	
+2932		Omi		Ind	M0III	
+2933			15	Peg	F6IVwvar	
+2934				Cep	F2V	
+2935			26	Cep	B0.5Ib	
+2936				Gru	K3III	
+2937				Phe	M2III	
+2938			1	Per	B1.5V	V436
+2939			80	Cet	M0III	
+2940		Zet-1		Ret	G2V	
+2941			22	Eri	B9IIIp Si	
+2942			72	Tau	B7V	
+2943				Tau	B3V	
+2944		Mu		Men	B9IV	
+2945				Eri	A1V	
+2946			10	Lep	A0V	
+2947			122	Tau	F0V	
+2948				Lyn	A3m	RR
+2949			18	Pup	F7V	
+2950		Mu-1		Cha	A0IV	
+2951			95	Leo	A3V	
+2952			40	Com	M5III	FS
+2953				Cen	F3V	
+2954				Cen	K5III+...	
+2955			14	Boo	F6IV	
+2956				Vir	A0V	
+2957		Zet-4	35	Lib	B3V	
+2958				Lib	A5IV	
+2959			50	Lib	A0Vs	
+2960				Sco	F5IV	
+2961			25	Her	A5V	
+2962			16	Dra	B9.5Vn	
+2963				Ara	B9IV	
+2964				Sco	F6V	
+2965				Sco	K5III	
+2966				Sgr	K1III + (F)	
+2967				Lyr	F0III	
+2968			28	Aql	F0III	V1208
+2969			49	Cyg	G8IIb	
+2970			12	Aqr	G4	
+2971				Cep	B1II	
+2972			12	Cep	M1III	
+2973				Lac	A0III	
+2974			49	Aqr	K0IIICN...	
+2975			77	Aqr	K1III	
+2976				Ind	F4III	
+2977		Omi		Gru	F4V	
+2978			34	Psc	B9V	
+2979		Pi	102	Psc	F0V	
+2980				Aur	A3V	
+2981			135	Tau	G9III:	
+2982				Col	K5III	
+2983				Col	M2II/III	AF
+2984				Col	K2III	
+2985				Lyn	F5V:+...	
+2986				Lyn	G0V	
+2987		Eps		Men	K2/K3III	
+2988				Car	G6II	
+2989			86	Leo	K0III	
+2990				Cen	A0V	
+2991				Vir	K0IV	
+2992			70	UMa	K5III	
+2993				Lib	K1III	
+2994				TrA	A5	
+2995		Phi		Ser	K1IV	
+2996				Dra	F0IV	
+2997				Ser	B8Vn	
+2998				Her	F4Vw	
+2999				Vul	A1Iab	
+3000			11	Sge	B9III	
+3001			16	Del	A4V	
+3002				Cep	K4III	
+3003			17	Peg	A2Vnn	
+3004		Phi		Gru	F5V	
+3005			86	Peg	G5III	
+3006				Scl	K1III	
+3007			65	Psc	F5III+...	
+3008		Psi-1	74	Psc	A0Vn	
+3009				Cas	G5II	
+3010			11	Tri	K1III:	
+3011				Cet	K1IIIpe+...	EL
+3012			62	Ari	G5III	
+3013			12	Tau	G6III:	
+3014				Per	B7Vn	
+3015				Per	B1.5IV	
+3016				Aur	M4III	PU
+3017				Col	M0III	
+3018				Col	B3V	
+3019				Mon	K5III	
+3020				Mon	G9III	
+3021				Gem	G8IV	
+3022				Pup	B9Vsp...	
+3023				Gem	M3Sv	NZ
+3024				Cam	G8III	
+3025			15	Hya	A4m	
+3026				UMa	K3III	
+3027				Mus	B2IV-V	
+3028				Mus	G8Ib/II	
+3029			83	Vir	G1IV/V	
+3030				Lup	G8III	
+3031				Lup	K3III	
+3032			32	Boo	G8III	
+3033				UMi	F0V	
+3034				Oph	F3V	
+3035				Ara	B0Iab	
+3036				Her	F9Vn...	V819
+3037				Cyg	K1III	
+3038			5	Aqr	B9III	
+3039				Cyg	G8III	
+3040		Eta		Mic	K3III	
+3041			14	Cep	O9V	LZ
+3042			30	Aqr	K0III	
+3043			53	Aqr	G3V	
+3044				PsA	K3III	
+3045				Cep	F0IV	V388
+3046			15	And	A1III	V340
+3047				Cas	K3II	
+3048				Cas	B8V	
+3049		Psi-2	79	Psc	A3V	
+3050				Cas	B9.5V	
+3051			5	Eri	B9.5V	
+3052				Eri	G7III:	
+3053			25	Eri	K4III	
+3054				Eri	G6/G8III	
+3055				Col	A0V	
+3056				Lep	K2III	
+3057		Pi-1		Dor	K5III	
+3058				Pup	G3V...	
+3059			27	Cnc	M3III	BP
+3060				Vel	B7Vn	
+3061				Vel	B5V	IZ
+3062				Vel	B8V	KL
+3063				Vel	M3Ib	
+3064			33	Hya	K1III	
+3065				Vel	A0V	
+3066				Car	K1IIICN...	
+3067			59	UMa	F2II-III	
+3068				Cen	B4III	
+3069				Hya	B9V	
+3070		Kap		Oct	A2m...	
+3071				Cir	A3Ib	
+3072				Boo	K4III	
+3073				Her	K4III	
+3074			83	Her	K4III	
+3075				Lyr	B7IV	
+3076				Sgr	F5/F6IV/V	
+3077			64	Ser	B9IIIp...	
+3078				Sgr	B2V	V4024
+3079				Vul	A0III	
+3080				Ind	A3V	
+3081				Aqr	A3V	
+3082			96	Aqr	F3IV	
+3083				Cas	K3II	
+3084			67	Peg	B9III	
+3085				Cep	A7IV	
+3086			10	Cas	B9III	
+3087			87	Peg	G9III	
+3088				Phe	F3IV-V	
+3089				Cet	K1V+...	
+3090				Cet	B9V	
+3091		Psi-3	81	Psc	G0III	
+3092			32	Cas	B9IV	RU
+3093			43	Cas	A0p SiSr	V557
+3094				Phe	K1III	
+3095		Pi-1		Hyi	M1III	
+3096			21	Ari	F6V	
+3097			63	And	B9p Si	PZ
+3098				Eri	A5III/IV	
+3099				Aur	K2III	
+3100				Gem	K2III:	
+3101				Car	G5II	
+3102			6	UMa	G6III	
+3103				Leo	M2III	
+3104		Del		Ant	B9/B9.5V	
+3105			34	LMi	A2Vn	
+3106			42	UMa	K2III	
+3107			31	Vir	A2V	
+3108				Vir	K3III	
+3109				Boo	F0V	
+3110				Cen	B8V	
+3111		Rho		Oct	A2V	
+3112		Pi	9	CrB	G9III:	
+3113				Ser	A1V	
+3114		Iot-2		Nor	B9V	
+3115				Ara	O5	
+3116			24	Oph	A0V	
+3117				Oph	G8III	
+3118				Her	G8III	
+3119			50	Sgr	K1/K2III	
+3120				Aql	K0III	
+3121			13	Del	A0V	
+3122				Gru	K0III	
+3123		Lam	48	Cap	A1V	
+3124				Gru	G2V	
+3125				Cyg	A0IV	V1942
+3126				Cas	K3Vvar	
+3127				Cas	G8Ib	V1022
+3128				Cas	F0III	
+3129				Cas	B5IV	V746
+3130			28	Cet	A1V	
+3131				Cet	F0V	
+3132		The	22	Ari	A1Vn	
+3133		Rho-3	46	Ari	F6V	
+3134				Per	B6Vn	
+3135			57	Tau	F3V...	V483
+3136			80	Tau	F0V...	
+3137		Iot		Pic	F0IV...	
+3138				Car	F8V	
+3139				CMa	K3III	
+3140			70	Gem	K0III	
+3141				Lyn	K0III	
+3142				Pup	A3V	
+3143		Phi-1	22	Cnc	K5III	
+3144				Vel	B2.5IV	
+3145				Vel	K3II/III	
+3146				Hya	K3III	
+3147				Car	B2V	
+3148			81	Leo	F2V	
+3149			6	Vir	K0III:	
+3150				Crv	G8III/IV	
+3151				Vir	F7V	
+3152			24	Boo	G3IV	
+3153				Sco	K3III	
+3154				Pav	K0III/IV	
+3155			18	Sgr	K0III	
+3156		Del-1	11	Lyr	B2.5V	
+3157				Aql	G9III	
+3158				Aql	G8II-III	
+3159			36	Cyg	A2V	
+3160				Cyg	K0IIIvar	
+3161				Peg	K1III	
+3162		Pi-1	27	Peg	G6III:	
+3163				PsA	F7II	
+3164				Cas	F7V	
+3165			63	Peg	M0III	
+3166				Tuc	B8III	
+3167				Cas	K2III	
+3168				Cet	K3III	
+3169				Cep	A4V	
+3170		Xi		Scl	K1III	
+3171			53	Cas	B8Ib	
+3172				Cas	F4V	
+3173				Eri	A5m	
+3174				Eri	F0IV/V	
+3175				Dor	M8e	R
+3176				Col	A0V	
+3177				CMa	B2V	
+3178				CMa	G8/K0III	
+3179		Del-2	8	CMi	F2V	
+3180				Car	G2V...	
+3181				Pup	K2III	
+3182				Car	B8III	
+3183		Eps		Pyx	A4IV	
+3184				Hya	K4III	
+3185				Vel	K4III	
+3186				Hya	B8/B9IV/V	
+3187				Cru	B3V	
+3188				Cru	A3Ib	
+3189				UMa	K0III	
+3190				Cen	K0II/III	
+3191				Aps	G5III	
+3192			47	Boo	A1V	
+3193				Lup	B9V	GG
+3194		Xi-2		Lup	B9V	
+3195			22	Aql	A3IV	
+3196				Sgr	B4III	
+3197				Sgr	A6:m...	
+3198				Tel	A0p	PW
+3199				Dra	M5III	AC
+3200			27	Vul	B9V	
+3201			4	Cep	A8V	
+3202				Cyg	B5Vn	
+3203				Cyg	F0V	
+3204			22	Psc	K4II	
+3205				Scl	K5III	BU
+3206				Cep	A3V	
+3207			47	And	A1m	
+3208				Cet	G0.5IV	
+3209				Per	A2m	
+3210				Lep	M6.2III	RX
+3211				Ori	K5III	
+3212			35	Ori	B3V	
+3213				Ori	B9IIIMNp...	
+3214				Tau	G7III:	
+3215			137	Tau	B9p...	V809
+3216		Nu		Pic	Am	
+3217				Mon	F0Vnn+...	
+3218				Car	K5III	V448
+3219				CMa	F2V	NR
+3220				Mon	K5III	
+3221				Pup	B5V	
+3222				Mon	K3III	
+3223			3	Cnc	K3III	
+3224			2	Hya	A5III-IV	LM
+3225			19	Hya	B9.5III	
+3226			28	Hya	K5III	
+3227				Sex	M0.5III	
+3228			5	Com	K0II-III	
+3229			23	CVn	K1III	
+3230			81	UMa	A0V	
+3231				Her	M3III	
+3232				Sco	O9	V1075
+3233		Eta-2		CrA	B9IV	
+3234			5	Vul	A0V	
+3235				Cyg	O9.5Ia	
+3236			58	Aql	A0III	
+3237		Kap-1		Sgr	A0V	
+3238				Cyg	K5III	
+3239				Cyg	B9V	V389
+3240			28	Aqr	K4III:	
+3241			36	Peg	K5III	
+3242			16	Lac	B2IV	EN
+3243				Scl	G8III	
+3244				Tuc	K0III	
+3245				Cep	A6IV	
+3246				Cet	F5 V	
+3247				Ant	F8 V	
+3248				Cet	M5/M6Ib/II	T
+3249				Cet	K5Iab:	
+3250				Ari	A1Vs	
+3251				Eri	K4III	
+3252				Eri	B2V:ne	DU
+3253				Lep	A2IV	
+3254				CMa	K5III	
+3255		Zet		Men	A5III	
+3256				Pup	M0III	
+3257			1	Hya	F3V	
+3258				Pyx	K3III	
+3259				Vel	A3IVs...	
+3260			43	Lyn	G8III	
+3261			44	Leo	M2IIIs	
+3262				Ant	A1V	
+3263	Cor Caroli B	Alp-1	12	CVn	F0V	
+3264				Cen	K2/K3III	
+3265				CVn	K0III	
+3266				Cen	G8III	
+3267			55	Hya	B9IV/V	
+3268				Lup	B8V	
+3269				CrB	K5III	
+3270				Nor	A5III	
+3271				Her	A4Vn	
+3272				Oph	A5V	
+3273				Her	A1V	
+3274			108	Her	A5m	
+3275			20	Peg	F4III	
+3276				Cep	G2IV+...	
+3277		Phi-4	23	Cet	G7III	
+3278			49	Cet	A1V	
+3279			93	Cet	B7V	
+3280			95	Cet	K1IV	
+3281				Cep	G3IIp...	
+3282			32	Tau	F2IV	
+3283				Eri	K1III	
+3284				Cam	K5III	
+3285				Col	K1III	
+3286				Lep	K3 comp	
+3287				Ori	F6V	
+3288				Col	K1II/III	
+3289				CMa	B9V	
+3290				CMa	B+...	HP
+3291				Pup	B2II	V390
+3292				Pup	K0III	
+3293				Car	K3/K4III	
+3294			15	Cnc	B9p SiCr	BM
+3295			45	Cnc	A3V+...	
+3296				Ant	K1III	
+3297				Vel	K2III	
+3298				Vir	K0IV	
+3299				Lup	B+...	
+3300			4	Ser	A4V	
+3301				CrB	K3III SB	
+3302				Ara	B1II	
+3303				Her	K3III	
+3304				Her	G8III	
+3305				Dra	G8III	
+3306				Cyg	B1.5Ia comp	V1768
+3307				Ind	K1III	
+3308		Kap-2		Ind	K4III	
+3309		Pi-2		Gru	F3III-IV	
+3310		Ups		Gru	A0V	
+3311				And	A9IV:	
+3312				Tri	B9IV-V	
+3313				Cas	K0V	V987
+3314				For	M1III	
+3315			66	Ori	G4III	
+3316				Mon	K3III	
+3317				Cam	K2III	
+3318			29	Lyn	A7IV	
+3319		Kap-2		Vol	A0p	
+3320		Pi-1	3	UMa	G1.5Vb	Pi-1
+3321			49	Cnc	A1p...	BI
+3322				Ant	A0V	
+3323				UMa	K0III	
+3324				Crv	M0III	
+3325				Cen	A0V	
+3326				Cen	F6V	
+3327			2	Boo	G9III	
+3328				UMi	F9V	
+3329				Boo	F7V	
+3330			4	Sco	A3V	
+3331			45	Ser	A7V	
+3332			28	Her	B9.5III	
+3333				Oph	B1V	
+3334				Her	G8III	
+3335				CrA	A2m...	
+3336				Sgr	K0III	
+3337				Sgr	K2III	
+3338				Lyr	M0III	
+3339				Aql	A5pvar	V1291
+3340			40	Cyg	A3V	
+3341			3	Equ	K5III	
+3342				Cap	M0III	
+3343			11	Peg	A1V	
+3344				Tuc	G8III	
+3345			73	Peg	K0III:	
+3346	Alrakis	Mu	21	Dra	F7 V	
+3347			21	Cas	A2IV	YZ
+3348			72	Psc	F4II-III	
+3349			10	Ari	F8IV	
+3350			64	Cet	G0IV	
+3351			31	Ari	F7V	
+3352				Ari	K3III	
+3353			51	Tau	F0V	
+3354			63	Tau	A1m	
+3355				Aur	G9III	
+3356				Cam	K4Iab:	
+3357				Lep	A0V	
+3358				CMa	B2/B3III/IV	LS
+3359				Pup	K4III	
+3360				Pup	K0III	
+3361				Pup	K1III	
+3362				Hya	K0III	
+3363			15	Leo	A2IV	
+3364			18	Sex	K2III	
+3365				Cen	M1III	
+3366				Cen	M3III	V763
+3367		Pi		Cha	F1III	
+3368				CVn	K1III	
+3369				Vir	M0III	LN
+3370			40	Boo	F1III-IV	
+3371		Zet-1	32	Lib	K4III	
+3372		Kap-2		Aps	B8IV	
+3373				Sco	B3V	
+3374				Ara	A3V	
+3375				Oph	G8III-IV+..	V2291
+3376				Lyr	K4III	
+3377			51	Sgr	A1m...	V5548
+3378			45	Aql	A3IV	
+3379		Kap-2		Sgr	A3V	
+3380				Cep	B0V	
+3381				Mic	K2III	
+3382			38	Peg	B9.5V	
+3383				Tuc	F7V	
+3384			66	Cet	F8V	
+3385			81	Cet	G5III:	
+3386				Per	G2III...	
+3387				Lep	F5V	
+3388		Pi		Men	G3IV	
+3389				Pic	A1m...	
+3390				Col	B2V	
+3391				CMa	A9/F0III	
+3392				CMa	B1II	FY
+3393				CMi	A1V	
+3394				Sex	F4IV	
+3395				Crt	K0III + (G)	
+3396			33	Vir	K1III-IV	
+3397				Hya	G8III	
+3398				Mus	Ap	
+3399			71	Vir	K0III	
+3400			59	Hya	A6IV	
+3401		Pi-1		Oct	G8/K0III	
+3402		Pi-2		Oct	G8Ib	
+3403				Boo	A4V	
+3404		Nu-2		Lup	G2V	
+3405				Cir	F7V	
+3406				UMi	M0III	
+3407				Dra	A1Vn	
+3408				Her	F6V	
+3409				Dra	K4III	
+3410			1	Sge	A4V	
+3411				Aql	B9.5V	
+3412				Sgr	F7V	
+3413				Tel	K4III	
+3414			19	Peg	K5III	
+3415				Scl	G5IV	
+3416				Scl	K2III	
+3417				Cas	B5V...	
+3418				Oct	K0III	
+3419				Per	A1Ia	V472
+3420			18	Tau	B8V	
+3421				Per	B6V	
+3422			31	Tau	B5V	
+3423				Per	A0V	
+3424				Cae	K3III	
+3425				Aur	A1Vs	
+3426				Mon	B9.5V	
+3427				Pup	B2/3V(n)	V378
+3428				Lyn	M0III	
+3429				Vel	B8Ib/II	NN
+3430				Pup	B4V	
+3431				Car	A3m...	
+3432				UMa	G8IV	
+3433				Hya	K4/K5III	
+3434				Car	A1V	
+3435				Vel	K5/M0III	
+3436			43	UMa	K2III	
+3437			4	Com	K4III	
+3438			6	Crv	K1III	
+3439				Cen	B8V	
+3440				Oph	G5III/IV	
+3441				Sco	A0/A1V	
+3442			78	Her	A1V	
+3443				Sgr	B8/B9V	
+3444				Sgr	K0III	
+3445				Cap	G3V	
+3446				Vul	F5Ib	T
+3447			4	Peg	A9IV-Vn	
+3448			26	Aqr	K2III	
+3449				PsA	A0V	VZ
+3450				PsA	K0IICNIII	
+3451				Tuc	Ap Si	CG
+3452				Aqr	K0III	
+3453				Scl	K1III	
+3454				Phe	F2V	
+3455			44	And	F8V	
+3456		Pi-2		Hyi	K2III	
+3457				Hyi	F2II-III	BN
+3458				Hor	K3III	
+3459				Tau	B5V	
+3460		Del		Men	K2/K3III+..	
+3461				Tau	A2Vs	
+3462				Aur	F5V	
+3463			120	Tau	B2IV-Ve	V960
+3464				Ori	B1Vvar	
+3465			63	Ori	G7III:	
+3466				Ori	K3Ib	
+3467				Cha	G8III	
+3468				Pup	A1III/IV	
+3469				Vel	M0III	
+3470		Sig-1	51	Cnc	A8Vms	
+3471			18	Leo	K4III	
+3472			49	Leo	A2V	TX
+3473				Vel	A8III/IV	
+3474				Cen	Ap Si	
+3475			46	Boo	K2III	
+3476			12	Sco	B9V	
+3477				Dra	G8III	
+3478				Nor	B9III	
+3479				Oph	F5V	
+3480		Kap-1		CrA	B9.5	
+3481			48	Dra	K1III	
+3482		Eps	4	Sge	G8IIIvar	
+3483			62	Aql	K4III	
+3484				Pav	A2	
+3485				Pav	G3IV	
+3486				Vul	A8III	
+3487				Cep	K1III	
+3488			15	Ari	M3III	AV
+3489				Men	G8III	
+3490			13	Tau	B9Vn	
+3491				Aur	A3III	
+3492				Ori	B3V	
+3493			35	Gem	K3III	
+3494				Gem	K5III	
+3495		Gam-1		Vol	F2	
+3496				Pup	F4Iab	MY
+3497				Vel	G8III+...	
+3498		Omi-2	63	Cnc	F0IV	
+3499				Ant	K0III	
+3500				Leo	B2.5IV	
+3501				Cen	A3Iab	
+3502			73	UMa	M2III	
+3503			20	Com	A3V	
+3504				Vir	M3III	FW
+3505			84	UMa	B9p EuCr	CR
+3506			108	Vir	B9.5V	
+3507				Lib	K3III+...	
+3508			39	Boo	F6V+...	
+3509				Ser	G5IV	
+3510				Her	K0III	
+3511				Her	K0III:	
+3512				Ara	B2V + B3V	V539
+3513				Lyr	F1III-IV	
+3514			33	Sgr	G8/K0II	
+3515				Cyg	B1III	V380
+3516			14	Vul	F0	
+3517				Vul	G6III	
+3518				Cyg	K2III	
+3519				Cyg	B8II-III	
+3520				Cyg	B8Ia	
+3521				Cyg	K0III	
+3522		Tau-1	69	Aqr	B9V	
+3523				Gru	K3III	
+3524			5	And	F5V	
+3525			2	Cas	A5III	
+3526				Peg	K4III	
+3527			16	Psc	F6Vbwvar	
+3528			51	Psc	B9.5V	
+3529				And	B9.5Vn	
+3530				Cas	K0Ib+...	
+3531		Tau		Scl	F2V	
+3532			56	And	G8III...	
+3533		Zet		For	F3V	
+3534				Cam	B5Vn	
+3535				Ori	B1.5V	
+3536				Aur	B9Ib	
+3537		Mu		Pic	B9V	
+3538				Cam	K4III	
+3539				CMa	B2V	LZ
+3540				Pup	B2II	PT
+3541				Pup	B9V	
+3542			10	Pup	F2IV/V	
+3543		Chi-2		Hya	B8V	Chi-2
+3544			2	CVn	M1III	
+3545				Vir	A2V	
+3546				Cen	K3III	
+3547				Hya	A0/A1V	
+3548		The		Aps	M6.5III	The
+3549			47	Ser	M3.5IIIa	FS
+3550				Her	K3III	
+3551				Dra	K5III	
+3552				Ara	B2IV	
+3553				Sco	O5/6(e)	V1036
+3554				Her	G5IV	
+3555				Her	M0III	
+3556				Tel	K2III	
+3557				Sct	F2Ib-II	
+3558				Her	K1III	
+3559				Lyr	B5V	
+3560			63	Sgr	A1IV	
+3561				Dra	K5III	
+3562		The	8	Del	K3Ib	
+3563				Del	M3III	
+3564		Del		Mic	K0/K1III	
+3565			79	Cyg	A0V	
+3566				Peg	A0Vs	
+3567			23	Peg	B9Vn	
+3568			32	Psc	F0V	
+3569				Phe	G1IV...	
+3570				Cet	K3III	
+3571			38	Cet	F5V	
+3572				Hyi	K2/K3III	
+3573				Scl	A0V	
+3574			2	Per	B9p...	
+3575			3	Per	K0IV	
+3576		Kap-2	97	Cet	G8.5III	
+3577				Eri	K0III...	
+3578				Eri	G9III:	
+3579				Ori	K2III...	
+3580				Ori	A3Vn	
+3581				Ori	G0.5Vb	
+3582			51	Aur	K5III	
+3583				CMa	K1III	
+3584				CMa	F2III/IV	R
+3585				Lyn	B9MNp...	
+3586				Car	B1.5IV	V372
+3587				Hya	K0III:	
+3588				Vel	F6V	
+3589				Hya	F0V	
+3590				Car	B2IVnpe	QY
+3591				Hya	F2V	
+3592			67	Leo	A3IV	
+3593			25	Com	K5III	
+3594				Cen	A5V	
+3595				Cen	B8V	
+3596			80	Vir	G6III	
+3597			86	UMa	A0V	
+3598			4	Lib	B9.5V	
+3599		Kap-2		Lup	A3IV	
+3600				Aps	K1IIICNII	
+3601			73	Her	F0IV	
+3602				Tel	K4III	
+3603				Sgr	Am	
+3604			57	Aql	B7Vn	
+3605			68	Dra	F5V	
+3606				Cyg	K0III	
+3607				Cap	F7V	
+3608				Vul	F1IV	
+3609			37	Cap	F5V	
+3610				Cep	B6IV-V	
+3611				Cep	A2V	
+3612				Aqr	K4III	
+3613				Tau	G4 V	
+3614		Tau		Phe	G8III	
+3615			23	And	F0IV	
+3616			30	Cet	F7IV	
+3617				Hor	C5II	TW
+3618		Chi-2		For	K2III	
+3619			45	Tau	F4V	
+3620			46	Eri	B9p Si	EH
+3621				Eri	G8/K0III	
+3622				Eri	G6/G8III	R
+3623				Lep	K2III	
+3624				Ori	B1V...	
+3625			36	Aur	B9.5p SiFe	V444
+3626				Lep	F5V	
+3627		Nu-1	6	CMa	G8/K0III+..	
+3628				CMi	G6III	
+3629				Pup	K0III	
+3630		Ups-1	30	Cnc	F0IIIn	
+3631				Vel	F0Ib	
+3632				Vel	A0V	
+3633				UMa	F5V	
+3634				Hya	F7V	
+3635				UMa	M3.5III	CO
+3636				Hya	K0III	
+3637				Com	A4m	
+3638				Cen	B9IV/V	
+3639			29	Com	A1V	
+3640				Cru	A2Iab	DS
+3641			7	Boo	G5III	
+3642				Vir	M2III	
+3643				TrA	K5/M0III	LX
+3644		Ups	31	Ser	A3V	
+3645			73	Oph	F2V	V2666
+3646				Sct	B5V	
+3647				Ser	B8III-IV	
+3648				CrA	K2III	
+3649		The		Pav	A9V	
+3650				Sgr	B7IV	
+3651				Cyg	F7V	
+3652			10	Sge	G5Ibv SB	S
+3653			71	Dra	B9V	DE
+3654			19	Aqr	F0IV	
+3655				Aqr	K2III	
+3656				Cas	B9IV	
+3657			12	Cet	M0III	
+3658		Xi		Phe	Ap	Xi
+3659			19	Ari	M0III	
+3660				And	K4III	
+3661			84	Cet	F7IV	
+3662				Eri	F3V	
+3663				Per	A2V	
+3664				Hor	K1III	
+3665				Cam	K1III	
+3666			60	Tau	A3m	V775
+3667				Tau	Am	
+3668				Eri	K4III	
+3669			131	Tau	A3Vn	
+3670		Eta-1		Dor	A0V	
+3671				Lep	K1III	
+3672				Col	B6IV	
+3673				Gem	K3II	IS
+3674				Pup	A0p	PR
+3675			3	Hya	A1spe...	HV
+3676			5	UMa	F2III	
+3677				Lyn	K1IV	
+3678				Hya	G8III	
+3679			3	Leo	K0III	
+3680				UMa	G9III:	
+3681				Vel	K0IIICN...	
+3682				Vel	B+...	
+3683			11	Vir	Am	
+3684				Dra	K2III	
+3685				Boo	M2III	
+3686				Cir	B1.5III	
+3687				Boo	K4III	
+3688				Boo	G5III:	
+3689				Lib	K4V	KX
+3690				Dra	K4III	
+3691				Lib	G8III	
+3692				Lup	F0/F2V	
+3693			16	Her	K3III	
+3694				Ara	K2III	
+3695				Her	K1III:	
+3696				Sgr	B0Iab...	
+3697				Her	K0III	
+3698				Sgr	K2III	
+3699				Lac	A2Vnn	
+3700				Lac	G8III-IV	
+3701				Peg	G3V+...	
+3702				Aqr	K0III-IV	
+3703		Tau-3		Gru	Am...	
+3704		Gam-2		Oct	K0III	
+3705				Tuc	M4III	BQ
+3706		Gam		Hor	G8III/IV	
+3707			55	Per	B8V	
+3708				Tau	A2V	
+3709				Col	M2III	SW
+3710				Lep	A0V	
+3711				CMa	B2V	
+3712			41	Gem	K3Ib	
+3713				Pup	B5V	
+3714		Psi	14	Cnc	G8IV	
+3715				UMa	G8III	OS
+3716				Hya	A0/A1V	
+3717			8	Leo	K1III	
+3718				UMa	F7V	
+3719				UMa	G7III:	
+3720				UMa	K0III	
+3721			62	UMa	F4V	
+3722				UMa	F5IV	
+3723		Zet-1		Mus	K0III	
+3724				Hya	A7V+...	
+3725			1	Boo	A1V	
+3726				Cir	K5/M0III	
+3727			4	Her	B9p	V839
+3728				UMi	A3V	
+3729			50	Her	M1III	
+3730				Ara	B5IV	
+3731			84	Her	G2IIIb	
+3732		Zet-2	7	Lyr	F0IVvar	
+3733				CrA	F2III/IV	V701
+3734		Iot-1	7	Cyg	A1V	
+3735				Aql	B9MNp...	
+3736				Cyg	G6IV+...	
+3737				Cap	K3V	
+3738			43	Cyg	F0V:	
+3739				Ind	A6IV	
+3740			8	PsA	A7/A8IV	
+3741			77	Cyg	A0V	
+3742				Lac	B1Ve	
+3743				Lac	B7III	
+3744				Tuc	K3II	
+3745				Cas	G8III	
+3746	96 G. Psc			Psc	K2V	
+3747			77	Cet	K4III	
+3748		Iot-1		For	G8/K0III	
+3749		Mu	34	Ari	A0V	
+3750			55	Ari	B8III	
+3751				Eri	K2III	
+3752				Cam	K4Ib	
+3753				Ret	K0III	
+3754			1	Lep	K1IV	
+3755				Aur	M0III	
+3756				Lep	M3II/III	
+3757				CMa	B5IV	IY
+3758				CMa	B3V	HZ
+3759			37	Gem	G0V	
+3760				CMi	K0III:	
+3761				Lyn	A7s	
+3762				Car	K4II	
+3763				Hya	K5III	
+3764				Pyx	B2III	
+3765				UMa	A2V	
+3766				Vel	G6/G8III	
+3767				Hya	A4III	
+3768			32	UMa	A8III	
+3769				UMa	K3III	
+3770				Car	B3:V	
+3771				Car	B1.5V	
+3772			85	Leo	K4III	
+3773				Crv	F3IV/V	
+3774				Cam	G2.5IIIb	
+3775				Cen	M8III	V744
+3776				Cir	K2III	
+3777				Dra	K5III	
+3778				Boo	M1III	CH
+3779				Cen	B8V	
+3780				Boo	K2III	
+3781				Lup	A1V	
+3782				Cir	B0.5V	
+3783				Dra	K0III-IV	
+3784				Nor	B2II	V360
+3785				TrA	B7III	
+3786			10	Her	M4IIIa	LQ
+3787			14	Oph	F2.7III-IV	
+3788				Ara	B2IV-V	
+3789			26	Oph	F3V	
+3790				UMi	K5III	
+3791				Ser	K0III	
+3792				Sgr	G8III	
+3793			41	Dra	K2Vvar	
+3794				Ser	K1IV	
+3795				Pav	K0III	
+3796				Sct	A0/A1V	
+3797				Dra	A0V	
+3798				Pav	Am	
+3799				Cep	O6 (f)	
+3800			13	Cep	B8Ibvar	
+3801				Peg	F2V:	
+3802				Oct	K1III	
+3803				Aqr	K0III	
+3804				Cet	G2IV	
+3805				Cet	F5V+...	
+3806			8	Per	K3III	
+3807		Rho-1	8	Eri	K0II	
+3808				Per	K1II-III	
+3809				Cam	A2Vs	
+3810				Col	G8III	
+3811				Col	K0III	
+3812			3	Gem	B2.5Ib	
+3813			48	Aur	F5.5Ibv	RT
+3814				Cam	K5III	
+3815				Mon	F1V	
+3816				Mon	B8IIIn	
+3817				Mon	F0Vn	
+3818				CMa	B2V:nn	FV
+3819			47	Gem	A4IV	
+3820			53	Gem	M1III	
+3821				Mon	K5III	
+3822				Pyx	B2V	XY
+3823				Hya	K2/K3III	
+3824		Zet-1		Ant	A0	
+3825				Leo	G9III:	
+3826				Cen	K2III	
+3827				Cen	A3III	V788
+3828				Cru	B9Ia	
+3829				CVn	M5III	TU
+3830				Com	A3IV	
+3831				Lup	B8IV Si	HR
+3832				Lib	K0III	
+3833				TrA	N0v	X
+3834			11	Sco	B9V	
+3835				Dra	A2svar...	DQ
+3836				Her	A3V	
+3837	Alruba			Dra	A2V	
+3838		Pi	52	Aql	F2V:+...	
+3839		Mu-1		Pav	K0IV	
+3840				Mic	M1III	
+3841			76	Dra	A0V	
+3842				Pav	K0III	
+3843				Cyg	B9III	
+3844				Cyg	B6V	
+3845				Cyg	F0V	
+3846				Peg	K2III	
+3847			44	Aqr	G6III	
+3848			25	Cep	K3III	
+3849				Gru	M0III	
+3850			13	And	B9III	V388
+3851	p Eridani			Eri	K0V	
+3852			7	Ari	K1III	RR
+3853			11	Per	B7IIIp...	
+3854		Rho-2	45	Ari	M6IIIvar	RZ
+3855				Eri	A5V	
+3856			6	Tau	B9IV	
+3857	Asterope		21	Tau	B8V	
+3858				Per	K0III	
+3859				Tau	G8III-IV	
+3860				Eri	B9III	DZ
+3861			59	Eri	F8V	
+3862				Col	K0III	
+3863			68	Ori	B9.5V	
+3864				Col	B9V	
+3865				Pup	B9V	
+3866				CMa	K0III	
+3867			53	Aur	B9npe...	
+3868				Pup	B3III	
+3869				Mon	F5IVs	
+3870			33	Lyn	A2Vnn	
+3871				Hya	G6III	
+3872				Vel	B9	
+3873			89	Leo	F5V	
+3874				Cen	G4IV	
+3875			30	Com	A2V	
+3876				Vir	M0III	
+3877				Cen	K1III	
+3878			66	Vir	F3V	
+3879			10	Boo	A0Vs	
+3880			57	Hya	B9.5V	
+3881	Merga		38	Boo	F7IVw	
+3882				TrA	F8Iab-Ib	
+3883				Boo	F2V	
+3884				TrA	A3V	
+3885				Nor	G6III	
+3886				Her	K5III	
+3887				Her	G7III:	
+3888				Sco	B9V	
+3889				Ara	G8/K0III	
+3890				Ara	B8Ib/II	
+3891			79	Her	A2Vn	
+3892				Sgr	A7III/IV	
+3893				Sgr	F8II	Y
+3894				Her	A2V	
+3895				Ser	A2V	
+3896				Pav	K0III	
+3897				Aql	F6III	
+3898				Tel	Am	
+3899				Tel	G8/K0III	
+3900			56	Aql	K5III	
+3901				Cyg	A2Vs	
+3902				Oct	G6/G8II	
+3903				Ind	F5IV-V	
+3904		The-2		Mic	A0III	
+3905				Cep	M3III	
+3906			50	Aqr	K0III	
+3907			34	Peg	F7V	
+3908		Ups		Oct	K0III	
+3909			52	Peg	A7V	
+3910				Aqr	K0III	
+3911				Cet	B9V	
+3912			44	Psc	G5III	
+3913				Cas	B8V	
+3914			56	Per	F4V	
+3915				Eri	F8V	
+3916			117	Tau	M1III	
+3917				Ori	B2V	
+3918				CMa	K3III	
+3919				CMa	K0	
+3920			59	Gem	F0:III:	
+3921				Lyn	M0III	
+3922				Car	B2IVnpe	V374
+3923				Vel	F7p	AH
+3924				Pup	K1III	
+3925				Car	A4V+...	
+3926			22	UMa	F7V	
+3927			19	Sex	K0III:	
+3928			35	Sex	K3III+...	
+3929				Cen	K5/M0III	
+3930				Crt	A0V	
+3931				Cen	B4III	
+3932			19	CVn	A7V	
+3933				Cen	B2Vp	
+3934			48	Hya	F6V	
+3935				Lup	G8III	
+3936				Dra	A2V	
+3937			12	Oph	K2V	V2133
+3938			37	Her	A1V	
+3939				Oph	K1III	
+3940				Oph	F4IV-V	
+3941				Sct	B2V	
+3942				Cyg	F7.5Ib-IIv	DT
+3943				Cyg	A0V	
+3944				Peg	F2V	NZ
+3945				Gru	K2III	
+3946			12	And	F5V	
+3947			21	Psc	A5m	
+3948			80	Peg	M3III	HH
+3949				Cet	K0III	
+3950				Oct	M0/M1III	
+3951				Cas	A4III	
+3952			44	Cas	B8IIIn	
+3953				Tri	F8V	
+3954				Cet	F0V	BK
+3955		Lam-2		For	G1V	
+3956		Omi	37	Ari	B9Vn	
+3957			56	Ari	B9p Si	SX
+3958				Per	A0V	
+3959				Per	B1V	
+3960		Nu		Men	F0/F2III	
+3961			1	Cam	B0III SB	DL
+3962			89	Tau	F0V	
+3963			56	Eri	B2Ve	DX
+3964				Ori	B1V...	
+3965				Lep	F5V	
+3966				Ori	G8III	
+3967			41	Aur	A3V+...	
+3968				Aur	M1III	
+3969				Pic	A0V	
+3970				Mon	B8Ib	
+3971				Mon	F2V	
+3972				Gem	K1III:	
+3973				Mon	M0III	
+3974				CMi	M4III	
+3975				Pup	B2IV	
+3976				Pup	K1III	
+3977				Pup	B3III	
+3978				Car	F1V	
+3979				Vol	B9V	
+3980				Lyn	F2:V:	
+3981				Car	B5III	
+3982				Vel	B2IV-V	
+3983				Vel	A3IV/V	
+3984	Tonatiuh			Cam	G9III	
+3985				Cru	M1III	
+3986				Cen	A0V	
+3987				Cen	F7IV	
+3988				Boo	M5III	EK
+3989		Xi-1	13	Lib	G7III	
+3990				Nor	B8V	
+3991				Nor	Amvar	
+3992				Lup	K0/K1III+..	
+3993		Zet		Nor	F2III	
+3994				Sco	O8Iab+...	
+3995			24	UMi	A2m	
+3996				Ara	A0V	
+3997				Pav	K0III	
+3998				Sgr	B8III	
+3999				Vul	A4III	
+4000				Cyg	B9sp...	V2015
+4001			19	Cap	K0III	
+4002			35	Cap	K3III	
+4003				Peg	B8III	
+4004				Peg	M1III	
+4005				Ind	F3III	
+4006				Psc	M5IIb	XZ
+4007				And	K5III	
+4008				Scl	K0III	
+4009			20	Ari	F6IV-V	
+4010	268 G. Cet			Cet	K3V	
+4011				Cet	F6V	
+4012				Per	A0Ia	
+4013				Per	A5m	IW
+4014				Cam	F0IV	
+4015				Ret	K1III	
+4016				Ori	B9V	
+4017			99	Tau	G8III:	
+4018			98	Tau	A0V	
+4019				Men	M2/M3III	WX
+4020				Ori	G8III	
+4021				Col	A1V	
+4022				CMa	B3II/III	
+4023				Mon	B8III	
+4024				CMa	F3V	
+4025				CMa	B5III	
+4026				CMa	B8Vv comp VB	
+4027				Gem	M2III	
+4028				Vel	B8 Si	HV
+4029				Cha	K5III	
+4030				Vel	K5/M0III	
+4031				Hya	K1/K2III	
+4032				UMa	M4IIIa	CG
+4033				Car	K2IIICNp...	
+4034			32	LMi	A4V	
+4035			39	UMa	A0Vs	
+4036				Hya	A1V	
+4037				Leo	K3III	
+4038				Cen	B8/B9V	
+4039			44	Vir	A3V	
+4040				Vir	K0III	
+4041				Cen	F3III-IV	
+4042				Lib	K0III	
+4043				CrB	A2V+...	
+4044				Sco	K1IIICN...	
+4045				TrA	Ap Si	MX
+4046			100	Her	A3V	
+4047				Her	A0Vn	
+4048				Sgr	K2III	
+4049			35	Aql	A0V	V1431
+4050				Cyg	Fp	
+4051				Cap	K0III	
+4052				Aqr	G9III:	
+4053				Cyg	B5III	
+4054			25	Peg	B7Vn	
+4055			51	Aqr	A0V	
+4056				Peg	K2II	
+4057				Lac	A3m	
+4058				Gru	K0III	
+4059			85	Peg	G3V	
+4060				Cas	B8MNp...	V567
+4061				Phe	G5IV	
+4062			66	Psc	A1Vn	
+4063			45	And	B7III-IV	
+4064				Cas	K5III	
+4065				Cep	G8p...	
+4066			47	Ari	F5IV	
+4067				Cam	A5m	
+4068				Eri	A1V + (F/G)	
+4069				Eri	B8V	
+4070				Ori	K1III...	
+4071				Col	A0V	
+4072			17	CMa	A2V	
+4073				Pup	B3V	
+4074				Mon	K5III	
+4075			19	Lyn	B8V	
+4076				Lyn	K5III	
+4077				Pup	F0IV	
+4078			1	Cnc	K3III	
+4079				Cnc	K1III	
+4080				Hya	A1V	
+4081				Hya	F7/F8IV/V	
+4082				Car	G8II	
+4083				Car	K0/K1III	
+4084				Leo	M1III	
+4085				Car	A0IV	
+4086				Vel	F6V	
+4087			41	Sex	A3m	
+4088				Leo	K4III	
+4089				Cen	K0III+...	
+4090				Leo	F0V	
+4091				UMa	K6III	
+4092				Lib	K0III	
+4093				Boo	A4V	
+4094		Tau-7	22	Ser	A2m	
+4095		Ups	18	CrB	A3V	
+4096			53	Oph	A2V	
+4097				Tel	G6IV	
+4098				Sgr	A8III	
+4099			15	Sge	G1V	
+4100			35	Aqr	B2III	
+4101				Aqr	K3III:	
+4102				Cep	M1III	
+4103			74	Aqr	B8IV/V	HI
+4104	p Eridani			Eri	K2 V	
+4105				Psc	K5III	
+4106				Hor	K5III	
+4107				And	F0III-IV	
+4108				Cet	K0III:	
+4109				Eri	K2/K3III	
+4110				Ret	B8V	
+4111				Eri	K5III	
+4112				Eri	K5III	
+4113				Cam	A0V	
+4114				Col	B8V	
+4115				Pic	G8II	
+4116				Car	K3III	
+4117				Pup	B4V	
+4118			39	Leo	F8Vw	
+4119				Vel	B8/B9V	
+4120				CVn	K4.5III	
+4121				Cen	B2.5Ib	
+4122				Hya	F3V	
+4123				Hya	A0V	
+4124				Dra	G8III:	
+4125	Dziban B	Psi-1	31	Dra	G0V	
+4126				Sgr	K2III	
+4127				Her	A2IV	
+4128				Aql	G8III:	
+4129				Cyg	F5V	
+4130				Cep	K5III	
+4131			9	Equ	M2III	
+4132				Gru	F6.5IV-V+..	
+4133			10	And	M0III	
+4134				And	B8V	
+4135				And	F8	
+4136			38	Cas	F6V	
+4137			6	Eri	K2III	
+4138				Per	B8V	
+4139				Tau	G5IV/V +K1IV	V711
+4140				Cam	A5Vn	
+4141				Cae	A2/A3V	
+4142				Col	B4Vnn	
+4143				Pic	K3III	
+4144				Col	G8III+...	
+4145				Aur	A3m + A3m	WW
+4146				Pup	B1.5IV	QS
+4147				Vel	B2V	
+4148				Cen	A4:p	
+4149				Crv	K0IIICN...	
+4150			71	UMa	M3III	
+4151				Cen	Am	
+4152				UMi	M1III	
+4153				Cen	K0IV	
+4154				Boo	K1III	
+4155		Zet-3	34	Lib	K0III	
+4156				Lup	M2III	
+4157				Lib	K0III	
+4158				Ser	K0III:	
+4159				Oph	K0III	
+4160				Oph	B2IV-V	V2052
+4161				Sct	K4III	
+4162				Sgr	B8III	
+4163				Ser	A1V	
+4164				Sct	F2Ib	
+4165				Aql	A4V	
+4166			8	Vul	K0III	
+4167				Sge	K5III	
+4168				PsA	K2III	
+4169				Lac	G8III:	
+4170				Lac	K0III	
+4171				Oct	G2V	
+4172				Cas	G9III-IV	
+4173				Cas	F6V	
+4174			1	Ari	K1III+...	
+4175			40	Ari	K1III	
+4176				Tau	B9IV-V	
+4177			5	Gem	K0III	
+4178				Ori	G8III	
+4179				Mon	B5V	
+4180				Mon	F3IV	
+4181		Del-3	9	CMi	A0Vnn	
+4182				Pup	K2/K3III	
+4183				Vel	B3V	
+4184				Hya	K0III	
+4185				Vel	B7Iab	LR
+4186				Ant	K1III	
+4187				UMa	F5Vawvar	
+4188			66	UMa	K1III	
+4189				UMa	F5V	
+4190				Cen	B2IIIe	V767
+4191				Lup	Am	
+4192				Boo	A1V	
+4193			60	Hya	A4IV	
+4194			21	Her	A2sp...	
+4195				Her	G8II	
+4196				Sco	B2.5IV	V1003
+4197			77	Her	A4V	
+4198				Aps	M3III	NO
+4199			100	Her	A3V	
+4200				Cyg	B8Vn	
+4201				Cyg	O9V	
+4202				Cyg	F0III	
+4203				Cep	B8III	
+4204				Mic	F5IV	
+4205			15	Aqr	B5V	
+4206			21	Peg	B9.5V	
+4207		Rho-1	28	Cep	A2m	
+4208				Gru	F4IV	
+4209				Psc	K1III	
+4210				Cet	K0III	
+4211				Scl	M0III	
+4212				Tri	M2III	
+4213				Phe	K1III	
+4214				Tri	K0III	
+4215		Iot-2		For	F5V	
+4216				Eri	G6III:	
+4217				Hor	K2III	
+4218				Cep	F5IV	
+4219				Aur	A8m	
+4220		Xi		Men	G8III	
+4221			105	Tau	B2Ve	V1155
+4222				CMa	A0IV/V	
+4223			52	Gem	M1IIIvar	
+4224				Pup	A3III	
+4225				Leo	K2III:	
+4226			38	LMi	F9V	
+4227				Cen	B2.5IV	
+4228				Cen	K3II	
+4229				UMa	A5m	
+4230				Cha	F8Ib	
+4231				Cen	K0IV	
+4232				Boo	M3III	CY
+4233				Cir	K1III	
+4234				Lib	G8/K0II	
+4235				Boo	G8III	
+4236				Sco	B3V	
+4237				Sco	G1II	
+4238				Sco	F5Ib-II	
+4239				Sco	B9Ib/II	
+4240				Sco	G8/K0III	
+4241				Ser	B8III-IV	
+4242				Tel	A3V	
+4243				Dra	F3III	
+4244		Rho-2	45	Sgr	K0III	
+4245				Vul	M0III	
+4246				Aql	B6III	
+4247		Xi-2	2	Cap	F5V	
+4248				Peg	M4III	NV
+4249				Cep	B2.5Ve	
+4250			40	Peg	G8II	
+4251				Lac	F0III-IV	
+4252				Per	K0II-III	
+4253				Eri	G9V	
+4254				Eri	B5III	EM
+4255				Tau	B8V	HU
+4256		Psi-9		Aur	B8III	
+4257			48	Gem	F5IV	
+4258				Cnc	K3III:	
+4259				Vel	B6IV	
+4260				Vel	K0/K1III+..	
+4261				Leo	K2III:	
+4262				Car	B9.5IV/V	
+4263				Sex	G8III:	
+4264				Hya	F8V	
+4265			12	Vir	A2m	
+4266				Dra	A2V	
+4267				Cen	K2III	
+4268				Lup	B7V	
+4269				Dra	K1III:	
+4270				Dra	A3m	
+4271				Sgr	G5V	
+4272				Cyg	G4V+...	
+4273				Lyr	G6.5IIIa	
+4274		Sig-2		Gru	A1V	
+4275				Psc	K4III	
+4276				Peg	G5III:	
+4277				Aqr	K2III	
+4278				Cas	B7III	
+4279				Cas	K0IV	
+4280			4	Ari	B9.5V	
+4281				Cet	K0III	
+4282				Per	G8III	
+4283				Eri	G5III:	
+4284				Eri	K2	
+4285				Per	B9III	
+4286				Eri	K3	
+4287				Col	A7m	
+4288				Pic	K3III	
+4289				Ori	A6m	
+4290			6	Lyn	K0IV	
+4291				Gem	M2III	
+4292				Pup	B8II/III	
+4293				Mon	F8V	
+4294				CMi	F2IV	
+4295				Vel	B2IV-V	
+4296				Pyx	G8III	
+4297				Car	A0V	
+4298				Hya	K2III	
+4299				Ant	K3III	
+4300				UMa	K3III:	
+4301				LMi	K3III	
+4302				Crt	K5III	
+4303				Com	K1III	
+4304				Hya	K2/K3III	
+4305				Vir	Ap Si(Cr)	CS
+4306				Lup	K0III	
+4307				Lup	F6IV-V	
+4308				Boo	G2V	HP
+4309		Psi	23	Ser	G5V	
+4310				Nor	A2IV	
+4311				Sco	B9V	
+4312				Sco	F0IV	
+4313				Her	M4IIIa	V636
+4314				Oph	G5IV	
+4315				Ara	G8Ib/II	
+4316				Oph	K5III	
+4317				CrA	F0Vn	
+4318				Aps	K3III	
+4319				Aps	F5V	
+4320				CrA	B5V	
+4321				Cyg	M0III	
+4322			4	Cap	G8III	
+4323				Sgr	G8II/III	
+4324				Cap	B8II	
+4325				Peg	K1III SB	IM
+4326				Cep	K0Ib	
+4327				And	G1IIIe	OU
+4328				Cas	G8III	
+4329				Cas	K1V	V762
+4330			42	Cet	A7V...	
+4331				Cet	K0II/III	
+4332				Tau	B8IV	
+4333				Ori	B8III	
+4334				Lep	A1V	
+4335				Ori	K2III:	
+4336				Mon	A3Vn	
+4337			11	Lyn	A2V	
+4338			33	Gem	B7III	OV
+4339			64	Aur	A5Vn	
+4340				CMa	M3III	MZ
+4341				Car	K0III	
+4342				Pup	B5V	V392
+4343				Car	B5Vn	
+4344		Ome-1	2	Cnc	G8III:	
+4345			7	LMi	G8III:	
+4346				Hya	A1V	
+4347				Cen	M3III	
+4348				Cen	K3III	
+4349				CVn	A3V	DT
+4350				Cen	B5III	
+4351				Hya	F7Vw	
+4352				Cir	K3III	
+4353			3	Sco	B8III/IV	V927
+4354				Ara	K0III-IV	
+4355				Dra	G9III	
+4356				Sco	A2/A3IV/V	
+4357				Her	B6IV	
+4358				Aql	F8V	
+4359				Cyg	F5V:	
+4360				Cyg	B2Vne	
+4361				Aqr	K1III	
+4362			16	Aqr	G7III:	
+4363				Peg	K2III	
+4364				And	A0IV	
+4365				And	K1III...	
+4366			54	Psc	K0V	
+4367				Cet	K5III	
+4368				Oct	G2V	
+4369				Cet	Ap SrCrEu	AB
+4370				Ari	F6IV	
+4371		Eps		For	G8/K0V	
+4372				Cam	K2III	
+4373		The		Ret	B+...	
+4374				Tau	B9p...	
+4375				Ori	F5	
+4376			12	Lep	A2/A3V	
+4377				Mon	F4V:	
+4378				CMa	K2III	
+4379				Col	A2V	
+4380				Mon	F8V	
+4381			47	Aur	K4III	
+4382			12	Mon	K0V	
+4383				Cam	K0III	
+4384				Mon	B0III	
+4385				Aur	K0III:	
+4386				Lyn	G9III	
+4387				Pup	F2Iab	
+4388				Lyn	K2III	
+4389				Vel	G8/K0II	
+4390				Car	M2III	V482
+4391				UMa	A7Vn	EN
+4392				Crt	M1III	
+4393				UMa	K0III:	
+4394				Mus	K1III	
+4395			25	Vir	A3V	
+4396				UMa	A9V	
+4397			65	Vir	K3III	
+4398				CVn	K0III:	
+4399				CVn	A5V	
+4400				Cen	B6V	
+4401			18	Lib	K3III-IV	
+4402				Cen	K2/K3III	
+4403		Ome		Oct	B9.5V	
+4404				Ser	K5III	
+4405				Oph	M1/M2III	
+4406				Sco	B6Ib	V957
+4407				Her	K5III	
+4408				Pav	K0III	
+4409				Cyg	K1IV	V1762
+4410				Lyr	M0III	
+4411			57	Sgr	K0III	
+4412				Vul	B4V	
+4413				Cep	F3IV	
+4414			44	Cap	A9/F0V	
+4415				Cep	G8III	
+4416				Lac	A6V	
+4417			60	Aqr	G6III	
+4418				PsA	K2/K3III	
+4419				Scl	K2III	
+4420				And	B7V	
+4421			53	Psc	B2.5IV	AG
+4422				Tuc	G1V	
+4423				And	K5III	
+4424				Ari	K0III-IV	
+4425			112	Psc	G2IV	
+4426				Cet	K2III	
+4427				Cet	K2III	
+4428			13	Tri	G0V	
+4429				Ari	A0V	VZ
+4430				Per	K2	
+4431				Cas	B9V	
+4432				Tau	F4V...	
+4433				Tau	K5III	
+4434				Ori	F5V	
+4435				Ori	K2III	
+4436			59	Ori	A5me del Del	V1004
+4437				CMi	G0V	
+4438				Pup	B8V	
+4439				Pup	K2III	
+4440			30	Lyn	F4V	
+4441				Vel	A0V	
+4442				UMa	G8III	
+4443				Hya	G5III	
+4444			50	Cnc	A1V	
+4445				Vol	M1III	
+4446			66	Cnc	A2V	
+4447			27	LMi	A6V	
+4448				Car	B3IV	V514
+4449				UMa	M2III	
+4450				Mus	K1IIICN...	
+4451				Cen	A3Ib	
+4452				Mus	B9V	
+4453			2	Com	F0IV-V	
+4454		Kap		Cru	B5Ia	
+4455				Cen	G2IV	
+4456			64	Vir	A2m	
+4457				CVn	M2III	
+4458				Vir	F7Vw	
+4459				Cen	M5III	V768
+4460				TrA	K0III	
+4461				CrB	C00 (F8pe)	R
+4462				Her	K4II+...	
+4463				Nor	G2Ib	
+4464		Eta-1		TrA	B7IV	
+4465				Oph	B5Vnn	U
+4466				Ara	K0III-IV	
+4467			9	Sgr	O6	
+4468			5	Aql	A2m	
+4469				Her	A1V	
+4470				Lyr	B7IV	
+4471				Pav	F8V	
+4472				Vul	K0III-IV	
+4473				Sgr	A5IV-III	V4089
+4474				Cyg	F6Vasv	V1143
+4475		Ups	49	Aql	A3IV	
+4476				Cyg	B9Vn	
+4477				Oct	K5III	
+4478				Cap	A2/A3III	
+4479				Cyg	F2Ib	V1334
+4480				Cep	K5	
+4481				Cep	A0V	
+4482				Aqr	K0III	
+4483				Psc	A3Vn	
+4484			9	Cas	A1III	
+4485				Cet	K0III	
+4486		Lam-2		Scl	K1III	
+4487				Cet	K0III	
+4488				And	B9IV	KK
+4489				Psc	M2III	
+4490				Eri	A5V	
+4491			39	Tau	G5V	
+4492			76	Tau	F0IV	
+4493				Ori	G7III	
+4494				Aur	A5IV	
+4495				Aur	G5III	
+4496			39	Aur	F3V	
+4497				Mon	B8Vn	
+4498				Mon	K3III	
+4499				CMi	G9III	
+4500				Pup	B4V	
+4501				Mon	F5V	
+4502				Pup	B1/B2V	
+4503				Pup	A3IV	
+4504				Vel	B1.5V	
+4505				Lyn	F3III	
+4506				Car	A0V	
+4507				Leo	K6III	
+4508				Sex	M2III	
+4509			33	LMi	A0IV	
+4510				Vel	A7Vni	IW
+4511			76	Leo	K0III:	
+4512				Leo	F0V	
+4513			13	Vir	A5Vn	
+4514				Cen	B9V	
+4515			92	Vir	A8V	
+4516				Boo	K2III:	
+4517				Cen	K3III	
+4518				Boo	A0V	
+4519				Ser	M4III	FL
+4520				Dra	K5III	
+4521				Sco	B8V	V929
+4522				Ara	B9II	
+4523				Sgr	F8V	
+4524				Dra	A2III	
+4525				Aql	K5III	
+4526			42	Cyg	A1Ib	
+4527				Gru	M4III	
+4528				Aqr	A3 (IV)	
+4529				Psc	G9III	
+4530				Phe	G9III	
+4531		Lam-1		For	K0/K1III	
+4532				And	F5V	
+4533			49	Ari	A3m	
+4534			59	Ari	G8IV	
+4535				Per	B1V	
+4536				Tau	G9III	
+4537		Sig		For	A2V	
+4538				Eri	K3III	
+4539				Cam	A3V	
+4540				Tau	M0III	
+4541				Cam	A1V	
+4542				Ori	K0	
+4543				Ori	B1V	
+4544				Gem	G5III	
+4545			26	CMa	B2IV/V	MM
+4546				CMi	F8V	
+4547				Lyn	K4III:	
+4548				Cnc	F8V	
+4549				UMa	K1III:	
+4550				Car	K1III	
+4551		Zet-2		Ant	A9IV	
+4552			17	Sex	A1V	
+4553				Ant	K1III	
+4554				Vel	G6/G8III	
+4555				UMa	G9IV	
+4556			55	Leo	F2III	
+4557			56	Leo	M5IIIvar	VY
+4558				Cru	B9Ia	
+4559				Cru	K4III + (F)	
+4560				Vir	G8IIIp	
+4561				Cen	K3III	
+4562				Com	K5III	
+4563			17	CVn	A9III-IV	
+4564				Mus	A0V(n)	
+4565				Cen	K0/K1III	
+4566				Cen	B8V	
+4567				UMi	G7III:	
+4568				CVn	A7V	
+4569			26	Boo	F2IV	
+4570				Cir	B2.5V	CO
+4571				Cir	F8II + A/F	AX
+4572				Vir	M1III	
+4573				Dra	A4V	
+4574				Lup	F3V	
+4575				Sco	K0III	
+4576				Her	A1V	
+4577				Ara	M0III	
+4578				Her	A1V	
+4579				Sco	F3V	V923
+4580				Sco	K4V	
+4581				Sco	K1III	
+4582				Oph	K5III	
+4583				Dra	B2.5V	CX
+4584				Sgr	B6III	
+4585			10	Aql	F0spe...	V1286
+4586				CrA	G8III	
+4587				Dra	M1III	
+4588				Sgr	K3III	
+4589				Tel	M1III	
+4590				Cyg	B2III	
+4591			20	Vul	B7Ve...	
+4592				Dra	G3V	
+4593				Vul	K0II-III+..	
+4594				Cep	M3III	V414
+4595			17	Cap	A1V	
+4596				Cep	B8Vn	
+4597			14	Lac	B3IV:var	V360
+4598				Lac	F5II	
+4599			6	And	F5IV	
+4600			14	Psc	A2m	
+4601			62	Psc	G8III	
+4602				Cas	F0II	
+4603				Cet	F4V	
+4604				Hyi	M0III	
+4605				Scl	K2III	
+4606				Ari	F2Vw	
+4607		Eta-2		For	K0III	
+4608				Cep	A7III-IV	
+4609				Eri	F3V+...	
+4610				Cae	K2III	
+4611				Aur	A1p	
+4612				Ori	K5III	
+4613			57	Ori	B2V	
+4614				Mon	K0	
+4615				CMa	B3IV/V	
+4616				CMa	F7V	
+4617			16	Mon	B2.5V	
+4618				Pup	K0III	
+4619	Piautos	Lam	19	Cnc	B9.5V	
+4620				Hya	M1III	
+4621				Vel	B5III	
+4622			36	Cnc	A3V	
+4623				Vel	B3Vn	
+4624				Vel	B9V	
+4625				Hya	B9.5V	
+4626				Sex	M2III	
+4627				Cam	A0V	
+4628				Mus	F3IV/V	
+4629				Vir	A0V	
+4630				Cam	G9III	
+4631				CVn	G9III	
+4632				Cen	A3m...	
+4633				Cen	G8/K0III	
+4634				Aps	G8II	
+4635				Dra	A2V	
+4636			39	Her	F2III	
+4637				Cyg	A5III	
+4638				Cyg	G8II-III	
+4639				Cep	K5III	
+4640				Ind	F1III	
+4641				Aqr	G6V	
+4642				Peg	K0III:	
+4643				Gru	K1III	
+4644				Cet	A1V	
+4645				Cas	K0III	
+4646			34	Cet	K4III	
+4647		Psi		For	F5V	
+4648				Eri	G8/K0III	
+4649				Ari	K6	
+4650				Per	G9III	
+4651				For	F3V+...	
+4652				For	K0III	
+4653				Tau	G8III	
+4654				Hor	K3III	
+4655				Eri	A1V	
+4656				Tau	A5m	V1156
+4657				Ori	A3Vn	
+4658				Ori	F0IV	
+4659			26	Cam	A4Vn	
+4660				Pic	F7IV	
+4661				Pup	F4V	
+4662				Gem	K4III	
+4663				Mon	K4III	
+4664				Gem	G4V	
+4665				Lyn	K1III:	
+4666				Lyn	K2III	
+4667				Lyn	A5m	
+4668				Gem	K5	
+4669			51	Cam	K2III:	
+4670				UMa	F0III	
+4671				Car	A9IV	
+4672			25	Sex	B9p Si(CrSr)	SS
+4673				Car	F2III	
+4674				Car	K0III	T
+4675		Kap	16	Crt	F4III-IV	
+4676				Hya	K4III	
+4677				Mus	G8III	
+4678				Mus	B1.5IIIne	
+4679				Cen	K2III	
+4680				Cen	A1V	
+4681				Boo	F0V	
+4682		Tau-5	18	Ser	F3V	
+4683				Lup	A0V + B	
+4684				Dra	K5III	
+4685				Ser	K5III	
+4686				Ser	K1+...	
+4687				Her	K6III	
+4688				Sco	B9.5V+...	
+4689				Sco	Fm	
+4690				Ara	K2IIICN...	
+4691				Ara	G8II/III	
+4692				Ser	B9V	
+4693				Ser	A0V	
+4694			61	Ser	A4III	
+4695				Sgr	A5IV	
+4696		Nu-1	8	Lyr	B3IV	
+4697				Tel	K0/K1III	
+4698				Sgr	B8IIIsp...	
+4699			19	Lyr	B9p Si	V471
+4700				Cyg	A5III	
+4701				Mic	K2III	
+4702				Cyg	K0III	
+4703			69	Cyg	B0Ib	
+4704				Peg	K1III	
+4705				Lac	G9III	
+4706				Lac	K5III+...	
+4707				Aqr	K0IV	
+4708			24	Psc	G9III	
+4709				Scl	K5III	
+4710				Cas	B9IIIn	
+4711			14	Cet	F5IV	
+4712				Phe	A7V	
+4713				Scl	K0III	
+4714				And	K0III	
+4715				Phe	A1V	BD
+4716			63	Cet	G9III:	
+4717				Cas	F5:Ib-II	SU
+4718				Per	F6V	
+4719				Tau	B9.5V	
+4720				Ret	K4/K5III	
+4721				Cam	A8m	
+4722				Aur	B9III	
+4723			8	Lyn	G8IV-V	
+4724				Pup	A3V	
+4725				Gem	K4III	
+4726				Pup	B4V	V363
+4727			61	Gem	F2Vn	
+4728				Pup	B9V	V397
+4729			20	Cnc	A9V	
+4730			29	Cnc	A5V	
+4731				Lyn	A8V	
+4732			58	UMa	F4V	
+4733				Crt	K4III	
+4734				Mus	K0III	
+4735				Crv	K0III+...	
+4736				Boo	A3V	
+4737				Dra	K3III	
+4738				Ara	A0III	
+4739				Ara	M1/M2III	V854
+4740				Her	A0V	
+4741				Ser	F0IV	
+4742				Sco	M2III	
+4743				Sgr	G3V	
+4744		Omi	12	Cap	A1V	
+4745			4	Equ	F8V	
+4746				Cep	O9II	
+4747				Oct	F3III	
+4748				Lac	B8V	
+4749				Aqr	K0	
+4750			39	And	A5m	
+4751				Scl	A9IV: (+F/G)	AI
+4752				Psc	F0IV	
+4753				Cas	A5III	
+4754			7	Tau	A3V	
+4755				Per	A9IV	V376
+4756				Eri	G8III:	
+4757				Per	K0III	
+4758				Eri	K2III	
+4759				Eri	K0II	
+4760			5	Aur	F5V	
+4761				Ori	G4V	
+4762				Ori	A2Vn	
+4763				Lep	K0/K1III	
+4764				CMa	K4/K5III	
+4765				Mon	B9III	
+4766				Pup	B4III/IV	
+4767				Mon	K0	
+4768				Pup	B3V+...	
+4769				Car	M1III	
+4770				CMi	A0V	
+4771				Pup	K0V	
+4772				Vol	G8/K0III	
+4773				Pyx	A1V+...	
+4774				Hya	K3III	
+4775			75	Cnc	G5IV	
+4776				Lyn	F9V	
+4777				Hya	K4III	
+4778				Ant	K2III	
+4779				Vel	B2V	V335
+4780			35	Leo	G2IV	
+4781				UMa	C5II	VY
+4782				Sex	K2	
+4783				Car	K4III	
+4784			62	Leo	K3III	
+4785			90	Leo	B4V	
+4786				Cen	M1III	V914
+4787				UMa	K1III	
+4788				Cru	M2III	
+4789				Mus	G8/K0III	
+4790			10	Vir	K3III	
+4791				Vir	A1V	
+4792			10	CVn	G0V	
+4793			50	Vir	K5III	
+4794				Cha	K2/K3III:p	
+4795				Nor	F6V	
+4796				Aps	B9V	
+4797			47	Lib	B2/B3V	
+4798				TrA	A4V	
+4799				Sco	M3II/III	V1068
+4800				Sco	K2IIICN...	
+4801				Sco	B1Ib	
+4802				Sco	G0V	
+4803				Oph	A3V	
+4804				Oct	K2III	
+4805				Tel	A0V	
+4806				Sgr	G8/K0III	
+4807				Cyg	M0III	
+4808				Aqr	A9V	DV
+4809				PsA	F0V	
+4810				Aqr	K4III	
+4811				Cep	A3V	
+4812				Cep	B2IV	
+4813			79	Peg	A2m	
+4814				Tuc	A2p	
+4815				Hyi	K3III	
+4816				Per	F5V	
+4817			61	Cet	G5V...	
+4818				Ari	K0	
+4819				Hyi	F3V	
+4820				Cam	A9IV	
+4821				Lep	G0V	
+4822				Ori	B1.5IV	
+4823				Ori	K2III	
+4824				Ori	B9V + G	
+4825				Mon	G8III	
+4826				Gem	M1.5	NP
+4827				Mon	A3Vs	
+4828				Car	K0III	
+4829				Car	K0V	
+4830				Vel	G5II	
+4831		Mu-1	9	Cnc	M3III	BL
+4832				Car	B1.5III	
+4833				Pup	A3m...	
+4834				Cnc	K2III:	
+4835				Lyn	K0III	
+4836	Copernicus	Rho-1	55	Cnc	G8V	
+4837				UMa	A1V	
+4838				Ant	K2III	
+4839				UMa	K5	
+4840				Car	M1III	
+4841				Hya	K0V	
+4842				Cru	A8III	
+4843				Cen	G8/K0III	
+4844				Cen	K0III	
+4845				Cen	B8III	
+4846				Cir	F0V	
+4847				Cen	B9IV	V869
+4848				Vir	A5IV	
+4849				Lup	A3m	
+4850				Ara	G8III	
+4851			16	Sgr	B0.5Ib/II	
+4852			37	Dra	K1III:	
+4853				Sgr	K0II/III	
+4854				Del	A5m	
+4855			74	Dra	K0III+...	
+4856				Cyg	O6...	
+4857				Cyg	M4IIIe-M6e	W
+4858			45	Cap	A7IV/V	
+4859				Peg	G0V	HN
+4860				Cep	M3III	
+4861			45	Aqr	K0III	
+4862				Aqr	K2/K3III	
+4863				Boo	dG2	
+4864		Eta	2	CrB	G2 V	
+4865				Cas	A0III	
+4866			33	Cet	K4III	
+4867			87	Psc	B8III	
+4868				Psc	K5	
+4869				Tri	K0III	
+4870				Ari	M2III	
+4871				Cet	F7IV	
+4872				Ari	B8V	
+4873				Per	A2IV	
+4874			21	Eri	K1V	
+4875				Tau	F4V	
+4876				Tau	F4V	
+4877				Per	G0V	
+4878				Tau	F2IV	
+4879				Lep	G2V	
+4880				Ori	K4II SB	
+4881				Ori	F3V	
+4882				Ori	G4V	
+4883				Ori	G8III+...	
+4884				Ori	A0IV	
+4885				CMa	B2/B3V	
+4886				Pup	B3V	V438
+4887				UMa	G8III	
+4888				Vel	B9V	
+4889				Cha	B5IV	DR
+4890			38	Com	K0III	
+4891				Vir	A7III	
+4892			3	Boo	F6IV-V	
+4893				UMa	G3V	
+4894				Lup	Ap Si	HZ
+4895				Dra	K4III:	
+4896				Sco	K3IIICNpvar	
+4897				Her	G7III:	
+4898				Oph	G7III	
+4899				Pav	G8III	
+4900				Dra	K1III	
+4901				Sgr	K0III	
+4902			64	Aql	K1IV	
+4903				Cyg	K2III	
+4904				Mic	K0III	
+4905				Equ	K5III	
+4906				Cep	G6III:	
+4907			6	PsA	A2V	
+4908				PsA	B3V (+B)	UU
+4909				Peg	K0	
+4910				Aqr	K1III	
+4911				Aqr	K0III	
+4912				Peg	A5V	V342
+4913				Cas	G5V	V640
+4914			60	Psc	G8III	
+4915				And	F7V	
+4916			105	Psc	K2III	
+4917				Cet	F5V	
+4918				Per	G8IV	V573
+4919				Hor	A2V	TU
+4920				Cam	A3V	
+4921			55	Eri	F4IIIp (Sr)	DW
+4922				Ori	B5V	
+4923				Col	A0V	
+4924				Aur	B2IV-V	V433
+4925				Aur	K0	
+4926				Mon	CIb...	
+4927				Pup	B5III	
+4928				Pup	B4V	
+4929				Vel	B7IV	
+4930				Lyn	K0III	
+4931				Lyn	G6III	
+4932				Vel	K3III	
+4933				Car	A2Iab	
+4934				Car	A0Ia	V522
+4935				Cen	K3III	
+4936				Cen	B9IV+...	
+4937				CVn	G5III	
+4938				Boo	A2V	
+4939				Lup	G6III	
+4940				Boo	K5	
+4941				Ser	K2III	
+4942				Ara	G5IV	
+4943				Sco	A2IV	
+4944				Oph	K0III	
+4945				Oph	K1III	
+4946				Oph	B9.5IV	
+4947				Sco	K0III	
+4948				Sgr	K2III	
+4949				Her	A3V	
+4950				Pav	K0III	
+4951				Pav	K4/K5III	
+4952				Aql	G0Ib	
+4953				Aql	B5V	QS
+4954				Equ	A7V	
+4955				Cyg	C6.3	V460
+4956				Aqr	K0III-IV	
+4957				Tuc	K4III	
+4958			9	And	A7m	AN
+4959				Cep	G8III	
+4960				Car	G8III	
+4961				Boo	A8III	CN
+4962				Cet	G8III:	
+4963				Scl	K0III	
+4964				Tuc	K5III	
+4965				And	K0	
+4966				Cas	K2	
+4967			7	Per	G7III	
+4968		Kap		Hyi	K0III	
+4969				For	G8III	
+4970				Eri	Ap SrEu(Cr)	DO
+4971				Tau	K4III	
+4972				Per	G9III	
+4973				Aur	O9.5Vvar	AE
+4974				Ori	B8+...	
+4975				Aur	K0IIIp	
+4976				Ori	A8Vs	
+4977				Ori	K0III	
+4978				CMa	K1III	
+4979				Mon	A5IVs	
+4980				Gem	A2V	
+4981				CMa	K4III	
+4982				CMi	B8III	
+4983				Pup	B4III	V468
+4984			5	Cnc	B9.5Vn	
+4985				Car	K0III	
+4986				Vel	B4V	
+4987				Car	B6V	
+4988				UMa	M2III	
+4989				Car	F6IV	
+4990				Cru	B9Vn	
+4991				Cen	B7/B8V	
+4992			46	Vir	K2III	
+4993				Lup	K1III	
+4994				Cen	K1III	
+4995				Dra	A0sp...	
+4996				UMi	F4V	
+4997				Sco	A3IV	
+4998				Her	K2III	
+4999				Ara	A0III	
+5000				Her	K2III	
+5001				Ara	B7II/III	V862
+5002				Sgr	B3II/III	
+5003				Ser	G3III	
+5004				Oph	A2V	
+5005				Sct	K2Ib	
+5006				Lyr	G8III+...	
+5007			16	Cyg	G2V	
+5008				Sge	K3Iab:	
+5009				Del	B3V	
+5010		Mu-1		Oct	F4III-IV	
+5011			4	Aqr	F5IV-V	
+5012				Cep	G5III	
+5013			17	Aqr	M0III	
+5014				Gru	G0	
+5015			21	PsA	G8/K0III	
+5016			69	Peg	A0MNp...	HV
+5017				Oct	K0II/III	
+5018				Peg	A2m	
+5019				Phe	K1IIICN...	
+5020			52	Cas	A1Vn	
+5021				Cet	F5V	
+5022				Cet	A7III-IVs	
+5023			29	Ari	F8V	
+5024				Eri	M4III	
+5025				Tau	B8IV-V	V1141
+5026				Cam	K5II	
+5027			129	Tau	B8IIIMNp...	
+5028				Col	A2Vm...	
+5029				Ori	F0III	
+5030			44	Gem	B8Vn	
+5031				CMa	B1Ib/II	OS
+5032				CMa	B3V	HQ
+5033				Vel	B5V	
+5034				UMa	M0III	
+5035				Vel	O9V	
+5036				UMa	K0	
+5037				Car	A2V	
+5038				UMa	A2V	
+5039				Cam	K5III:	
+5040				Cen	M2II/III	V928
+5041				Crv	F0V	
+5042				Vir	A2V	
+5043				Dra	K0III	
+5044			39	Com	F4V	
+5045				Cen	B0.5Ia	
+5046				Cen	G5Ib	
+5047				Cen	B0.5III	
+5048				Vir	K0	
+5049				Cen	G8V	
+5050				Boo	A7Vn	
+5051				Boo	K2V	DE
+5052		Tau-6	19	Ser	G8III	
+5053				Nor	K1IV	
+5054				Lup	F5IV/V	
+5055				Oph	F9V	V2213
+5056				Her	A1V	
+5057				Dra	K0III:	
+5058				Sco	B9IV/V	V906
+5059				Dra	A0p...	
+5060				Sgr	B7V	
+5061				Cyg	M4.5III	V1743
+5062				Vul	K0II-III	
+5063				Aql	K5III	
+5064				Cep	K3III	
+5065			47	Cap	M3III	AG
+5066			18	Peg	B3III	
+5067				Peg	K2	
+5068				Tuc	A	
+5069				Oph	K5 Ve	
+5070				Cep	A7IV	
+5071				Cet	K1III	
+5072			97	Psc	A4IV	VX
+5073				Per	A3V	
+5074				Cet	F7V+...	
+5075			11	Ari	B9IV-Vn	
+5076			16	Ari	K4III	
+5077				Eri	G5	
+5078		Tau		For	A0V	
+5079			85	Tau	F4V...	
+5080				Tau	G8III	
+5081				Tau	F5IV	V1116
+5082				Aur	M3II comp	V394
+5083				CMa	A0IV	
+5084				Car	F0V	
+5085				Gem	K5	
+5086				Mon	A3IV	
+5087				Pup	A2V	
+5088				Pup	F2/F3V	
+5089				Hya	F2III	
+5090				Hya	G3V	
+5091				Hya	K3III	
+5092			6	Sex	A8III	
+5093				Hya	A8III	
+5094				UMa	K3III:	
+5095			45	Leo	A0sp...	
+5096		Phi-2		Hya	M1III	
+5097			51	UMa	A3III-IV	
+5098				Com	A4Vn	
+5099				Cen	F3V	
+5100				Dra	F6V	
+5101				CVn	K3III	
+5102				CVn	F0IV	
+5103			73	Vir	A7IV/V	HX
+5104				Boo	K5III	
+5105				Vir	K4III	
+5106				Ser	M1III	
+5107				Lup	G6IV	
+5108				Oph	A0...	
+5109				Sco	K3III + (G)	BM
+5110				Her	K4III	
+5111				Her	K6III	
+5112				Her	K4III	
+5113				Sgr	K0III	
+5114				Cyg	K1III:	
+5115			10	Del	K4III:	
+5116			15	Del	F5V	
+5117				Cyg	G5III	
+5118				Cyg	B6V	
+5119				Cep	A9III	
+5120				Cep	K2V:	
+5121				And	G8Ib	
+5122				And	F8III	
+5123			35	Psc	F0IV	UU
+5124				Cas	B5III	
+5125				Ari	K3III	
+5126				Tau	F3V	
+5127				Cae	G8III	
+5128				Aur	B2II: comp	
+5129				Dor	F0IV/V	
+5130			54	Aur	B7III	
+5131			62	Aur	K2III	
+5132				Mon	B0III	
+5133				CMa	A5m...	
+5134				Pup	B6IV	
+5135				Pup	B6V	
+5136			53	Cam	A2p...	AX
+5137				Lyn	K5III	
+5138				Car	A0V	
+5139				Car	B7IV	
+5140				Vel	A1Ib+...	
+5141			7	Sex	A0Vs	
+5142				Leo	F9V	
+5143				LMi	M2III	RX
+5144				UMa	A3V	
+5145				Leo	K5III	
+5146				Cru	B8IV	
+5147			76	UMa	A2III	
+5148				Crv	F2V	
+5149			37	Vir	K4III:	
+5150				UMa	A1V	
+5151				Aps	G1V	
+5152				Boo	K5III	
+5153				Aps	B8/B9III	
+5154				Nor	K2III	
+5155				UMi	A3V	
+5156				TrA	A0Vn	
+5157				Her	F2.5III-IV	
+5158			16	Oph	B9.5III	
+5159				Sct	Ap	V432
+5160				CrA	A3V	
+5161				Lyr	M4.5II	XY
+5162				Dra	G7IV	
+5163				Vul	A2Vn	
+5164				Cyg	F6IV:	
+5165				Cep	F6IV	
+5166				Cyg	A2V	
+5167				Cyg	A3V	
+5168				Ind	B8IV	
+5169				Ind	B9IV/V	
+5170				Phe	K0III	
+5171				CMi	A0III	
+5172				And	B9.5IIIMNp.	
+5173			73	Psc	K5III	
+5174				Hyi	F2V	
+5175				Hor	K1III	
+5176				Ret	A3V	
+5177				Tau	K0III-IV	
+5178			66	Ari	K0IV	
+5179				Cam	F4V	
+5180				Pic	K3III	
+5181				Ori	B1Vvar	
+5182				Tau	B9Vn	
+5183				Tau	A0Ia	
+5184				Cam	A4V	
+5185				Col	K0III	
+5186				Aur	K3III:	
+5187				Mon	G6III:	
+5188				Lyn	K3III	
+5189				Car	A0IV/V	
+5190				Lyn	F6V	
+5191				Gem	K1III:	
+5192				CMi	K0III	
+5193				Cnc	G8III	
+5194				Hya	F2V	
+5195				Vol	A9V	
+5196				UMa	K2III	
+5197				UMa	F9V	
+5198			4	CVn	F3IV	AI
+5199				Com	K0III	
+5200				Lup	K2III	
+5201				Cir	F7V	
+5202				Boo	A3V	
+5203				Nor	M0III	V367
+5204				Oph	A0IV/V	
+5205				Oph	A0V	
+5206				Sco	F2V	
+5207				Her	G5III:	
+5208				Sgr	B3/B4IV/V	RS
+5209				Sge	G8III	
+5210		Ome-2	29	Aql	A2V	
+5211				Sgr	B2Vnn	
+5212			11	Cyg	B8Vn	
+5213				Cyg	B5IV	
+5214			1	Del	A1sh	
+5215				Lac	G3Ib-IICNe.	
+5216		Tau-1		Gru	G3IV	
+5217				Phe	F8IV	
+5218				Cas	B0.5IIv SB	V373
+5219				Phe	K0IV	
+5220				Cas	K5Ib	
+5221			88	Psc	G6III:	
+5222				Psc	K1III	
+5223				Cep	K0	
+5224				Cet	F0III:	
+5225				Cae	K1III	
+5226				Ori	K1III	
+5227				Ori	B5IV	
+5228				Lep	B9.5/A0IV	
+5229		Iot		Men	B8III	Iot
+5230				Aur	B9.5III-IVp	
+5231				Ori	A4V	V1031
+5232				Aur	M2II:	
+5233				Gem	B9Iab	
+5234				Lep	A0V	
+5235				Aur	B9.5IV	
+5236				Ori	A0Vnn	
+5237				CMa	M1III:	
+5238				CMa	K2III	
+5239				CMa	A6II	
+5240				Hya	G8III	
+5241				Cnc	F3IV	
+5242				Vel	B3Vne	IU
+5243			79	Cnc	G8III	
+5244				Cnc	M6S	RS
+5245				Vel	K3/K4III	
+5246				Hya	F6/F7V	
+5247				Vel	B4	
+5248				Hya	A0Vn	
+5249				Cen	K1/K2II	
+5250				Mus	K3III	
+5251				Vir	K5III	
+5252				Cen	K3III	
+5253				Ser	K0III:	
+5254				Lup	B9V	
+5255				Her	F0IV	
+5256				Her	G8II	
+5257				Dra	K1III:	
+5258				Ara	F8/G0Ib	
+5259				Her	A5V	
+5260				Her	B9IIIn	
+5261	Xihe			Lyr	G8	
+5262				Pav	K3III	
+5263				Pav	B9.5IV/V	
+5264				Lyr	K0III:	
+5265				Cyg	B8III	
+5266				Sgr	F3V	
+5267				Pav	F2III-IV	NZ
+5268				Del	G6III-IV	
+5269				Cap	A3V	
+5270			39	Aqr	F0V	
+5271				Cep	A1V	
+5272		Rho		Ind	G4IV-V	
+5273				Gru	Fm...	
+5274			48	Psc	K5III	
+5275				Psc	F6Vawvar	
+5276		Lam-1		Scl	B9.5V	
+5277		Tau-2		Hyi	F0III	
+5278				Cep	A1V	
+5279				And	F5V	
+5280			55	Cas	B9V+...	
+5281				Eri	K1V	EP
+5282				Per	K3III:	
+5283				Cet	K0III	
+5284				Tau	B8III	
+5285			33	Tau	B9.5IV	V817
+5286				Ret	F2IV	
+5287				Cam	K1III	
+5288				Men	K2III	
+5289				Cam	K5III	
+5290				Col	B5II/III	AN
+5291			24	Cam	K0III	
+5292				CMa	F8/G0V	
+5293			4	Lyn	A3V	
+5294				Gem	A2Vn	
+5295				CMa	F8/G0V	
+5296				Mon	O8e	V640
+5297				CMa	A0V	
+5298				CMa	G3/G5V	
+5299				Pup	F5V	
+5300				Gem	F7V	
+5301				Pup	B2IV	QU
+5302				Cnc	K0	
+5303				Cnc	K2	
+5304				Vel	A0V	
+5305			28	Cnc	F0Vn	CX
+5306				Cha	A7V	RS
+5307				Vel	B5III	
+5308				Vel	A7Iab	
+5309				Vel	A6/A7III	
+5310				Car	A3Vn	
+5311				Vel	K0III	
+5312				Leo	K3III	
+5313				Leo	G5III-IV	
+5314				Sex	A1sp...	
+5315			44	LMi	F5V	
+5316				Leo	K3	
+5317				Crt	F8/G0Ib/II	
+5318				Vir	G8III:	
+5319				Leo	A3m	
+5320				Cen	A0/A1III	
+5321				Oct	K3III	
+5322				Mus	F6Ib	S
+5323				Crv	A2V	
+5324				Cru	A0Vn	
+5325				Vir	K5	
+5326				Cen	Ap	V824
+5327				Hya	K2III	
+5328				Lib	K4/K5III	
+5329				Lup	B3IV	
+5330				Lup	A4:m...	
+5331				Nor	K2/K3III	
+5332				Oph	A0pe...	
+5333				Sco	B9II/III	
+5334				Sco	A3III	
+5335				Oct	A2V	CW
+5336				Oph	B9II/III	
+5337				Her	M2III	
+5338				Sco	K1III	
+5339				Sco	B9.5III	
+5340				Sgr	Ap Si	V4387
+5341				Sgr	K3III	
+5342				Aql	K0	
+5343			61	Cyg	K7V	
+5344				Cap	K0III	
+5345				Cyg	A1V	
+5346				Cet	A5m...	BG
+5347				And	A7m	
+5348				Tuc	F5III/IV	
+5349			26	Cet	F1V	
+5350				Per	K3III	
+5351				Per	K0III	
+5352				Per	K4III	
+5353				Cam	A4III	
+5354				Tau	B6IV	V1143
+5355				Eri	K0	
+5356				Cae	F1III-IV	
+5357				Aur	A0V	
+5358				CMa	F2Ia	
+5359				Car	B9IV-Vp...	V390
+5360			2	Pup	A6/A7	
+5361				Gem	A2m	
+5362				Vel	B3V	
+5363			43	Leo	K3III	
+5364				Hya	F8V	
+5365				Car	M2III	V535
+5366				Mus	A0V	
+5367				Cru	B9V	
+5368				Mus	F5V	
+5369				Mus	B6V	
+5370				Aps	K0/K1III	
+5371				Boo	A0Vs	
+5372				Lup	F7V	
+5373				Vir	M1III	
+5374				Cen	K3III	
+5375				Sco	B8V	
+5376				Oph	G8III	
+5377			56	Her	G5III	
+5378				Her	K1III	
+5379				Oph	A3V	
+5380				Tel	B9V	
+5381				Lyr	B6V	
+5382				Lyr	B3IVp	
+5383				Dra	A3V	
+5384				Dra	K2	
+5385				Cyg	A3V	
+5386		Bet		Mic	A1IV	
+5387				Aqr	K2III	
+5388				Peg	B5IV	
+5389				Cap	M2III	BW
+5390				Gru	K1IV	
+5391				Tuc	G8IV	
+5392				And	K0V	V439
+5393				Psc	K0III	
+5394				And	K3III:	
+5395				Psc	M0III	
+5396				Cep	A0Iab	
+5397				Hyi	F0IV/V	
+5398				Cet	M1III	
+5399				Tri	K0	
+5400				Cet	G9III:	
+5401				Per	K2III	
+5402			65	Ari	A1V	
+5403			49	Per	K1III	
+5404				Aur	K1III	
+5405				Ori	B6V	
+5406			12	CMa	B7II/III	HK
+5407				CMi	A1V	
+5408				Gem	K0	
+5409				Pup	B2V	
+5410				Pup	B9IV/V	NO
+5411				Pyx	A3IV/V	
+5412			17	Hya	A3	
+5413			67	Cnc	A8Vn	
+5414				Car	M5III	V368
+5415				Car	B4Ve	
+5416				UMa	A7III	
+5417				Car	K2II/III	
+5418				UMa	F0sp...	EP
+5419				Cen	A5V	
+5420			75	UMa	G8III-IV	
+5421				CVn	K2III	
+5422				Cir	K4II	
+5423				Cir	A6IV	
+5424				Cen	K0III	
+5425				Lup	A1III/IV	
+5426		Iot-2	25	Lib	A2V	
+5427				Boo	K2III	
+5428			39	Ser	G0IV	
+5429				Sco	K2/K3III	
+5430			43	Ser	G9III	
+5431				Sco	K1III	
+5432				Her	K2	
+5433				Oph	A7III	
+5434				Her	K4III	
+5435			19	Oph	A3V	
+5436				Sco	O7e	V1007
+5437				Ara	A2/A3V	
+5438				Tel	K1III-IV	
+5439				Oph	K3III	
+5440				Dra	F0V	
+5441				Lyr	M2III	
+5442				Pav	G2V	
+5443				Cyg	B6IIIp Mn	
+5444			21	Cap	K3III	
+5445			6	Equ	A2Vs	
+5446				Cyg	F0III	
+5447				Cyg	K1III	
+5448				Cap	K0	
+5449			76	Cyg	A2V	
+5450				Cep	K0	
+5451				And	G9III	
+5452		The		Phe	A+...	
+5453				Psc	K1III	
+5454			67	Psc	A5IV	
+5455				Eri	M1III	
+5456				Dor	A8V+...	
+5457				Eri	F2V	
+5458			12	Cam	K0III	BM
+5459				Ori	A5V	
+5460				Lep	K0III	
+5461				Aur	G3Ib	
+5462			38	Aur	K0III	
+5463				Lep	B9.5IV/V	
+5464				Mon	K0III	
+5465				Cnc	B6III	
+5466				Lyn	K0	
+5467				Hya	F3IV+...	
+5468				Hya	K0III	
+5469				Sex	K0	
+5470				Car	K3II	
+5471				Vel	A0p...	KQ
+5472				Cru	F0III	
+5473				Cen	B8 Si	V828
+5474				Lib	F8V	
+5475				Her	A3Vn	
+5476				Her	A5V	
+5477				Ara	M1/2II/III+A	V829
+5478				Oph	K0	
+5479				Oph	K2.5Ib	
+5480				Aps	K2III	
+5481			8	Aql	F2III	V1729
+5482				Sge	G5V	
+5483				Aql	K5Ib	
+5484				Pav	M0III	
+5485				Cyg	A1V	
+5486				Sgr	K3III	
+5487				Vul	A0III	
+5488				Peg	A8m	IK
+5489				Peg	F1IV	
+5490				Tuc	M3III	DR
+5491				Phe	G8IV	
+5492				And	B3IV	
+5493				And	G2V	
+5494			27	Cet	K0III	
+5495				For	K1/K2III	
+5496				Ari	A6V	
+5497				Hyi	K2III	
+5498			59	And	B9V	
+5499				Cet	K2III	
+5500				Eri	G8IV	
+5501				Per	B7V	V576
+5502				Tau	A0V	
+5503				Cam	B9Vnn	
+5504				Tau	A2Vn	
+5505				Tau	K0III	
+5506				Eri	A3m...	
+5507			57	Per	F0V	
+5508				Eri	K2III	
+5509				Per	B8IVn	
+5510			96	Tau	K3III	
+5511			8	Cam	K4III	
+5512			110	Tau	A2IV	
+5513				Pic	K1III	
+5514				Ori	F0III:n	
+5515				Ori	A0Vs	
+5516				Mon	B9III	
+5517			8	Gem	G8III	
+5518				Gem	G9III	
+5519				CMa	K2IIICN...	
+5520				Pup	G0III	
+5521				CMa	K2III	
+5522			23	Lyn	K5III	
+5523				Pup	K3III	
+5524				Cam	G1III	
+5525				Hya	K0	
+5526				Dra	F0V:	
+5527				Sex	K0	
+5528				Car	B7Ia	V369
+5529				Vel	G8/K0II/III	
+5530				Crt	F0Vn	
+5531				Mus	B3V	
+5532			60	UMa	F5IIIs	
+5533				Hya	K3III	
+5534				Mus	A2m	
+5535				Aps	B9III	
+5536				Cen	B5V	V716
+5537		Zet		Cir	B3Vn	
+5538				Lup	B8V	
+5539				Her	A0V	
+5540				Sco	A0III	
+5541				Nor	G8Ib	V378
+5542				Sco	F6V	
+5543				Her	M4III	V640
+5544				Ara	B9III	
+5545				Sco	B8V	
+5546				Ara	A9IV	
+5547				Ara	B9.5III/IV	
+5548				Ara	G6III	
+5549				Dra	F0IV	
+5550				Her	B9V+...	
+5551				Sgr	K3III	
+5552				Sgr	K4III	
+5553				Lyr	K0III	
+5554				Aql	A0sh	V923
+5555				Pav	F0IV	
+5556				Cap	B9.5III/IV	
+5557				Cyg	K2	
+5558				Mic	B8II/III	
+5559				Pav	K2III	
+5560				Pav	K2III	
+5561				PsA	K3III	
+5562				Aqr	K4III	
+5563				Scl	B6/B7	AL
+5564		Mu-2	78	Cyg	G2 V	
+5565			26	And	B8V	
+5566				And	K2III	
+5567				Eri	F8V	
+5568				Per	G9III	
+5569				Per	A7IV	
+5570				Cae	F8V	
+5571				Aur	B2Ib	
+5572				Cam	A1V	
+5573				Ori	N5	W
+5574		Kap		Pic	B8/B9V	
+5575				Pic	K2III	TX
+5576				Aur	F0V:	
+5577				Lep	A2V	
+5578				Vol	K3III	
+5579			59	Aur	F2V	OX
+5580				Mon	B9.5III	
+5581				CMa	A8III/IV	
+5582				Car	F0II	
+5583				Pyx	A5V	
+5584				Vol	A3m...	
+5585				Vel	B2IV-V	
+5586			21	Hya	A3m	KW
+5587			20	Leo	A8IV	
+5588				Vel	K4III	
+5589				Hya	F6V	
+5590				Vel	Am+...	
+5591				Cen	G8III	
+5592				Cen	A2III/IV	
+5593				Cen	G4IV	
+5594				Com	G8III	
+5595				CVn	M3III	CL
+5596			72	Vir	F2V	
+5597				Boo	A1V	
+5598				Hya	A1V	
+5599				Lup	B1III	HX
+5600				Dra	F4IV	
+5601				Cir	K0III	
+5602				Cir	B2III	BU
+5603				Lup	F5III	
+5604				Lup	G2Ib	
+5605		Tau-3	15	Ser	G8III:	
+5606				Nor	B5IV	
+5607				Lup	F3III	
+5608				Sco	B8II/III	
+5609				Sco	B9.5/A0III	
+5610				Oph	M4III	V2392
+5611				Lyr	B5Vn	
+5612				Dra	K0III	
+5613				Lyr	B6IV	
+5614				Cyg	A3IV	
+5615				Cyg	G9III	
+5616				Aql	K1III:	
+5617				Cap	K1/K2III+..	
+5618				Mic	F2V	
+5619				Cyg	G8III	
+5620		Gam		Ind	F1III	
+5621				Peg	B9.5V	
+5622			7	PsA	A5V	
+5623				Cyg	G8II	
+5624				Cep	K1III	
+5625				Cyg	B8V	
+5626				Aqr	F6/F7V	
+5627				Gru	G8/K0III	
+5628				Peg	M3III	
+5629				Ind		
+5630				And	B9III	
+5631				Cet	M0/M1IIICNp	CF
+5632				Cas	O9IIInn	AO
+5633		The		Tuc	A7IV	The
+5634			59	Psc	F0Vn	XX
+5635				Scl	M1/M2III	
+5636				And	K5	
+5637				Hyi	G3IV	
+5638				Scl	K0/K1III	
+5639				For	K2IIICN...	
+5640				Per	B8Vn	
+5641			7	Eri	M2III	CV
+5642				Hor	K1III	
+5643				Ari	K0IIIp	
+5644			11	Tau	A2IV	
+5645				Tau	F3:V...	
+5646				Eri	A3V	
+5647				Eri	K0	
+5648				Ori	B5V	
+5649				Dor	F3V	
+5650				Cae	K3III	
+5651				Aur	A2sh	
+5652				Ori	K0III	
+5653				Ori	B2IV-V	
+5654				Pic	B3V	
+5655				Mon	K5	
+5656				CMa	K1III:	
+5657				Pic	F7III-IV	
+5658				Pup	A9IV	
+5659				Pup	K1III	
+5660				Pup	B2IV/V	
+5661				Car	G6/G8III	
+5662			21	Cnc	M2III	
+5663			25	Cnc	F6V	
+5664				Vol	G8III	
+5665				Hya	F7IV-V	
+5666				Hya	B5V	
+5667				Vel	A0V	
+5668				Vel	B9V	
+5669		Psi		Crt	A0V	
+5670				Crt	A2p...	SV
+5671				Vir	F5V	
+5672				Mus	M6II/III	BO
+5673			34	Vir	A3V	
+5674			38	Vir	F5V	
+5675				CVn	K0III-IV	
+5676				Com	G8III	
+5677				Mus	K3III	
+5678				Cen	F5/F6V	
+5679			8	Ser	F0V	
+5680				Nor	F0V	
+5681				Lib	A2Ib/II	HR
+5682				Sco	B9V	
+5683				Her	G8III	
+5684				Dra	G5V	
+5685				Her	K1III	
+5686				Her	A7IV	
+5687			40	Dra	K2Vvar	
+5688				Sge	K1III	
+5689				Sgr	K1III	
+5690				Sgr	A2V	
+5691				Sgr	A6:IIIm...	
+5692				Sgr	M0III	
+5693			18	Sge	K1III	
+5694				Cap	G0V	
+5695				Cep	G5III	
+5696				Cep	M3II-III...	V426
+5697				Cyg	M4.5	V1339
+5698				Lac	K2III comp	AR
+5699				Cep	A3V+...	
+5700				Peg	K0	
+5701			1	Psc	A7III	
+5702				Oct	A7Vn	
+5703				And	A2V	
+5704			36	Psc	G8II-III	
+5705		Ome		Phe	G8III	
+5706				Cet	K1III	
+5707				Cas	A5III	
+5708				Eri	K0V	
+5709				Hyi	K1III	
+5710				Eri	F7V	
+5711				Tau	G5	
+5712				Eri	K1II	
+5713				Eri	K2IIICN...	
+5714				Tau	G8III+...	
+5715				Aur	G0V	
+5716				Ori	A3V	
+5717				CMa	B4V	
+5718				CMa	B2II	GY
+5719				Car	B2IV-V	V461
+5720			14	Pup	B3III	
+5721				Hya	K2III	
+5722				Pup	G8/K0III	
+5723				Pyx	F3/F5V	
+5724			46	Cnc	G5III	
+5725				Hya	K1III	
+5726				Lyn	F3V+...	
+5727				Pyx	B5V	
+5728				Hya	K0	
+5729				Hya	K0	
+5730			13	LMi	F3V	
+5731				Hya	A0V	
+5732				Leo	K0III+...	
+5733				Leo	F0V	
+5734				Cen	G8II/III	
+5735				Cam	A2m	
+5736				Boo	K4III	
+5737				Cen	K1III	
+5738				Boo	A2V	
+5739				Boo	M2III	
+5740				CrB	K0	
+5741				Nor	A7III	
+5742				TrA	B8II/III	
+5743				Her	A5III	
+5744				Oph	B9Vn...	
+5745				Oph	F6III	
+5746				Lyr	G9III	
+5747				Dra	A7III	
+5748				Sgr	K1III	
+5749				Tel	G8III	
+5750				Cyg	G6III	
+5751				Aql	K5III	
+5752				Cyg	B5Ib	
+5753			68	Aql	B9V	
+5754				Cep	A3IV	
+5755				Cyg	A1V	
+5756				Aqr	F5V	
+5757				Oct	G3IV	
+5758			19	PsA	M3III	
+5759				Aqr	K3/K4III	
+5760				And	K0III	
+5761				Tuc	G5IV	
+5762				Gru	K3III	
+5763				And	A0p...	GO
+5764				And	M1III	
+5765				Cet	K0	
+5766			53	Ari	B1.5V	UW
+5767			14	Tau	G8III	
+5768				Cae	K1III	
+5769			15	Cam	B5V	DV
+5770				Ori	F7V	
+5771				Ori	G9II	
+5772				CMa	A3III	
+5773				Pup	A0p	PY
+5774			22	Pup	K0III	
+5775			10	Hya	A6V	
+5776				Hya	G8II-III	
+5777				Cha	K1III	
+5778				Hya	F0Vn	
+5779				Vel	B3IV	IV
+5780				Vel	K1III	
+5781				Cen	B2IV-V	
+5782				Crt	G8II/III	
+5783				Cen	K0III	
+5784				Cen	K1III	
+5785				Boo	G0V	
+5786				Lib	K0III	
+5787			8	Her	A0Vnn	
+5788				Her	G9III	
+5789				Her	A1V	
+5790				Ara	B7/B8II	
+5791				Sgr	B2II/III	
+5792				Pav	A3V	V346
+5793				Sct	K0.5III	
+5794				Sgr	M1/M2III	
+5795				Sgr	F0V	V4333
+5796				Cyg	M3III	
+5797				Cyg	K4III	
+5798				Cyg	K4III	
+5799				Tel	F5V	
+5800				Cap	K5III	
+5801				Vul	K0II-III	
+5802				Mic	K3III	
+5803		Kap-1		Ind	F3V	BG
+5804				Oct	K0III	
+5805				Cep	B8Vn	
+5806				Peg	A3	V343
+5807				Aqr	K5III	
+5808				Gru	A4III	DQ
+5809				Peg	M2III	
+5810				Lep	K2 V	
+5811				Car		
+5812				Scl	K4III	
+5813				Cet	G3/G5V	
+5814				Psc	M2III	WW
+5815			75	Psc	G8III	
+5816				Phe	K1IV	
+5817				Ari	K5III	
+5818			26	Ari	A9V	UU
+5819		Gam-1		For	K0III	
+5820				Eri	A2m	
+5821				For	K1III	
+5822			14	Eri	F1V	
+5823			60	Ari	K3III:	
+5824				Hyi	A4:V+...	
+5825				Cam	A2V	
+5826				Tau	K1IVe...	
+5827				Ret	K1/K2III	
+5828				Cam	A3m	
+5829				Tau	B9IIIsp...	V1137
+5830				Tau	G9III	
+5831				Ori	B7V	
+5832				Aur	K0II-III	
+5833			30	Cam	A0Vs	
+5834				Aur	K2III	
+5835				Mon	B1Ib	
+5836				Mon	K2	
+5837				Pup	A8V	V368
+5838				Pup	M2III	T
+5839				Pup	K4III	
+5840				Car	B8V	
+5841				Hya	A8IV	
+5842				Lyn	A4III	
+5843				Hya	A0V	
+5844				Car	K2III	V478
+5845				UMa	F3V	
+5846				Hya	F0III	
+5847				Car	B4:Vne	
+5848				Ant	G1V	
+5849				UMa	K0p...	
+5850				UMa	K2III	
+5851				Hya	A0III	MO
+5852				Cen	K1III	
+5853				Cen	A1V	
+5854				Hya	K2/K3III	
+5855				Boo	K4III	
+5856				Boo	F4IVs	
+5857		Omi	29	Lib	F2V	
+5858				TrA	B9II	
+5859				Nor	K2III	
+5860				CrB	K2	
+5861				TrA	A1V	
+5862				Sco	B6/B7V	
+5863				Sco	Ap...	
+5864				Her	A9V	
+5865				Sco	B4III	
+5866				Oph	B0IIIn	V986
+5867				Her	K4III	
+5868				Ser	B3Ve	NW
+5869				Sgr	K0III	
+5870				Ser	G8III	
+5871				Sgr	A1V	
+5872				Tel	K0/K1III	
+5873				Sgr	B8IV/V	
+5874				Cyg	A2V+...	
+5875				Cyg	M2III	
+5876				Aql	A2V	
+5877				Cyg	B5III	
+5878				Cyg	M1IIIa	
+5879				Aql	B9V	
+5880				Cyg	K5III	
+5881				Equ	K5III	
+5882				Cep	B8III	
+5883				Peg	G0IIIs	
+5884				PsA	K1II/III	
+5885				Lac	K2	
+5886				Lac	B5Vn	
+5887				Tuc	K0III	
+5888				Cet	F2/F3V	
+5889				Phe	F7III	
+5890				Cet	M0III	
+5891			18	Cet	G2V	
+5892			21	Cet	G5IV	
+5893				Cas	A2Vs	
+5894		Sig		Hyi	F5/F6IV/V	
+5895				Hor	A2V	
+5896				Cet	M4III	EH
+5897				Per	B4V	
+5898				Per	M2III	
+5899				Eri	G8IV:	EK
+5900				Tau	F6V...	
+5901				Eri	B2V	
+5902			13	Ori	G1IV	
+5903				Cam	K2III-IV	
+5904				Ori	F0IV	
+5905			17	Aur	B9.5V	AR
+5906				Ori	K5	
+5907			19	Cam	A0V	
+5908		Nu-1		Col	F0IV	
+5909				Lep	K3III	
+5910			1	Mon	F2IV	V474
+5911		Pi-1		Col	Am	
+5912				Aur	K0III	
+5913				Mon	A0sp...	V653
+5914				Pic	B3V	AE
+5915				Pic	G1/G2V	AK
+5916				Pup	F2V	
+5917				CMi	K0III	
+5918				Pup	G1Ib	
+5919				Pup	K2III	
+5920				Pup	A4V	
+5921				Pyx	A4IV	
+5922				Ant	A6V	
+5923				Vel	B6V	IP
+5924				Leo	K0	
+5925			43	LMi	K0	
+5926				Vel	A3III/IV	
+5927				Hya	M2III	
+5928				Vir	F7V	
+5929				Cen	A0V	
+5930				Cru	K0/K1III	
+5931				UMa	G7III	
+5932				Vir	A1V	
+5933				Boo	K0	
+5934				Boo	F2V	
+5935				Lib	B9Vsvar...	
+5936				Boo	F2V	
+5937				Boo	Amvar...	
+5938		Tau-8	26	Ser	A0V	
+5939				Sco	B7V	
+5940				Ser	K4III	
+5941				Oph	G8III-IV	
+5942				Sco	O9.5Iab	V1074
+5943				Dra	A5V+...	
+5944				Sgr	A3III	
+5945				Ser	F1V	
+5946				CrA	G8V	
+5947				Dra	A3V	
+5948				Oct	A2/A3m...	
+5949				Cyg	A5IV	
+5950				Ind	C5II	T
+5951				Aqr	F7V	
+5952				Aqr	K0	
+5953				Oct	K1III	
+5954				PsA	F7V	
+5955				Aqr	K4III	
+5956				Ind	K2/K3III	
+5957			10	Cet	G8III	
+5958				Cet	K1III	
+5959			66	And	F4V	
+5960				Per	K5	
+5961				Aur	A0V	
+5962				Ori	B2IV-V	
+5963				Lep	K0IIICN...	
+5964				Mon	F3IVw	
+5965				Mon	B2.5V	
+5966				Mon	K2III-IV	
+5967				CMa	B2III	
+5968				Pup	B4V	
+5969				Mon	B3II-III	V715
+5970				Aur	A9III	V352
+5971				Gem	F6II	
+5972				Pup	M0/M1III	
+5973				Vol	A0IV/V	
+5974				Mon	K0	
+5975				CMi	G8III	
+5976				Cam	G7III	
+5977				Hya	M1III	
+5978				Cnc	K3III	
+5979				Vel	K2IIICN...	
+5980				Vel	B2IV-V	
+5981			42	Leo	A1V	
+5982				Car	K1II	
+5983				Car	B8IV	
+5984				Car	B3III	
+5985				Cen	G8III	
+5986				Cru	A1V	
+5987				Hya	A0V	
+5988				Com	F0IV	
+5989				Mus	F6Ia	
+5990				Cen	K5II	
+5991				Boo	F3Vp	
+5992				Boo	F6V	
+5993				UMa	A2V	
+5994				Vir	K0III	
+5995				Boo	G6V:	
+5996			28	Lib	G8II/III	
+5997				Nor	F2II	
+5998				Ara	B8Vn	
+5999				Her	K0III	
+6000				Dra	K1III	
+6001				Sco	F2IV	V949
+6002			61	Oph	A1IV-V	
+6003				Dra	A2V	
+6004				Aql	G0V	
+6005				Cyg	A4Vn	
+6006				Cyg	A2IV	
+6007				Del	F8V	
+6008				Cyg	K1III	
+6009				Cyg	K0III	
+6010				Lac	M4III	HT
+6011				Aqr	A5Vn	
+6012				Lac	B2V	
+6013				Peg	F6Vs	
+6014				Scl	K3III	
+6015				Cet	G8III/IV	
+6016				Cet	G8III	
+6017				Phe	A2V	
+6018				And	B5V	
+6019				Phe	G5IV	
+6020				Cet	M0III	
+6021				Cet	G6III:	
+6022				Cas	K3Ibvar	
+6023				For	K1IICN...	
+6024				Eri	B9V	
+6025				Tau	B8V	
+6026				Cam	A2III	
+6027				Aur	K2	
+6028			23	Cam	G5III:	
+6029				Cep	M0III	
+6030				Mon	M1	
+6031				Mon	B2V:nne	
+6032				Mon	K1III	
+6033				Lyn	A3Vs	
+6034			58	Gem	A1V	
+6035				CMi	K0III	
+6036				CMi	K1III	
+6037				Pyx	B9V	
+6038				Cnc	K1III	
+6039				Ant	K0III	
+6040				Leo	K2	GX
+6041				Crt	M3II/III	VX
+6042				Hya	A2V	
+6043				Cen	K1III	
+6044				Cen	M2III	
+6045				Mus	B8V	EZ
+6046				Cen	K0III	
+6047				Cen	K1III	
+6048				Dra	K5	
+6049				Ara	F2III-IV	
+6050				UMi	F0IVn	VX
+6051				Oph	A2V	V2368
+6052				Oph	K0III	
+6053				Ara	B8/B9V	
+6054				Ser	K1III:	
+6055				Pav	F9V	
+6056				Tel	A1IV/V	
+6057				Tel	A2V	
+6058				Cyg	M2III	
+6059				Aql	G8III	
+6060				Del	G8III	
+6061				Cep	A2IV	
+6062				Cyg	B7III	
+6063				Cyg	B7Vn	
+6064				Cyg	G2Ib+...	
+6065				Cyg	B9III	
+6066				Oct	F4IV	
+6067				Aqr	A7V	
+6068				Cep	G8Ib...	
+6069		Pi		Ind	A3m...	
+6070				Lac	A3Ib	
+6071				Aqr	K0III	
+6072				Lac	B2IV-V	
+6073				Psc	G8IV	
+6074				Aqr	K0III	
+6075				Pup	G4 V	
+6076				Cas	G9III-IV	
+6077				Psc	K2III	AP
+6078				And	K4III	
+6079				Phe	F2III	BB
+6080				Cas	K0IV	
+6081			13	Cas	B6V	
+6082				And	K2III	
+6083				Cas	B9.5III	
+6084				Psc	F5III	
+6085				Hyi	M3III	
+6086				Cas	A3V	V773
+6087				Phe	K5/M0III	
+6088				For	A3V	
+6089				Tau	K0III	
+6090				Per	B8Vn	
+6091				Eri	F1V	DL
+6092				Cam	A4V	
+6093				Per	B9.5Vn	
+6094			95	Tau	F7IV-V	
+6095				Eri	A2IV/V	EX
+6096				Ori	B2.5V	
+6097				Aur	K0	
+6098				Ori	A1IV	
+6099				Men	A1V	TZ
+6100				Col	A0V	
+6101				Lep	G8III	
+6102				Cam	A4V	
+6103				Aur	A2V	
+6104				Mon	B9MNp...	V638
+6105				Car	G8III	
+6106				Mon	K0	
+6107				Gem	A2V	
+6108			82	Gem	G2III+...	
+6109				Vel	B3Vnp	MX
+6110				Hya	F9V	
+6111				Lyn	A0V	
+6112				Hya	K0	
+6113				Vel	F0p	IM
+6114				Vel	K1III	
+6115				UMa	F3Vn	
+6116				Car	B3V	V492
+6117				Car	A6II/III	
+6118				UMa	M0IIIvar	U
+6119				Car	A2/A3V	
+6120				Vel	G8III	
+6121				Dra	G9III	
+6122				Vir	K1III	
+6123				Vir	K2IV	
+6124				UMa	K0III:	
+6125				Crv	A0V	
+6126				Cen	G0V	
+6127				Cen	A0V	
+6128				Cen	A4V	
+6129				Vir	K5	
+6130			85	Vir	A0V	
+6131				Boo	F8IV	
+6132				Cen	F6V	
+6133				Cen	G8III	
+6134				Vir	A7V	
+6135			104	Vir	A2IV	
+6136				Vir	K3III	
+6137				TrA	K3III	
+6138				UMi	A8Vn	
+6139			26	Lib	B9III	
+6140				Lup	G6/G8III	
+6141				Sco	K1III	
+6142				Oph	A9Vn	
+6143				Dra	A2p...	
+6144				Oph	A3V	V1010
+6145				Her	K0IV	
+6146				Sco	B0.5Ia	V861
+6147				Sco	A4III	
+6148				Her	A3m	V624
+6149				Sgr	G3/G5Ib	
+6150				Oph	G3Ibv SB	Y
+6151				Sgr	O7/O8	
+6152				Her	K5III	
+6153				Her	K3III:	
+6154				Sgr	A5V	
+6155				Dra	A2IV	
+6156				Her	K5	
+6157				Lyr	F6Ib-II	V473
+6158				Cyg	K2	
+6159				Tel	K0III	
+6160				Cyg	G5IV	
+6161				Cap	B9.5III	AV
+6162				Cyg	M3Ib-II:	V1981
+6163				Cap	B9.5V	
+6164				Pav	K1III	
+6165				Cyg	G2Ib	
+6166				Peg	G9III	
+6167				Peg	F3V	V372
+6168				Cep	M1II-III	
+6169				Gru	F2/F3V	
+6170				Peg	G0V	
+6171				Peg	F6V	
+6172				Cep	B8III-IV	
+6173				Lac	F5IV:	
+6174			82	Aqr	M2III	
+6175				Ind	K3III	
+6176				Aqr	K0III	
+6177				And	K5	
+6178				Peg	M2III	
+6179				Lyn	G5 V	
+6180				Cet	F2IV	
+6181				Psc	K0II	
+6182				Psc	M4III	
+6183				Cet	K1III	
+6184				And	F6III	
+6185				Eri	G5	
+6186				Tau	K0	
+6187				Dor	F0IV	
+6188				Tau	B6V	
+6189				Cam	M0III	
+6190				Pic	K3III	
+6191				Col	K3III	
+6192				Mon	M1III	
+6193				Pup	B3Vne	V339
+6194				Aur	K1III	
+6195				Gem	A0Vn	
+6196				Pyx	F2IV/V	
+6197				Cnc	G8III	
+6198				Hya	F5IV/V	
+6199				Vel	K1III	
+6200				Vel	A7III	
+6201			9	LMi	K4III:	
+6202				Car	B4IV	V655
+6203			48	LMi	A8V	WW
+6204		Eta		Oct	A1V	
+6205				Vir	G9III:	
+6206				Cen	K0III	
+6207				Hya	A0V	
+6208				Vir	F8V+...	
+6209				Cen	B9V	
+6210				Boo	A2IV	
+6211				Boo	K4III	
+6212				Boo	K2III:	
+6213				Lup	G8III/IV	
+6214				Lib	B9IV	
+6215				Aps	K2II	
+6216				Dra	M1III	
+6217			61	Her	M4III	
+6218				Her	B9.5V	
+6219				Oph	G6III/IV	
+6220				Oph	K1III-IV	
+6221				Sco	F8V	
+6222				Sgr	M3III	V4028
+6223				Sgr	B8III/IV	
+6224				Her	F8V	
+6225				Her	B8Vnn	V822
+6226				Aql	A1Vn	
+6227				Vul	F7V	
+6228				Pav	K0III	
+6229				Cyg	F4V	
+6230				Dra	A4m	
+6231				Cyg	A9II	
+6232				Cap	A5II/III	
+6233				Cyg	A7III	CP
+6234			3	Peg	A2V	
+6235				Cap	F0V	
+6236				Lac	A3V	
+6237				PsA	A3V	
+6238				Lac	A9IIIp	
+6239			70	Aqr	A9III-IV	FM
+6240				Cep	F5	
+6241			60	Peg	G8III-IV	
+6242				And	K5III	
+6243				Cet	A2IV/V	
+6244				Cas	K3III	
+6245				Psc	F7IV-V	
+6246				Cep	K2III:	
+6247				And	K1III:	OP
+6248				Psc	F2III	
+6249				Scl	F3/F5IV/V	
+6250				Cet	K0	
+6251				Ari	A5m	
+6252				Eri	G0IV-V	
+6253				Eri	G2V	
+6254				For	F5V	
+6255				Cam	F6V:	
+6256				Tau	K0	
+6257				Aur	F2IIp...	
+6258				Tau	K0III	
+6259				Aur	F6III	
+6260				Lep	K0III	
+6261				Mon	B3IVe+...	
+6262			39	Gem	F8Vbwvar	
+6263				Mon	K0	
+6264				CMa	B8/B9V	
+6265				Pup	G8III	
+6266				Car	K0III	
+6267			32	Lyn	F5Vbwvar	
+6268				Car	B7III	
+6269				UMa	B8V	
+6270				Pyx	K1IIICN...	
+6271				Dra	A5Vs	
+6272				Vel	B2.5V	
+6273				Car	K1II	
+6274			14	Sex	K1III	
+6275				Vel	M4/M5III	GY
+6276				Sex	K5III+...	
+6277				UMa	G8	
+6278				Hya	B9.5V	LV
+6279				Cru	B1.5Ia	DL
+6280				Mus	B9V	
+6281				UMa	F9V	
+6282				Crv	F0V	TU
+6283				Com	F6Vs	
+6284				Com	K4III	
+6285				Dra	B9.5V	
+6286				Cen	F3/F5II	
+6287				Cir	K0III	
+6288				Cen	A5III/IV	V992
+6289				Lib	F5V	
+6290				Aps	B9V	
+6291				Lib	A3V	
+6292				Lib	G8III	
+6293			63	Her	A8V	V620
+6294				Sco	B9/B9.5V	
+6295				Ser	F7V	
+6296				Ser	K5	
+6297				Aql	B9III	
+6298				Lyr	B3V	
+6299				Lyr	A3V	
+6300			69	Dra	M3III	
+6301				Sgr	K2III	
+6302				Del	M1III	
+6303				Cyg	K0IIIvar	
+6304				Del	G8III	
+6305				Cyg	K0III	
+6306				Cap	K3III	
+6307				Del	K0	
+6308				Mic	K1III	
+6309				Vul	A2V	
+6310				Ind	F7III	
+6311				Cyg	B9p HgMn	V1619
+6312			33	Peg	F7V	
+6313			78	Aqr	K3III	
+6314				Aqr	K0	
+6315				Oph	G8 IV-V	
+6316				Gem	K2III	
+6317				And	F8IV	
+6318				Cet	M0III	
+6319			44	Cet	F0V	AV
+6320				And	A4V	
+6321			27	Ari	G5III-IV	
+6322				Cet	G9III	
+6323				For	A1V	
+6324				Per	B7V	
+6325				Eri	B8V	
+6326				Eri	K0/K1III+..	
+6327				Tau	A5Vn	
+6328				Cam	K0	
+6329				Ori	K2IIIvar	CK
+6330				Aur	K1V	V538
+6331				Ori	K0	
+6332				Lep	F2IV	AC
+6333				Aur	K2III...	
+6334				Aur	K0	
+6335				Pup	B2II	
+6336				Pup	B5V	
+6337				Cnc	B9V	
+6338				Cnc	A0V	
+6339				Pup	G8III	
+6340				Cnc	F5III	
+6341				UMa	G8III	
+6342				Vel	B9V	
+6343				Lyn	K5	
+6344				Vel	B7III	
+6345				Hya	A9III/IV	
+6346				Crt	A0V	
+6347				Crt	G8IV	
+6348				Cam	M2III	FR
+6349				Mus	A0V	
+6350				Com	A0V	
+6351				Cru	K2III	
+6352			7	CVn	F7V	
+6353				Vir	A2/A3V	
+6354				CVn	G5II:	
+6355				Hya	K3III	
+6356				Cir	F4V	
+6357				Cir	K3III	
+6358				Cen	A8/A9III/IV	
+6359				Lup	A1V	
+6360				Lup	K5/M0III	
+6361				Ser	F5II-III	
+6362				Lup	K4III	
+6363				Lup	A0V	
+6364				Dra	G8III	
+6365				Sco	A4V	
+6366				Aps	K1IVCN...	
+6367				Tel	K2III	
+6368				Her	G2Vv comp	
+6369				Lyr	F0V	
+6370				CrA	A0V	
+6371				Pav	B5V	
+6372				Pav	A3V	
+6373				Del	A1m	
+6374			44	Cyg	F5Iab	
+6375				Aql	B8IIIp	
+6376				Cyg	K0III	
+6377			11	Aqr	G1V	
+6378				Peg	A1Vn	
+6379				Cep	K0	
+6380				Aqr	K1/K2III	
+6381			53	Aqr	G3 V	
+6382		Eta		Car	pec	
+6383				Cas	G7II-III	
+6384				And	A1V	
+6385				Cas	B9.5V	
+6386				Psc	K1IIIvar	
+6387				Cet	G8/K0III	
+6388				Hor	K4III	
+6389				Per	K5III	
+6390				Eri	G5	
+6391				Per	A5V	
+6392				Per	B9V	V545
+6393				Eri	K0III	
+6394				Eri	K3V	
+6395				Lep	A9II/III	
+6396				Aur	K0	
+6397				Ori	B1.5V	
+6398				Lep	B4/B5III	
+6399				Col	B5III	
+6400				Cam	G9III	
+6401				Ori	M0III	
+6402				Mon	B9V	
+6403			16	Gem	A2Vs	
+6404				CMa	B2/B3V	
+6405				CMi	G0IV	
+6406				Cnc	A1V	
+6407				Pup	G6:III+...	
+6408				Hya	K5III	
+6409				Lyn	F7Vn	
+6410				Car	F5IV	
+6411				Car	A5V	
+6412				UMa	K0	
+6413				Cen	K4III	
+6414				Vir	G9III	
+6415				UMa	G8III	
+6416				Cru	K3/K4II	
+6417				Cru	G4IV	
+6418				Mus	B1Ia	
+6419			27	Vir	A7Vn	GG
+6420				CVn	K3III	
+6421				Vir	K0III	
+6422				Boo	F5V	
+6423			2	Lib	G7III	
+6424				Boo	K0III	
+6425				UMi	A2Vs	
+6426		Tau-2	12	Ser	B9V	
+6427				Ser	G8II	
+6428				TrA	K3III	
+6429				Sco	K2/K3III	
+6430				Ara	F5Iab	
+6431				Ara	B7/B8V	
+6432				Dra	K2III	
+6433				Her	F5II	
+6434				Her	A0Ib	
+6435				Oph	B9.5V	
+6436				Her	M6Sv	OP
+6437				Sgr	K0III	
+6438			97	Her	B3Vn	
+6439				Sgr	B1/B2Ib	
+6440				Her	K0	
+6441				CrA	F5V	
+6442			26	Sgr	A3m...	
+6443				Pav	K3III	
+6444				Lyr	K1II-III	
+6445				Aql	F5IV	
+6446				Vul	F3V	
+6447				Dra	C5II	UX
+6448				Cyg	A6V	
+6449				Cyg	F2V	
+6450				Sgr	K3/K4V	V4200
+6451				Cyg	A1V	
+6452				Del	M6III	EU
+6453				Pav	K1III	
+6454				Peg	A4V	
+6455				Aqr	A2V	
+6456				Ind	A0/A1IV	
+6457				Tuc	F0Vn	
+6458			3	Psc	G4III	
+6459				Phe	B9V	
+6460			26	Psc	B9V	
+6461				Tuc	Am	
+6462			78	Psc	F5IV	
+6463				Tuc	A0V	
+6464			101	Psc	B9.5III	
+6465				Tri	F8V	
+6466				Hor	F5V	
+6467				Per	G5Iab:	
+6468				Tau	K1III	
+6469			113	Tau	B2Vn	
+6470				Ori	B2V	
+6471				Aur	M2SIab	NO
+6472				Tau	B2.5Ve	V731
+6473				Aur	F4V	
+6474				Aur	B9sp...	
+6475				Mon	O9.5II	V689
+6476				CMa	A0V	
+6477				Pup	F5V	
+6478				Pup	A0V	
+6479				Mon	O6	
+6480				CMa	F3V	
+6481				Mon	F5	
+6482				Gem	B9IV	
+6483				Gem	K0	
+6484				Pup	B8/B9II	
+6485				Lyn	A3p	DD
+6486				Lyn	K0IV	
+6487				Hya	A2/A3III	
+6488				Vel	B8/B9III	
+6489				LMi	F4V	
+6490				Sex	A2Vn	
+6491				Hya	A9m...	
+6492				Leo	K2III:	
+6493				Cen	A0Ib	
+6494				Hya	B7V	
+6495				Mus	G3Ib	
+6496				Cen	G6III+...	
+6497				Com	A9.5III	
+6498				Vir	F2III	FT
+6499			11	Boo	A7III	
+6500				Hya	K0III	
+6501				Boo	K3III:	
+6502				Lup	B9V	
+6503				Lup	A3III	
+6504				TrA	K3III	
+6505				Cyg	A1V	
+6506				Cyg	K0III	
+6507				Cyg	K5	
+6508				Del	K0	
+6509				Del	G9III	
+6510				Dra	K4III:	
+6511				Aqr	B7IIIn	
+6512				Ind	B5IV	
+6513				Cep	B2.5IV	
+6514				Cyg	K2	
+6515				Cap	A0m...	
+6516				Gru	G5V	
+6517				Aqr	G1IV-V	
+6518				Lac	G4Ib	
+6519			81	Aqr	K5III	
+6520				Scl	F3/F5V	
+6521				Aqr	A5V	
+6522				Cas	B3Ia	V639
+6523				Peg	K0III	
+6524				And	G0III	
+6525				Cet	M1III	
+6526				Cep	K0	
+6527				Psc	G1V...	
+6528				Cet	F7V	
+6529				Ari	K4III	
+6530			5	Tri	A1m	
+6531				Hor	F6V	
+6532				Cet	K0	
+6533			54	Ari	M0III	
+6534				Tau	B8Vn	
+6535				Tau	B9IVn	
+6536				Cae	K3/K4III	
+6537				Ori	G8III	
+6538				Ori	B9.5Vn	
+6539				Ori	B2.5V	
+6540				Ori	B2.5V	
+6541				Ori	K1III...	
+6542				Cam	K0	
+6543			9	Gem	B3Ia	
+6544				Ori	K0	
+6545				Mon	B8Vn	
+6546				Col	K3III	
+6547				Gem	G5	
+6548				Aur	A8Vn	
+6549				Pup	K0/K1III	
+6550				CMa	A2Ib/II	
+6551				Mon	K0	
+6552				Pyx	G8III	
+6553				UMa	K2III	EZ
+6554			4	Sex	F6V...	
+6555				Hya	A5m	
+6556				Vel	K0IV	
+6557				Hya	K3/K4III:	
+6558				Car	M4III	V532
+6559				Cen	A1V	
+6560				Crt	F7V	
+6561				Crt	F7V	
+6562				Vir	K5	
+6563				Cen	K0III	
+6564				Cen	K2/K3III	
+6565				CVn	K0III	
+6566				Cen	M3/M4III	V789
+6567				Vir	F4V	
+6568				Dra	F2V	DL
+6569				Lib	K0	
+6570				Oph	B9V	
+6571				Aps	A0V	
+6572				Oph	F5Vn	V2388
+6573				Her	B9V	
+6574				Tel	B8/B9II	
+6575				Aql	A1V	
+6576				Dra	K5III:	
+6577				Tel	Am	QQ
+6578				Tel	K0III	
+6579			9	Sge	O8e	QZ
+6580				Dra	A2II-III	
+6581				Sge	K0	
+6582				Vul	B1Ib	
+6583				Vul	G9III	
+6584				Sgr	K1IV	
+6585				Del	G8III	LU
+6586				Aqr	M3	IQ
+6587				Aqr	F5V	
+6588				Aqr	F5IV	
+6589				Aqr	K2V	
+6590				Cas	K2II	
+6591				Scl	M1/M2III	
+6592			100	Aqr	F0V	
+6593				And	F1V	
+6594				Cas	G8III	
+6595				And	B9IIIp Mn	
+6596				Cet	F6/F7V	
+6597				Peg	K4IIIb	
+6598				Peg	A1p	
+6599			42	Psc	K3III	
+6600				Tuc	M2III	CC
+6601				Phe	M3III	AW
+6602				Cas	A2V	
+6603				And	K2	
+6604				Cas	G8III	
+6605			10	Per	B2Ia	V554
+6606				Per	A5Ia	V480
+6607				Eri	K2III	
+6608				For	A1V	
+6609				Per	A1m	V423
+6610				Eri	A2V	
+6611				Cas	G9III-IV	
+6612				Cam	F5V	
+6613				Tau	K0	
+6614				Per	A1sp...	
+6615				Per	B8V	
+6616				Eri	A2/A3V	
+6617				Ori	F2	
+6618				Ori	G5	
+6619				Col	F3V	
+6620				Mon	A3V	
+6621				Gem	K0III	
+6622			25	Lyn	K2III:	
+6623				Car	B2.5Vn	V375
+6624				Mon	B9V	
+6625			12	Cnc	F3V	
+6626				Vel	K3III	
+6627			53	Cnc	M3III	BO
+6628			61	Cnc	F6V	
+6629				Vel	K1IIICN...	
+6630				Vel	B8V	
+6631				Hya	G6IV	
+6632				Hya	K0	
+6633				Dra	K2III	
+6634				Hya	A0V	
+6635				Ant	A9IV	
+6636				Car	K2/K3III	
+6637			33	Sex	K1IV	
+6638				Car	A5IV/V	
+6639				UMa	Am	
+6640				Cen	G5IV-V	
+6641			11	CVn	A6m	
+6642			41	Vir	A7III	
+6643				CVn	A7IV	
+6644			15	CVn	B7III	
+6645				Cam	K0Ib	
+6646				Boo	G9III	
+6647				Boo	F8V	
+6648				Vir	G1V	
+6649				Cir	A0p	
+6650				TrA	B9.5V	
+6651	Marsic B	Kap	7	Her	K1III	
+6652				Her	K5	
+6653				Oph	K0III	
+6654				Oph	A7III	
+6655				Oph	F0V	V2542
+6656				Her	K2	
+6657				Her	G5III+...	
+6658				Oph	F4IV...	
+6659				Dra	K5	
+6660				Lyr	B9V	
+6661				Sgr	K3III	
+6662				Aql	K2III	
+6663	Gumala			Sgr	F8V	V5652
+6664		Tau		Pav	A6IV/V	
+6665				Lyr	A0III	
+6666				Sgr	B5III	V4199
+6667				Aql	K2	
+6668				Cyg	K0III	
+6669				Cyg	G5V	
+6670		Psi	48	Aql	B9III-IV	
+6671				Aql	A1m	
+6672				Aql	A0	
+6673				Mic	G6III	
+6674				Mic	K0III	
+6675			27	Cap	F2IV/V	
+6676				Peg	F0IV	
+6677				Cyg	K5	
+6678				Cep	B3V	
+6679				And	A5Vn	
+6680				And	G8II	
+6681				Phe	K0III	
+6682				And	G8II	
+6683				Cet	K1III	
+6684				Phe	K1II	
+6685				Tri	K1III	
+6686				Cet	F3V:	
+6687				Cas	A3V	RZ
+6688				Hyi	B8V	
+6689				Per	G0	
+6690				Pic	M2III	
+6691				Men	A0V	
+6692			108	Tau	A2V	
+6693		The		Pic	A0V	
+6694				Col	A2III/IV	
+6695				Cam	A8Vn	
+6696				Pup	B8II	
+6697				Pic	B6V	
+6698				Mon	K1Iabv SB	T
+6699				Col	M2/M3III	SX
+6700			20	Gem	F6V...	
+6701				Cam	F2	
+6702				CMa	F2V	V350
+6703				Gem	F2Ib-II	
+6704				Car	K2III	
+6705				CMa	B2III	
+6706				Pup	K4III	
+6707				Lyn	K3III:	
+6708				Lyn	K5	
+6709				Cnc	K0III	
+6710				Car	K2III	
+6711				Vel	B3IV	IY
+6712				Hya	K2/K3III	
+6713				Leo	K7III	
+6714			13	Leo	K2III:	
+6715				Car	F6V	
+6716				Car	A0IV	
+6717				Car	B5V	
+6718				Mus	B9.5/A0V	
+6719				Cen	K1III	
+6720				Cen	F3IV-V	
+6721			8	Com	A8m	
+6722				Crv	F0IV/V	
+6723				Mus	B8V	FH
+6724				Cen	A0V	
+6725				Cen	G8Ib/II	
+6726			54	Vir	A0V	LM
+6727				Vir	A3V	
+6728				Dra	F0III	ER
+6729				Ser	G0V	
+6730				Lib	A3/5V +A9/F2	
+6731				Lup	B8/B9V	
+6732				Ser	B8III	
+6733				Oph	A1V	
+6734				Ara	B2IVne	V828
+6735				Oph	B8/B9II	
+6736				Ara	B5II/III	
+6737				Sco	G2Ib	
+6738				Ara	B4III	
+6739				Her	A2V	
+6740				Oph	G8III	
+6741				Dra	G5III	
+6742			55	Dra	A0V	
+6743				Cyg	B9.5III	
+6744				Tel	F8V	
+6745				Tel	G2IV-V	
+6746				Cyg	B8np	
+6747			20	Cap	Ap Si	AO
+6748				Ind	K5/M0III	
+6749				Lac	B2V SB	V365
+6750				Peg	K0	
+6751				Cep	A0V	
+6752			9	Psc	G7III	
+6753				Aqr	K3IIIvar	
+6754			74	Peg	A1V	
+6755				Cas	A4V	
+6756				Scl	K3III	
+6757				Cet	A3IV	
+6758				Cas	A5m	
+6759				Cep	F5Vs	
+6760				And	F7IVsvar	
+6761				Phe	F4V	
+6762			109	Psc	G5IV	
+6763				Psc	M4	WZ
+6764				Per	G8III	
+6765				Eri	A3V	
+6766				Eri	F3/F5V	
+6767				Aur	A3IV	
+6768				Tau	K0	
+6769				Lep	G8/K0III	
+6770				Ori	B9IIIsp...	V1155
+6771				CMa	K2/K3III	
+6772				Pup	K2III	
+6773				Pup	B8IV (p Si)	V376
+6774				Mon	K2	
+6775				Pup	B+...	
+6776				Vel	K2III	
+6777				Vel	B5V	
+6778				Hya	F0Vn	
+6779				Car	K1III	
+6780				UMa	A9Vn	
+6781				Hya	A4V	
+6782				Ant	K1III	
+6783				Leo	A5V	
+6784			36	Sex	K4III	
+6785				Cen	A1V	
+6786			88	Leo	G0V	
+6787				Cam	F6V	
+6788				UMi	F2V	UY
+6789				Vir	F7V	
+6790				Cen	B3IV	
+6791				Boo	G8V	
+6792				UMi	K3III	
+6793				Boo	M1III	
+6794			10	Lib	K0II/III	
+6795				Lup	K5III	
+6796				Cir	K4Ib	
+6797				TrA	B3V	
+6798				Ser	A3m	
+6799				Dra	K2III	
+6800				Oph	B7/8III	
+6801			57	Her	G5III:	
+6802				Her	B9p CrEu	V451
+6803				Ara	F2III	
+6804			6	Sgr	K2III	
+6805				Her	A2Vn	
+6806				Sct	G8II-III	
+6807				Oct	B8V	
+6808				Sct	A7Vn	
+6809				CrA	B9V	
+6810				Cyg	G8III	
+6811			2	Sge	A2III-IV	
+6812				Sgr	K0III	
+6813				Vul	B7V + G1:III	PS
+6814				Tel	K1III	
+6815				Sgr	K1III	
+6816			65	Dra	G7III:	
+6817				Pav	K0III	
+6818				Tel	M0/M1III	
+6819				Del	K2IV	
+6820				Aqr	K0III	
+6821				Peg	A7Vn	
+6822				Cyg	K1Ibvar	
+6823				Peg	B2V	
+6824				Peg	M8III	HO
+6825			45	Peg	G6III:	
+6826				Aqr	A2V	
+6827				Phe	G3IV	
+6828				And	G5III	
+6829				Phe	G8III	
+6830				Cas	M2.5IIIa	
+6831				Scl	G8IIICN...	
+6832			76	Psc	K0	
+6833				And	G8IV	
+6834				Per	A3V	
+6835				And	K0	
+6836				For	K0III	
+6837				Per	A9V	
+6838				Cet	G9III	
+6839				Dor	G4V+...	
+6840				Cam	A0III	
+6841			84	Tau	M3III	V1146
+6842				Eri	Ap...	
+6843				Men	F8V	
+6844				Dor	B9.5V	AZ
+6845				Aur	M3III	V440
+6846				Ori	A2III	
+6847				Cam	K5	
+6848				Pup	A0V	
+6849				Aur	A5m	
+6850				Dor	F0III	
+6851				Gem	A1V	
+6852				Pup	A+...	
+6853				Lyn	K0	
+6854				Mon	A0V	
+6855				CMa	F3/F5V	
+6856				CMi	A1V	
+6857				Pup	M5/M6III	PX
+6858				Car	B4V	
+6859				Pup	G8II	
+6860				Cnc	G8III	
+6861				Pup	M2III	V436
+6862				Cam	A2Vn	
+6863				Vel	M0III	
+6864				Cnc	C6II	X
+6865				Vel	B5V	
+6866				Ant	G1V	
+6867				Ant	A0V	
+6868				Cen	G6IV	
+6869				Cen	A3Iae	V809
+6870				UMa	K5	
+6871				Crv	K2III	
+6872			22	Com	A4V	
+6873				UMa	A4p SrCrEu	CQ
+6874				CVn	K2III	
+6875				Vir	K0	
+6876				Boo	K2III:	
+6877				Hya	B8/B9V	
+6878				Lib	K2	
+6879				Lib	A5V	
+6880			40	Ser	A7Vn	FP
+6881				Sco	B1Ia	V900
+6882			29	Oph	K1III	
+6883				Sco	A2V	
+6884				Oph	M0/M1III	
+6885				Oph	G5IV	
+6886				Ara	M3III	V626
+6887				Oph	B9III	
+6888				Sco	A0IV/V	
+6889				Her	G5IV	
+6890				Sct	K0	
+6891				Sgr	A3/A4V	
+6892				Dra	K2	
+6893				Lyr	B9p Si	
+6894				Sgr	G8/K0III	
+6895				Vul	M4III	V387
+6896				Sgr	B8V	V4198
+6897				Sgr	B8/B9V	
+6898				Cyg	K2III	
+6899				Cyg	A1V	
+6900				Tel	M1III	
+6901				Mic	M3II	AV
+6902				Aqr	K2	
+6903				Pav	C5II	Y
+6904				PsA	G8IV	
+6905				Gru	K1IIICN...	
+6906				Peg	K3III:	
+6907				Aqr	K0III	
+6908				Aqr	A1Vnn	
+6909		Sig-1		Gru	A3Vn	
+6910				Lac	K5	
+6911				Aqr	M0	LP
+6912				PsA	K1III	
+6913				Psc	K1III	
+6914			65	Peg	B9.5V	
+6915			1	Cet	K1IIICN...	
+6916				And	K0	
+6917				Cet	K0	
+6918				Per	F7Ib	V440
+6919				And	B9.5V	
+6920				For	A2/A3V:+...	
+6921				For	B9IV/V	
+6922				Tau	A0Vs	
+6923				Per	A0Vn	
+6924				Men	K2III	
+6925				Cam	B9p	KZ
+6926				Ret	K1III	
+6927				Cam	G8II	
+6928				Men	K5/M0III	
+6929				Tau	K0	
+6930				Col	K1III	
+6931				Aur	K1III	
+6932				CMa	K3III	
+6933	Citalá			Mon	G0III-IV	
+6934				Mon	K2	
+6935				Car	A1III/IV	
+6936	Meleph	Eps	41	Cnc	Am	
+6937				Vel	B8V	
+6938				UMa	K0	
+6939				Cha	K2III	
+6940				Hya	F5V	
+6941			35	LMi	F3V	
+6942				Vel	A4IV	
+6943				Car	M1II	
+6944				Car	A6III	
+6945				UMa	A4m	
+6946				UMa	K2III	
+6947				UMa	G0V	
+6948				Dra	K0III +K0III	DK
+6949				Mus	G8/K0IV	
+6950			20	Vir	G8III	
+6951				Com	G7V	LW
+6952				Com	A7V	
+6953				Cen	M3/M4III	V765
+6954				Boo	K0	
+6955				Lup	M6III	GM
+6956				Cir	G3IV	
+6957			7	Ser	A0V	
+6958				Ser	K0	
+6959				Lup	F3/F5V	
+6960				Sco	K0III	
+6961				Her	K3III:	
+6962				Sco	K5III	
+6963				Dra	F0V	
+6964				Oph	B7IV/V	
+6965				Oph	A1m...	
+6966				Ser	A8V	
+6967				Oph	B5V	
+6968			30	Sgr	F2IV	
+6969				CrA	A5IV/V	
+6970				Tel	B9V	
+6971				Lyr	G8V	
+6972		Mu		Tel	F5V	
+6973				Cyg	G0V	
+6974				Cap	G5II-III	
+6975				Cap	K2III	
+6976				Cyg	K0V:	
+6977				Vul	B6IV	
+6978				Cep	K0III	
+6979				Aqr	A0V	
+6980				Lac	B3V	
+6981				Tuc	F3V	
+6982				And	K1III	
+6983			25	Psc	A1V	
+6984				Psc	G8III	
+6985				For	K2III	
+6986				Phe	K0III	
+6987				Per	G5	
+6988				Ari	F5III	
+6989				Eri	K0	
+6990				Per	F4Vwvar	
+6991				Eri	K5	
+6992				Tau	B9p Si	V766
+6993				Ori	F5	
+6994				Cae	F8V	
+6995				Aur	K1III...	
+6996				Lep	F7V:	AF
+6997				Aur	K0	
+6998				Ori	K0	
+6999				Mon	A4.5V	
+7000				Pic	M1III	
+7001				Col	B9V	
+7002				Ori	C5II	BL
+7003				CMa	K0III:...	HR
+7004				Pup	A8:+...	
+7005				Mon	K0	
+7006				Mon	K0III	
+7007				CMa	A9II	
+7008				Cam	A0III	
+7009				Car	K0III+...	
+7010				CMi	M5	BC
+7011				Car	B8III	
+7012				Cnc	K1III	
+7013		Phi-2	23	Cnc	A3V+...	
+7014				Vel	B4V	
+7015				Cnc	M4IIIvar	FZ
+7016				Cam	F2III	
+7017				Hya	F6V	
+7018				Car	K1/K2II/III	
+7019				UMa	G2III	
+7020				Car	B1Ib	
+7021				Hya	B8V	
+7022				Leo	A5V	
+7023				Cen	F3V	
+7024				UMa	K2IIICN-1	EE
+7025				Cen	A1V	
+7026				Cru	B9Vn	
+7027				Mus	B8Ia-Iab	
+7028				Crv	G5II	
+7029				CVn	G6III	
+7030				Vir	F3IV	
+7031				Cen	K0/K1II	
+7032				Lup	K1III	
+7033				Cen	G0/G1V	
+7034				Lup	Am	
+7035				CrB	K2	
+7036				Lib	K0III	
+7037				Her	K0	
+7038				CrB	K2III	
+7039				Her	K2III	
+7040				Nor	A7V	
+7041				Her	F5III-IV	
+7042				Ara	A9V	V872
+7043				Sco	O9Ia	
+7044				Ara	B3Vnpe	V846
+7045				Dra	B9V	
+7046				Sco	K1IIICN...	
+7047				Sco	B5III	
+7048				Her	K0III	
+7049				Oph	B1.5V	
+7050				Sgr	B7/B8II/III	
+7051				Lyr	G2V	
+7052				CrA	B0.5Ia	
+7053				Dra	K1III:	
+7054				Sgr	B7III	
+7055				Sct	F7V	
+7056				Her	F6V	
+7057				Tel	B4III	
+7058				Pav	G6II/III	
+7059				Sgr	B9.5V	
+7060				Lyr	B9V	
+7061				Lyr	B3Ve	
+7062				Dra	K4III	
+7063				Cyg	B0.5IIIn	V819
+7064				Sgr	K4III	
+7065			3	Cap	B9IV	
+7066				Sgr	M4III	V4434
+7067				Mic	K1III	
+7068				Cyg	A3V	
+7069				Ind	A5m...	
+7070				Peg	A8IV	
+7071				Cep	K0	
+7072				Peg	K5	
+7073				PsA	K0/K1III	
+7074				PsA	K1III	
+7075			76	Peg	K0	
+7076				Cet	dF3	
+7077				Cep	M4	V398
+7078				Cas	K0	
+7079				Cas	G5III...	
+7080				Psc	K0	
+7081				Per	G8III	
+7082				Eri	A7IV	
+7083				Cam	B9IVp	
+7084				Cam	A5m	
+7085				Tau	A0V	
+7086				Cam	K0III-IV	
+7087				Per	G5	
+7088			48	Tau	F5Vvar	V1099
+7089				Tau	K0	
+7090				Ori	A8IV	
+7091				Ori	K4III	V1197
+7092				CMa	G8III	
+7093				CMa	M4III	KM
+7094				CMa	A0/A1V	
+7095				Mon	A2p SrCrEu	V592
+7096				Aur	K0III-IV	
+7097				Mon	A2V+...	
+7098				Gem	K1	
+7099				Pup	K2/K3III	
+7100				Pup	K3III	
+7101				Pup	K3Iab/b	QY
+7102				Pup	M3III	
+7103				Mon	A0Vn	
+7104				Hya	F3IIIp	HQ
+7105				Vel	B5V	
+7106				UMa	K0	
+7107				Cam	A2m	
+7108				Vel	A0V	
+7109				Vel	M5III	GK
+7110				Leo	G9III:	
+7111			37	Hya	A0Vn	
+7112				UMa	A5IV	
+7113				Cam	K0	
+7114				Ant	K2/K3III	
+7115				Sex	F1IV	
+7116				Leo	K5III	
+7117				Cen	K2II	
+7118				Vir	F0V	IQ
+7119				Dra	G8III	
+7120				Mus	F7Ib	R
+7121				Vir	A0spe...	EP
+7122				Cen	A0IV	
+7123				Hya	K0III	
+7124				Com	K1III	
+7125				Cen	A0III/IV	
+7126				UMa	F7.7V	
+7127				CVn	F4IV-V	
+7128				Cen	F9V	
+7129				Ser	A2V	
+7130				Dra	A0V	
+7131				Nor	F1IV	
+7132				Lup	K0III	
+7133				Dra	G9III	
+7134		Lam		UMi	M1III	Lam
+7135				Oph	G9V	
+7136				Sgr	B3Vn	V3894
+7137				Dra	K0III	
+7138				Sgr	A7V	
+7139		Kap-2		CrA	B8	
+7140				Her	G8IV	
+7141				Sgr	K0III	
+7142				Sgr	K0III	
+7143				Aql	G9III	
+7144				Aql	K0	
+7145				Vul	A0V	
+7146				Aql	B4III	
+7147				Aql	K2	
+7148				Sgr	A2/A3V	
+7149				Cap	A1/A2III	
+7150				Peg	M1	OY
+7151				Cep	A0	
+7152				PsA	G8III	
+7153				Aqr	G9III	
+7154				And	K2	
+7155				Cet	G8III/IV	
+7156				Psc	G9III:	
+7157				Phe	G4IV...	
+7158				Psc	F7V	
+7159				Tri	G8III-IV SB	
+7160				And	K5III	
+7161				Phe	G8III	
+7162				Ari	A2V	
+7163				For	A0V	
+7164				Per	K5III	
+7165				Per	K1III:	
+7166				Tau	G0IV...	V774
+7167				Cam	F0	
+7168		Gam-2		Cae	F2IV/V	X
+7169				Dor	G5IV	
+7170				Pic	K0/K1III	
+7171				Aur	K0III+...	
+7172				Cam	K1III-IV	
+7173				CMa	K5	
+7174				Gem	G9:III:	
+7175				CMa	K0/K1III	
+7176				Col	F2/F3V	
+7177				CMa	K0III	
+7178				CMa	B2III/IV	
+7179			60	Aur	F5V:	
+7180				Pup	C3II	NP
+7181				CMa	B3V	
+7182				CMa	B2III	
+7183				Pup	B5V	
+7184				CMa	B2/B3III	
+7185				Pup	K0III	
+7186		Ome-2	4	Cnc	A1V	
+7187				Car	B6V	
+7188			21	Pup	A1V	
+7189				Lyn	G5V	
+7190				Pyx	M1III	
+7191				Hya	A0V	
+7192				Car	G8II	
+7193			7	Leo	A1V	
+7194				Ant	A4V	BF
+7195			35	UMa	K2III:	
+7196				Car	B0Ib:	QZ
+7197				Hya	F5V	
+7198				Cen	O9.5Ib	
+7199				Cha	K0III	
+7200				Vir	G8III:	
+7201				Com	F3V + F3V	
+7202				Oct	K0III	
+7203			32	Com	M0III	
+7204				Vir	K0	
+7205				Cen	F0II	
+7206				Cen	B8III	
+7207				Cha	B8IV	DY
+7208				Vir	K2/K3III	
+7209				Boo	F5	
+7210				Boo	F5V	
+7211				Lup	K2III	
+7212				Dra	K5	
+7213				Lib	K1III	
+7214				Ser	K0III	
+7215				Lib	F6V	
+7216				Sco	G5V	
+7217				Sco	B8IV/V	
+7218				Sco	K1III	
+7219				Nor	A2/A3V	
+7220				Oph	F1III-IV	
+7221				Dra	K1.5IIIb	VW
+7222				Ara	G6/G8III	
+7223				Her	G2V	
+7224				Ser	G8IIp	
+7225				Her	A2V	
+7226				Pav	B9V	
+7227				Sct	B9.5V	
+7228				Sgr	M4III	V3879
+7229				Dra	G8III	
+7230				Lyr	M0III	
+7231				Cyg	K1III	
+7232				Aql	K0	
+7233				Dra	G8III	
+7234				Dra	M3IIIa	
+7235				Cyg	K4II:	
+7236				Del	K5IIIvar	
+7237			48	Cyg	B8IIIn	
+7238			14	Del	A1Vs	
+7239				Cap	K0III	
+7240				Cyg	F0IVn	
+7241				Pav	B8V	
+7242				Gru	K1IIICN...	
+7243				Cep	K5	
+7244				Aqr	F6V	
+7245				And	A0V	
+7246				Peg	B8III	
+7247				Phe	A7V	
+7248			31	Psc	A6V	
+7249				Phe	K2III	
+7250				Psc	M2S SB	DT
+7251			35	Cas	A2Vnn	
+7252		Tau-1		Hyi	G6/G8III	
+7253				Cas	B7II	
+7254				And	K2IV	
+7255				For	K0III	
+7256				And	F6V	
+7257				For	G8V	
+7258				Per	B5V	
+7259				Eri	A1V	
+7260				Cam	K0	
+7261				Tau	G5II-III+..	
+7262				Ori	A2V	
+7263				Tau	F0	
+7264				Lep	M1III	
+7265				Ori	M0V	
+7266				Ori	B1.5Vn	
+7267				Ori	B4IVn	
+7268				Ori	B2IV-V	
+7269			43	Aur	K2III	
+7270				Mon	G9III	
+7271				CMa	M6III	KX
+7272				Aur	K0	
+7273				Vol	B9	
+7274				Pup	Ap Si	OX
+7275				Vol	A3III	
+7276				Pyx	G8III	
+7277				Cnc	F0IV	
+7278				Vol	K3III:	
+7279				Pyx	B3V	AI
+7280				Vel	K3III	
+7281				Car	F3/F5V	
+7282				Hya	A0V	
+7283				Car	A0V	V486
+7284				Ant	G8III	
+7285				Sex	G9V	
+7286			26	Sex	K0	
+7287				Car	B8V	
+7288				UMa	K2III	
+7289				UMa	F6IV	
+7290				UMi	F4V	
+7291				CVn	K2III	
+7292				Dra	G8III:	
+7293				Vir	A1V	
+7294				Cam	A5m	
+7295				Vir	K5	
+7296				Vir	G0V	
+7297				Boo	A2V	
+7298				Cen	K3III	
+7299			5	Lib	K2III	
+7300				Boo	K0III	
+7301				CrB	A2m	
+7302				Lib	B9.5V	
+7303				Lup	K4III	
+7304				Dra	A1V	
+7305				UMi	G9III	
+7306				Oph	F3V	
+7307				TrA	K2III	
+7308				Oph	K0/K1III/IV	
+7309				Oph	A4V	
+7310				Oph	K5V	V2215
+7311				Sco	B4Ia+...	V975
+7312				Dra	F9V	
+7313				Oph	K0	
+7314				Oph	A1V	
+7315				Sgr	A2V	
+7316				Dra	A1V	
+7317				Sgr	K1III	
+7318				Pav	K2III	
+7319				Vul	B9sp...	
+7320			53	Sgr	A0V	
+7321			46	Aql	B9III	
+7322				Cyg	B5IV	
+7323				Cyg	B4V	
+7324				Del	M1III	
+7325				Equ	F5III	
+7326				Ind	K0III-IV	
+7327				Aqr	F5IV	
+7328				Peg	A5m	GX
+7329			41	Peg	A2V	
+7330				Cep	B9.5IV	
+7331				Lac	B7III-IV	V377
+7332				Gru	K4III	
+7333				Aqr	A1/A2IV/V	
+7334				Psc	K2	
+7335				Cas	A0V	
+7336				Tuc	A6V	
+7337				And	K5	
+7338				Cas	A0Vnn	
+7339				And	F7V	
+7340				Psc	F2	
+7341			71	Cet	A0III	FR
+7342				Eri	G8/K0III	
+7343				Ret	Ap EuCr(Sr)	TT
+7344			62	Tau	B3V	
+7345				Eri	B7III	
+7346				Tau	B5III	
+7347				Ori	A2V	
+7348				Col	F0/F2IV	
+7349				Ori	A2V	V1649
+7350				Lep	F8/G0V	
+7351				Col	F3V	
+7352				Aur	G9III	
+7353				Mon	B7III	
+7354				CMa	B3V	IL
+7355				CMa	B2IV	
+7356				CMa	A0V	
+7357				Pup	F0Ib	
+7358				Lyn	M1	
+7359				Pup	K5III	
+7360				Pup	B2IV-V	
+7361				Cnc	K1III-IV	
+7362				Lyn	K0	
+7363				Mon	G0III	
+7364				Vel	B3III	
+7365				Vel	K3III	
+7366				UMa	K0	
+7367				Car	A3V	
+7368				Hya	A5V	
+7369				Hya	A9IVe...	
+7370				Sex	G9III	
+7371				UMa	K0III	
+7372				Ant	K0III	
+7373				LMi	K3III:	
+7374				Car	G6III	
+7375				Car	K5Ib-II	
+7376			41	UMa	M1III	
+7377				Car	A2IV	
+7378				Crt	K2III	
+7379				Crt	G8III	
+7380				Car	K2/K3III	
+7381				Crt	F1III-IV	
+7382				Cru	A9Ib-II	
+7383				Dra	F6IV	
+7384			68	UMa	K5III	
+7385				Hya	M4/M5Ib/II:	
+7386				Hya	A0V	
+7387				Cha	K2/K3IIICN.	
+7388				CVn	F6IV	
+7389				Mus	M1III	
+7390				Cha	B9.5/A0V	
+7391				CVn	A7m	
+7392				UMa	F0	
+7393				Cen	F6V	
+7394				Dra	K5	
+7395				Cen	B5IV	V883
+7396				Aps	B9III	
+7397				Lib	K0III	
+7398				Lup	G5V	
+7399				Ser	K0V	
+7400				Sco	A5IIIm...	
+7401				Oph	A9V	
+7402				Her	A2IV	
+7403				Oph	K0III	
+7404				Her	B9V	
+7405				Oph	B8V	
+7406				Her	A1V	
+7407				Her	F0IV-V	V831
+7408				Oph	A5m	
+7409				Sgr	M2/M3III	V4405
+7410				Aql	B5Vn	
+7411				CrA	B7II/III	
+7412				Aql	F6V	
+7413			7	Vul	B5Vn	
+7414				Dra	F0III	CN
+7415				Aql	B3IV	
+7416		Xi-1	1	Cap	K0III	
+7417				Pav	F2V	
+7418				Cep	B2III	V379
+7419				Cyg	K0	
+7420				Cyg	F3IV	
+7421				Aqr	G5	
+7422				Cep	G6III	
+7423				PsA	F0V	
+7424				Peg	G8III	
+7425				Oct	K0III	
+7426				Scl	K2III	
+7427				Scl	A2V+...	
+7428				And	A1Vn	
+7429				Cep	B9Vn	
+7430				And	K1III	
+7431			77	Psc	F4V...	
+7432				Cet	F5/F6V	
+7433				Per	K5III	
+7434				Cas	B8III	
+7435				For	K2/K3III	
+7436				Tri	K1III	
+7437				Hor	A0V	
+7438				Eri	B9V	
+7439				Ari	A3V	
+7440				Per	B8III	
+7441				Eri	G8/K0III+..	
+7442				Tau	A2V	
+7443				Tau	F5V	
+7444				Per	G5	V492
+7445		Zet		Cae	K0III	
+7446				Tau	B9IV	
+7447				Ori	A4V	
+7448				Col	B9.5V	
+7449				Tau	K2	
+7450				Dor	G8III	
+7451				Aur	A2II	
+7452				Pup	G0IV-V	
+7453				Gem	K2III	
+7454				Ori	G9III	
+7455				Mon	A0Vn	
+7456				CMa	B3V	V415
+7457				Aur	K1III	
+7458				Gem	A2V	
+7459				Pup	B8V	
+7460				CMi	F6V	
+7461				Pup	B2IV-V	
+7462				Pup	K5/M0III	
+7463			28	Lyn	A1V	
+7464		Ups-2	32	Cnc	G9III	
+7465				Hya	G9III	
+7466				Car	A0V	
+7467				Vel	G0Ia0:	
+7468				UMa	F5IV-V	
+7469				Car	K2II	
+7470				Car	WN7 + A(SB1)	V429
+7471				Car	B2IV	
+7472				Crt	K0III	
+7473				Hya	M2/M3III	
+7474				Cha	A8IIIm...	
+7475			80	Leo	F3IV	KV
+7476				UMa	B9p...	
+7477				Cru	K4III	
+7478			9	CVn	A7Vn	
+7479				Vir	K1III+...	
+7480				Hya	K2III	
+7481				Hya	K5III	
+7482				Boo	B9p SiSrCr	BX
+7483				Boo	F8V	
+7484				Lup	K3III	
+7485				Oph	F2IV	
+7486				Oph	K5	
+7487				UMi	K1III	
+7488				Sco	B9p Si	V911
+7489				Her	F5II	V644
+7490				Her	K0III	
+7491				Her	A...	
+7492				Oph	G8IV-V	
+7493				Her	M2III	
+7494				Ser	A4V	
+7495				Dra	A3m	
+7496				Pav	A5V	
+7497				Sgr	F5/F6V	
+7498				Oct	B9/B9.5V	
+7499				Sgr	K0III	
+7500				Dra	G8III:...	
+7501				Lyr	F5V	
+7502				Aql	M8V	V450
+7503				Cyg	K5Ib	
+7504				Del	K5	
+7505				Mic	A5V	
+7506				Cap	A0V	
+7507				Mic	K1III	
+7508				Vul	K0III	
+7509				Oct	B3IV	
+7510				Peg	K0	
+7511				Ind	A2V	
+7512				Psc	A1V	
+7513				Cep	A2Vs	
+7514				Scl	K2III	
+7515			11	Psc	K0	
+7516				And	F6V	
+7517				And	B9p SiEu	CG
+7518				Cet	A3III	
+7519				Psc	K0	
+7520				Cas	F4V	
+7521				Hyi	G8II/III	
+7522				Phe	K2III	
+7523				And	B9MNp...	
+7524				Eri	A0V	
+7525				Eri	F6III	
+7526				For	A1V	
+7527				Eri	K2/K3III/IV	
+7528				Hor	K3III	
+7529				Eri	A+...	
+7530				Cam	A0IV	
+7531				Tau	F3IV	
+7532				Cam	A0V	
+7533				Ori	K0	
+7534				Aur	K0	
+7535				Gem	B8V	
+7536				Lep	B9Vn...	
+7537				Col	F6V	
+7538				Col	K0II	
+7539				Mon	O6	
+7540				Vol	G8III	
+7541				CMa	B3V	
+7542				CMa	B2V	
+7543				Cam	K0	
+7544			47	Cam	A8m	
+7545				Gem	K2III	
+7546				Lyn	A0Vn	
+7547				Car	B8III	
+7548				Lyn	K0	
+7549				Pup	B3V	PQ
+7550				Car	G0V	
+7551				Pyx	G8III	VX
+7552				Vel	B5III	
+7553			54	Cnc	G2IV	
+7554				Car	B5V	V473
+7555				Car	B9V	
+7556				UMa	A1V	
+7557				Ant	K0III	
+7558				Leo	F2Vn	
+7559				Hya	M1III	
+7560				LMi	G8III	
+7561				Ant	G8/K0III+..	
+7562				Cha	K2II/III	
+7563			50	LMi	K0	
+7564				Car	G3Ia	U
+7565				Cen	B8/B9V	
+7566				Com	K4III	
+7567				Mus	K0IV-V	
+7568				Vir	G8III	
+7569				Vir	F0V	
+7570				Mus	A0V	
+7571				Vir	F8V	
+7572				Boo	G5	
+7573				Vir	F9V	
+7574				Cir	A1V	
+7575				Cen	B9V	
+7576				Boo	G5V	
+7577				Cen	A0/A1V	
+7578				Cir	B5V	
+7579				Ser	K0	
+7580				Lup	B9V	
+7581			20	UMi	K2IV	
+7582				Her	B9sp...	V773
+7583				Sco	WN...	V919
+7584				Her	K3III	
+7585				Sco	B5III	V1077
+7586				Her	F6Vawvar	
+7587				Oph	K3III	
+7588				Oph	K0III	
+7589				Her	M4IIIa	V642
+7590				Her	K2	
+7591				Ser	F0V	
+7592				Pav	F8V	
+7593				Oph	A3spe...	V2126
+7594				Oph	B2IV	
+7595				Her	K1III:	
+7596				Her	K0III	
+7597				Sgr	F8V	
+7598				Ser	F6III-IV	
+7599				CrA	G8III	
+7600				Sct	A4/A5IV/V	
+7601				Sct	A0Vn	
+7602				Sgr	K1III	
+7603				Ser	F8Ib-II	
+7604				Tel	F7V	
+7605				Aql	B3III	
+7606				Cyg	M3III	V973
+7607				Pav	A1V	
+7608				Cyg	A2Vn	
+7609				Mic	K1III	
+7610				Cap	G8/K0V	
+7611				Cyg	K2	
+7612				Pav	A2V	
+7613				Cyg	K0III+...	
+7614				Cyg	G8III-IV	
+7615				Peg	K0III+...	
+7616				Peg	B5IIIn	
+7617				Peg	G5Ia	
+7618				Aqr	G8III	
+7619				Cep	B9MNp...	
+7620				Peg	K0III	
+7621			56	Aqr	B8II	
+7622				Peg	K5	
+7623				Tuc	K0III	
+7624				Aqr	K4/K5III	
+7625				Peg	K2III	
+7626				Cas	F2IV	
+7627				Cep	K3V	
+7628				Cas	F0IVn	
+7629				Scl	K1III	
+7630				For	F6V	
+7631				Eri	B8/B9V	
+7632				For	K0III	
+7633				And	G9III-IV	
+7634				Ari	K3III	
+7635				Eri	K0III	
+7636				Tau	G5III	
+7637				Cas	M2III	V805
+7638				Cam	F7V	
+7639				Eri	M1III	
+7640				Ret	G3V	
+7641				Tau	K0	
+7642				Tau	F5V	
+7643				Eri	K1III	
+7644				Cam	F3V:	
+7645				Lep	B5IV/V	YZ
+7646				Lep	K0III	
+7647				Ori	K1II	
+7648				CMa	G5V	V352
+7649				Ori	F5IV:	
+7650				CMa	G2V	
+7651				Aur	A2V	
+7652				Mon	A2Vs	
+7653				Lyn	B9IIIn	
+7654				Lyn	F0	
+7655				Gem	F0	
+7656				Vol	G6/G8III	
+7657			8	Pup	F3IV	
+7658				Pup	B2IV-V	
+7659				Pup	A3III	
+7660				Hya	B9.5III-IV	
+7661				Car	K3III	
+7662				Cam	F2	
+7663				Hya	A2V	
+7664				UMa	K0	
+7665				Leo	A3V	
+7666				Leo	A5m	
+7667				Vir	G8III:	
+7668				Crv	G1/G2V	
+7669				Mus	K2/K3III	
+7670				Cen	B6IV	
+7671				CVn	F0IV	
+7672				Lup	F3IV	
+7673				Ara	B8II/III	
+7674				Her	G0III	
+7675				Oph	F5IV	
+7676				Her	M1II	
+7677				Her	K1III+...	
+7678				Her	K0III	
+7679				Aps	K3/K4III	
+7680				Her	B9V	V1343
+7681				Aql	K5III+...	
+7682				Sgr	G5/G6II	
+7683				Sgr	F5V	
+7684				Lyr	G8V	
+7685				Aql	F5-G1I-II	U
+7686				Cyg	K2II-IIIcomp	V1817
+7687				Aql	F6IV	
+7688				Aql	K0II-III	
+7689				Sge	M0Iab-Ib SB	V340
+7690				Pav	A0Vn	
+7691				Cyg	K0	
+7692				Aql	M2  comp	V1472
+7693				Vul	Am	
+7694				Cyg	K0	
+7695				Cep	Am+...	
+7696				PsA	A2III/IV	
+7697				Lac	A3V	
+7698				Peg	K1III-IV	
+7699				Aqr	K5III	
+7700				And	B2V	LN
+7701				And	M0	V385
+7702				Aqr	G6/G8III	
+7703				Ori	B5V	
+7704				Scl	A1V	
+7705				Cep	F6V:	
+7706				Cas	F2IV	V526
+7707				And	B9pe...	GY
+7708				For	F2V	
+7709				And	G8III	
+7710			5	Per	B5Ia	
+7711				For	F6V	
+7712				Ari	F0V	
+7713				Per	A3Vnn	V521
+7714				For	A3IV/V	
+7715				Eri	K1III	
+7716				Cae	F6V	
+7717				Tau	F7V	
+7718				Lep	K1III + F/G	
+7719				Aur	G9III	
+7720				Pic	F0IIIn	
+7721				Pic	K1III	
+7722				Aur	K0	
+7723			19	Gem	A8V	
+7724				Gem	G7IV	
+7725				CMi	A2IV	
+7726				Vol	K5III	
+7727				CMi	K0	
+7728				Pup	K4III	
+7729				Pup	K5II/III	
+7730				CMi	K2III	
+7731				Pup	K2III	
+7732				Hya	A7IV/V	
+7733				Pyx	K0V	
+7734				Vel	A2/A3II/III	HZ
+7735				Vel	B3V	
+7736				Pyx	K5III	
+7737				Ant	G0V	
+7738				Sex	K0	
+7739				Leo	K1III:	
+7740				UMa	A2m	
+7741				UMa	K0III	
+7742				Cha	K0III/IV	
+7743				Mus	F2IV	
+7744			9	Com	F8Vs	
+7745				Cen	F5IV-V	
+7746				Cen	B8/B9V	
+7747				Boo	A7V	
+7748				Boo	F2IV	
+7749				Cen	Asp...	
+7750				Cir	B5V	
+7751				Lib	A3	
+7752				Ser	G8III-IV	
+7753				Nor	B5V	
+7754				Her	G5III	
+7755				Her	K0V	
+7756				Oph	K5	
+7757				Oph	G8III-IV	
+7758				Her	A5IV	
+7759				Sco	A1V	
+7760				Her	K4III	
+7761				Her	F0V	V1325
+7762				Her	K2V	
+7763				Ser	K1II	
+7764				Pav	K4III	
+7765				Dra	K5III	
+7766				Cyg	B9.5V	
+7767				Pav	A2V	
+7768				Aql	F1III	V1401
+7769				Cyg	G5II+...	
+7770				Cyg	B9V	
+7771				Cap	A9V	
+7772				Del	A0Vn	
+7773				Aqr	G1V	
+7774				Cep	G2IV+...	
+7775				Aqr	M1III	
+7776				Cap	K0III	
+7777			20	Aqr	F0III	
+7778				Cap	K3III	
+7779				Peg	M2.5III:	
+7780				Cep	A0III	V444
+7781				Peg	G9III	
+7782				Lac	B5V	
+7783				Lac	G2III+...	
+7784				Psc	F0V	
+7785				And	K0	
+7786				Peg	K3III	
+7787				Aqr	K0III	
+7788				Sco	B9V	
+7789			9	Cet	G3V	BE
+7790				Psc	K0	
+7791				Cas	F3V	
+7792				Psc	K0III	
+7793				Cas	F0m	
+7794				Cas	M5	V465
+7795				Tri	B7IIIMNp...	
+7796				And	K1III	
+7797				Psc	M0	CY
+7798				Cet	K1III	
+7799				Hor	M5III	TZ
+7800		Chi-1		For	A1IV	
+7801				For	K3III	
+7802				Per	A0V	
+7803				Cep	K0	
+7804				Cam	G5	
+7805				Ori	A0Vn	
+7806				Aur	A7III	
+7807				Ori	K5II	
+7808				Mon	A0	
+7809				CMa	K0III+...	
+7810				Mon	K0	
+7811				Mon	A6Vn	
+7812				Pup	G8II/III	
+7813				CMi	B7II-III	
+7814				Car	K1/K2IIICN.	
+7815				Pup	B9III	
+7816				Cnc	G8III	
+7817				Vel	B2.5V	
+7818			39	Cnc	K0III	
+7819				Vel	A0V	
+7820				Pyx	A4V	
+7821				Lyn	A9Vn	
+7822				Vel	B6V	
+7823				Cnc	F5V	
+7824				Dra	F2V+...	
+7825				Ant	Asp...	
+7826				Vel	M1III	
+7827				Vel	B2IV-V	
+7828				Sex	K5	
+7829				Car	A3V	
+7830				Crt	K3III	
+7831				Vir	F5	
+7832				Cen	F2V	
+7833				Hya	K5III	
+7834				Com	K1III	
+7835				CVn	A0p SrCrEu	AX
+7836				UMa	K0	
+7837				Dra	K2IV	
+7838				Vir	K0	
+7839				Cen	B0Ia	
+7840				Cen	G8/K0III	
+7841				Boo	K4III	
+7842				Cen	K3III	
+7843				Boo	F8IVw	CP
+7844				Cen	K2III	
+7845				Boo	K0	
+7846				Cir	B3V:	
+7847				Cir	B5V	
+7848				Aps	B3V	
+7849				CrB	F6III	
+7850				Lup	K0III	
+7851				Oph	K0	
+7852				CrB	K0	
+7853				Dra	K0	
+7854				Dra	K0	
+7855				Sgr	K0III	
+7856				Dra	K1III	
+7857				Oct	G2V	
+7858				Lyr	B5IV	
+7859				Sgr	K0III	
+7860				Cyg	K0	
+7861				Cyg	M1III	
+7862				Oct	K3/K4III	
+7863				Cyg	K1III	
+7864				Sge	M3III	V344
+7865				Cap	B1V	BE
+7866				Cyg	F1II	
+7867				Del	F8IV:	
+7868				Cyg	F8V	
+7869				Peg	M1	
+7870				Ind	K2IIICN...	
+7871				Cap	K1III	
+7872				Peg	K5V	
+7873				Oct	A5IV/V	
+7874			29	Aqr	A0/1V + K1/2	DX
+7875				Aqr	F7V	
+7876				Aqr	F3V	
+7877			58	Aqr	A8III	
+7878			61	Aqr	K4III	
+7879				Lac	A1V+...	
+7880				Peg	S51	HR
+7881				Psc	G9III	
+7882				Cas	K1V	
+7883				Aqr	K0	
+7884			13	Psc	K1III	
+7885			46	Psc	K0	
+7886				Phe	K0II/IIICN	
+7887				Cas	A4IV	
+7888			32	Cet	K0III	
+7889				Cas	B9V	V761
+7890				For	A3III	
+7891				Ari	F5V	
+7892				Per	A1Ia	
+7893				Cet	F6IV	
+7894			36	Ari	K2III	
+7895				Ari	G0	
+7896				For	F7V	
+7897				Hor	K0III	
+7898				Tau	A5IV	
+7899				Oct	B9V	
+7900				Cae	A3Vs...	
+7901				Cam	A2V	
+7902				Lep	K1III/IV	
+7903				Ori	B8III	
+7904				Ori	B3IV	
+7905				Lep	B4	
+7906				Aur	B8IV	
+7907				Aur	A2V	
+7908				Car	K2/K3III	
+7909				Mon	A4V	
+7910			40	Gem	B8III	
+7911				Lyn	G8III:	
+7912				Aur	K0	
+7913				Lyn	K0	
+7914				Pup	K1II	
+7915				Pup	K3III	
+7916				Car	B2.5V	
+7917				CMi	K0	
+7918				Mon	K0	
+7919				Pup	A3V	
+7920				Cam	K0III...	
+7921				Pyx	K3III	
+7922				Cnc	A2IV	
+7923				Pyx	B8V	
+7924				UMa	K0	
+7925			34	Hya	A1V	
+7926				Car	B8/B9III/IV	
+7927				Vel	B3III	
+7928				UMa	A1V	
+7929				Vel	A0V	
+7930				Leo	K5	
+7931				UMa	A3V	
+7932				UMa	G9IV	
+7933				Crt	G6/G8V	
+7934			3	Com	A4V	
+7935				Cen	A0V	
+7936				Cen	G8/K0III	
+7937				Hya	M6/M7e	R
+7938				Cen	A7V	V766
+7939				Cen	K3III	
+7940				Lup	Ap...	
+7941				Boo	G8III	
+7942				Lup	B3III	
+7943				Lup	K0III	
+7944				Aps	F3IV	
+7945				Nor	K1II/III	
+7946				Sco	B6IV	V1051
+7947				Nor	G5V	
+7948				Sco	G8III	
+7949				Oph	K0	
+7950			20	Dra	F1V	
+7951				Ara	Ap...	
+7952				Her	K5	
+7953				Oph	F0III/IV	
+7954				Pav	K2/K3III	
+7955				Pav	G5IV	
+7956				Sct	F2/F3Ib/II	
+7957				Dra	A8V	
+7958			24	Aql	K0II-III:..	
+7959				Vul	B9.5V	
+7960			26	Vul	A5III	
+7961				Mic	K0IV	
+7962				Ind	K3III	
+7963				Cyg	K5Ib	
+7964				Lac	K2	
+7965			67	Aqr	A0Vn	
+7966				Gru	K2III	
+7967				Aqr	G5III:	
+7968				Cas	K2III	
+7969				Cet	G1 V	
+7970				Cet	G8 V	
+7971				Vir		
+7972				Pav		
+7973				Cas	G3II	
+7974				Cas	A0Vn	
+7975				Scl	F8/G0V	
+7976				Cas	G0Ib	
+7977				Cas	K2III...	
+7978				Phe	G6II/III	
+7979				Cet	K2III	
+7980				For	A0Vn	
+7981				Ari	K2	
+7982				Cam	A3V	
+7983				Tau	G5	
+7984				Per	B9III	
+7985				Per	B8Vn	
+7986				Eri	K0III	
+7987				Cae	M1III	RV
+7988				Ori	A0Vn	
+7989				Aur	F5	
+7990				Ori	B2V	
+7991				Ori	A9IV-V	
+7992				Pic	M4III	SW
+7993				Aur	A1Vs	
+7994				Mon	B3V	
+7995				Car	A3m...	
+7996				CMa	B3V	
+7997				Pup	B7IV/V	
+7998				Mon	B2.5Ve	V695
+7999				Pyx	G5V	
+8000				Hya	F2+...	
+8001				Cnc	A2Vs	
+8002				Pyx	G8III+...	
+8003				Leo	G5III-IV	
+8004				UMa	G5	
+8005				Car	K3Ib	
+8006				Car	M2III	
+8007				UMa	G9III	
+8008				UMa	G0V	MN
+8009				Mus	B4V	
+8010				Mus	K1III	
+8011				Com	F0V	
+8012				Crv	K0III	
+8013				Cru	K0/K1III	
+8014				Cen	K1III	
+8015				Vir	M4III	FS
+8016				Lup	G5Ib	
+8017				Boo	F6III	
+8018			22	Lib	A1V	
+8019				Nor	A3V	
+8020				Lup	G8III/IVp..	
+8021				CrB	K5	
+8022				Sco	B9V	
+8023				CrB	A4Vn	
+8024				Dra	K0	
+8025				Her	K0	
+8026				Sco	A0V	
+8027				Pav	B9IV	
+8028				Sco	Ap...	V951
+8029				Her	A0V	
+8030				Lyr	K2	
+8031				Ser	A0sp...	MV
+8032				Lyr	B8V	
+8033				Aql	K5	
+8034				Cap	G8III	
+8035				Pav	K2III	
+8036				Cyg	K3III	
+8037				Mic	M1III	
+8038				Equ	K0	
+8039				Aqr	A1V	
+8040				Peg	K0	
+8041				Aqr	M3	IZ
+8042				PsA	G8III	
+8043				Cep	B2V	
+8044				Lac	K5III	
+8045				Tuc	K3/K4III	
+8046				Aqr	F2/F3IV/V	
+8047				Lac	K2III SB	V350
+8048				Lac	G8III	
+8049				Cas	B2.5IV	
+8050				Peg	F6IVw	
+8051				Cas	K2III	
+8052				Peg	A1p Sr(CrEu)	V354
+8053				Peg	K5	
+8054				Cas	A0sp...	V650
+8055				Cet	K0IV	
+8056				And	Am...	V529
+8057				Cet	K0	
+8058				Cet	G5	
+8059				Ari	A0V	
+8060				Per	B2IV	KP
+8061				Ret	K0III	
+8062				Tau	K0	
+8063		Iot		Pic	F0IV	
+8064				Ori	F5	
+8065				Lep	B2IV	
+8066				Aur	M2III	
+8067				Ori	A0V	
+8068				Pic	F8V	
+8069				Tau	A1Vn	
+8070				Aur	A5m	
+8071				Cam	K0	
+8072				Mon	G5	
+8073				Pup	K2/K3III	
+8074			24	Mon	G5III	
+8075				Mon	O9V	
+8076				Lyn	K0	
+8077				Pup	B8IV	
+8078				CMi	K0	
+8079				CMi	A0V	BU
+8080				Pup	B0III	
+8081				Pup	M0III + A3/5	
+8082				Cnc	K0	
+8083				UMa	K0III	
+8084				Hya	A5m	LO
+8085				Cnc	K0III	
+8086				Pyx	A0V	
+8087				Pyx	M5III	AK
+8088				Hya	K0	
+8089				Vel	K0II/III+..	
+8090				Cam	G8III	
+8091				Sex	F8V	
+8092				Vel	B8	
+8093				Ant	K1III	
+8094				Car	B2V	
+8095				UMa	K1III	
+8096				Leo	K0	
+8097				UMa	G1V	
+8098				Car	B2/B3III:ne	V507
+8099				Car	M1III	
+8100			36	LMi	K0	
+8101				UMa	K0	
+8102				Car	A3V	
+8103	Groombridge 1830			UMa	G8Vp	CF
+8104				UMa	A9V	
+8105				Hya	A1IV/V	
+8106			35	Vir	M4III	
+8107				Com	G5IV	
+8108				CVn	F0IV	
+8109				Vir	K0III	
+8110				Boo	K2	
+8111				Cen	A1V	
+8112				Hya	K1III	
+8113				Vir	F7V	
+8114				Vir	G5	
+8115				Aps	B8V	
+8116				TrA	F8II	S
+8117				Her	A2V	
+8118				Sco	K0Ia	V915
+8119				Sco	F8V	
+8120				Oph	B9.5/A0V	
+8121				Oph	M4III	V2114
+8122				Oph	B9.5V	
+8123				Her	B8Vn	
+8124				Sgr	A2/A3Iab	V4381
+8125				Oph	B8IIIp SiSr:	V2393
+8126				Pav	B8/B9V	
+8127				Tel	F0V	
+8128				Cyg	M5IIIa	V1351
+8129				Cyg	B0.5Ibvar	V1765
+8130				Del	K0	
+8131				Mic	B8V	
+8132				Mic	K5III	
+8133				Cyg	B3III	
+8134				Cep	B2III	V421
+8135				Peg	K5	
+8136				Oct	K3III	
+8137				PsA	B8IIIw	
+8138		Pi-1		Gru	S57:	
+8139				Peg	A1III	
+8140				Psc	F2V	
+8141				Cyg	G0 V	
+8142				Peg	F7.5IV-V	
+8143				Psc	B8IIIsp...	
+8144				Cas	G8III...	
+8145				Cet	M0III	
+8146				Tuc	K2/K3III	
+8147				Psc	K4III	
+8148				Scl	K4III	
+8149				Cet	K0/K1III	
+8150				Phe	F3/F5V	
+8151				Cet	K5	
+8152				Hyi	F2V	
+8153				Cet	K4III	
+8154				Per	A3Iab	
+8155				Cet	K0	
+8156				Cam	F5V	
+8157			22	Tau	A0Vn	
+8158				Eri	K2IIIp...	
+8159				Dor	M0/M1III	
+8160	Mago			Cam	K1III	
+8161				Ori	G8IV	
+8162				Pic	A0V	
+8163				Ori	G8V	V1357
+8164				Aur	K0	
+8165				Gem	F8IV	
+8166				CMa	F7V	
+8167				Gem	G9V	
+8168				CMi	G5	
+8169				Pup	K2	
+8170				Pup	B9.5V	
+8171				UMa	A7Vm	
+8172				Pup	K0III	
+8173				Hya	K0	
+8174				Vel	B2IV	
+8175				Hya	K1III	
+8176				Car	A8III	
+8177				Ant	F3V	S
+8178				Ant	F2IV/V	
+8179				Sex	G5	
+8180			13	Sex	F4V	
+8181			34	Leo	F7V	
+8182				Vel	B3Vn	
+8183				Car	A6IV	
+8184				Hya	K0III	
+8185				UMa	A7Vn	
+8186				Cha	A5III/IV	
+8187				Leo	K0	
+8188				Cen	A7III	
+8189				Hya	B8V	
+8190				Com	K0III	
+8191				UMi	F0V	
+8192				Cen	M1III	V1154
+8193				Cha	A0V	
+8194				Com	F0V	
+8195				Cen	M0III	
+8196				CVn	A7IV-V	
+8197				Cen	K1III	
+8198				Hya	G5V	
+8199			3	UMi	A7V	
+8200				Cen	B9V	
+8201				Lup	K0/K1III	
+8202				Lib	G2V	
+8203				Lib	G0V	
+8204				Dra	K0	
+8205				Sco	F3V	
+8206				Sco	K2/K3III	
+8207				Ara	A7V	
+8208				Oph	M5III	V2113
+8209				Her	F6III	
+8210				Sco	K2III	
+8211				Her	K0III	
+8212				Oph	K2	
+8213				Dra	K0IV	
+8214				Lyr	K0	
+8215				Lyr	B5IV	
+8216				Cyg	B5V	
+8217				Vul	K0Iab:	
+8218				Aql	K0	
+8219				Aql	F3V	
+8220				Cyg	K2+...	
+8221				Del	G5V	
+8222				Cep	M3	V422
+8223				Peg	G8Ib	
+8224				Cap	A7V	
+8225				Ind	K4III	
+8226				Peg	K2	
+8227				Cep	M3	V438
+8228				Gru	K3III	
+8229		Zet		PsA	K1III	
+8230			39	Peg	F1V	
+8231				Lac	B1V	
+8232				Lac	K2	
+8233				Peg	G2V+...	
+8234				And	K0	
+8235				Cas	G8IV	
+8236				Peg	G8IV	
+8237				Aqr	A0V	
+8238				Oct	K4III	
+8239				Aqr	K0III	
+8240				Phe	K2III	
+8241				And	K5III	
+8242				Psc	A5	
+8243				Cet	G3V	
+8244				Cet	F3V	
+8245				Cas	G8IV	
+8246				Scl	K0III	
+8247			29	Cet	K0IV	
+8248	Revati B	Zet	86	Psc	F7V	
+8249				And	A5m	
+8250				Psc	K0	
+8251				Cet	K0	
+8252				Phe	K1IIICN...	
+8253				Cet	M2III	
+8254				Per	A5m	
+8255				Psc	K0	
+8256				And	F4V	
+8257				Per	G0	
+8258				Per	B9p	
+8259				Tau	K5	
+8260			70	Tau	F7V	
+8261				Ori	B3V	
+8262			18	Cam	F8V	
+8263				Aur	K0	
+8264				Col	G8III	
+8265				Pic	G1V	
+8266				CMa	M0/M1III	
+8267				Col	G8III	
+8268			14	Mon	A0Vs	
+8269				Gem	A3V	
+8270				Pup	A0V	
+8271				Mon	B9IIIn	
+8272				Lyn	K0	
+8273				Car	A8/A9IV	
+8274			13	Cnc	K0	
+8275				Vel	K3/K4III	
+8276				Pup	B8Ib/II	
+8277				Pup	K1III	
+8278				Car	Ap Si	V469
+8279				Vel	G1V	
+8280				UMa	A2V	
+8281			19	Leo	A7Vn	
+8282				UMa	K2III	
+8283				Vel	K3III	
+8284				Hya	M2/M3III	
+8285				UMa	K0	
+8286				Cen	K3III	
+8287				Hya	F3V	
+8288				Hya	K4/K5III	
+8289				Hya	G2III/IV	
+8290				Mus	G6III	
+8291				Com	Am	FM
+8292				Dra	K0	
+8293				Cen	F5III	V947
+8294				Vir	K1/K2III/IV	
+8295				Vir	K0III	
+8296				Cen	A0p	V827
+8297				Vir	A9III	
+8298				Lup	K4III	
+8299				Aps	Ap...	
+8300				Lup	K1III	
+8301				Lup	F6V	
+8302				Dra	A2IV	
+8303				Lup	F2V	
+8304			34	Her	A1V	
+8305				Oph	K5	
+8306				Her	K2	
+8307				Dra	K0V	
+8308				Oph	F3V	
+8309				Sco	M1III	
+8310				Oph	K0III	
+8311				CrA	B9.5IV:	
+8312				Vul	A4V	
+8313				Tel	K1IV	
+8314				CrA	K0III	
+8315				Lyr	K1III	
+8316				Cyg	K5	
+8317				Aql	F8Ib-II	
+8318				Pav	K4III	
+8319				Cyg	A3V	
+8320				Sgr	F7V	
+8321	Chechia			Aql	G5	
+8322				Cyg	A3III	
+8323				Del	K0	
+8324				Aqr	F1IV	
+8325				Equ	F5IV	
+8326				Cyg	G8III	
+8327				PsA	A5V	
+8328				Cep	G8Iavar	RW
+8329				Psc	G5	
+8330				Peg	F7V	
+8331				And	K0IV	
+8332				Peg	M1III	
+8333				Cas	K0	
+8334				Scl	A3V	
+8335				Cet	K0III	
+8336				Cet	G0	
+8337				Eri	F2V	
+8338				Cep	K0	
+8339				Ari	A7V	
+8340				For	K3III	
+8341				Cet	F5V	
+8342				Cet	K0III	
+8343				Per	F5	
+8344				Per	F6III-IV	
+8345				Cam	A4III	
+8346				Eri	K1III	
+8347				Per	K0	
+8348				Eri	G5	
+8349				Eri	B5IV	
+8350				Eri	A0	
+8351				Pic	K2III	
+8352				Ori	B8V	
+8353				Lep	G0	
+8354			22	Aur	B9Vs	
+8355				Ori	K0	
+8356				Tau	G9III	
+8357				Ori	M...	
+8358				Pic	G3III/IV	
+8359			7	Lyn	K0III:	
+8360			25	Gem	G5Ib	
+8361				Car	G6III	
+8362				CMa	B5Vn	
+8363				Gem	A2Vn	
+8364				Pup	G6III	
+8365				Pup	K4III	
+8366				Mon	G5	
+8367				Vel	B3Vnne	
+8368				Cam	A3IV	
+8369				Vel	B3V	
+8370				Vel	B8Vn	
+8371				Hya	K0	
+8372				Hya	K0	
+8373				Car	K1III	
+8374				Hya	K0	
+8375				Ant	B0IV	
+8376			23	Leo	M0III	
+8377				Car	Ap Si	V495
+8378				Hya	F7V	
+8379				UMa	F9V	
+8380			24	Sex	G5	
+8381				Car	WN7 + A	
+8382				Vel	K2III	
+8383				Hya	K1III	
+8384				Cen	B2Ia	V808
+8385	Formosa			Leo	G9III	
+8386				Vir	K0	
+8387				Hya	F5IV	
+8388				UMa	A3V	
+8389				Cen	G3V	
+8390			96	Vir	G8III	
+8391				Boo	K2	
+8392				Boo	A5III	
+8393				Vir	F8	
+8394				Cen	B8V	
+8395				Dra	A3m	
+8396				CrB	A4IV	
+8397				Lib	F6V	
+8398				Dra	K1III	
+8399				TrA	A5V	
+8400				Ser	K0	
+8401				Sco	A0V+...	
+8402				Dra	M0	
+8403				Ara	A5+...	
+8404				Her	A3IV	
+8405				Oct	F4V	
+8406				Her	K5	
+8407				Tel	G2V	
+8408				Lyr	A6m	
+8409				Lyr	K5	
+8410				Sgr	K2III	
+8411				Dra	K3III	
+8412				Vul	B5V	V379
+8413				Vul	K2	
+8414				Pav	K5III	
+8415				Del	K0III	
+8416				Mic	A5m...	
+8417				Cyg	F2Vn	
+8418				Cep	B0.5V	
+8419				Ind	A9V	
+8420				Cyg	B4IV	
+8421			14	Aqr	M4III:	IW
+8422				Cyg	G8IV	
+8423				Aqr	A1IV	
+8424				Peg	F7V	
+8425				Cep	A0V	
+8426			13	PsA	K5III	
+8427			28	Peg	A3III	
+8428				Lac	K0	
+8429				Aqr	A5V	
+8430				Cep	F5	
+8431				Peg	G9III	
+8432				Peg	M3	V363
+8433				Cet	G8/K0III	
+8434				Sco	O9Ib	
+8435				Cet	K1III	
+8436				Cet	F3V	
+8437				Cas	G0	
+8438				Psc	G8II	
+8439				And	A9V	
+8440				UMi	A3V	
+8441				Cet	G5	
+8442				Cep	A3	
+8443				Cas	A1m	
+8444				Per	A0	V572
+8445				Cam	A0Vn	
+8446				Dor	A4V	
+8447				Dor	K0/K1III	
+8448				Cam	F7V	
+8449			6	Aur	K4Iab:	
+8450				Ori	B9.5IIIp Si	V1051
+8451				Mon	G5	
+8452				Oct	F3V	
+8453		Psi-8	61	Aur	B9.5sp...	
+8454				Car	F2II	
+8455				Car	B3V	
+8456				Gem	F8V	
+8457				CMi	F0III	AZ
+8458				Pup	K1III	
+8459				Pup	K0III	
+8460				Vel	B3IV	
+8461				Cnc	K1III	
+8462				Hya	A5m	
+8463				Vel	B4V	
+8464				Cnc	A8V	
+8465				Hya	G6/G8III/IV	
+8466				Dra	B9V	
+8467			24	LMi	G0V	
+8468				Car	B9.5V	
+8469				Cen	A0V	
+8470				Mus	A0V	
+8471				Cen	O8var	V871
+8472				Cen	F7V	
+8473			17	Vir	F8V	
+8474				Hya	A3V	
+8475				Mus	B8Vn	
+8476				Com	G8III	
+8477				Cam	K5III:	
+8478				Cen	K2III	
+8479				Boo	K3III	
+8480				Cen	A0II/III	
+8481				Dra	F7V	
+8482				Lup	G8III	
+8483			30	Lib	K4III	
+8484				CrB	F5V:	
+8485				Nor	G0Ib	
+8486				Nor	B9II/IIIp..	QY
+8487				Oph	K5	
+8488				Oph	A7Ib	
+8489				Sco	B8V	
+8490				Aps	A5IV/V	
+8491				Dra	A1V	
+8492				Sco	B0.5Iab:	
+8493				Ser	F1III+...	
+8494				Dra	G0	
+8495				Sco	K3III	
+8496				Ara	A2III	
+8497				CrA	K2II	
+8498				Sgr	A1V + K1III	
+8499				Sge	M2III	
+8500				Vul	G8III	
+8501				Cyg	A1V	
+8502				Tel	K5III	
+8503				Cyg	B2V	V1773
+8504				Sgr	K3III	
+8505				Aqr	K0	
+8506				Cyg	B6IV	
+8507				Cyg	K5	
+8508				Ind	K1III	
+8509				Peg	F5III	
+8510				Lac	K0	
+8511				Cep	G8III	
+8512				Peg	M4III	PT
+8513				Lac	B2V	
+8514				PsA	K1III	
+8515				Lac	B8V	
+8516				Cep	B9III	
+8517				Gru	K1III	
+8518				Aqr	F3IV/V	
+8519				Cas	G4III:	
+8520				Peg	G8II	
+8521				Peg	A4Vm	
+8522				Cet	G0V	
+8523			16	Cas	B9III	
+8524				Cet	F0IV	
+8525				Psc	A2V	
+8526				Cet	K2/K3III	
+8527	Mira	Omi	68	Cet	M5e-M9e	Omi
+8528				For	K2III	
+8529				Eri	F2V	
+8530				Hor	K0/K1III	
+8531				Cas	B1V:e	V801
+8532				Tau	K0	
+8533				Ari	G5IV	UX
+8534			26	Tau	F0	
+8535				Eri	F2	
+8536				Eri	B3V	
+8537				Per	G9III	
+8538				Tau	G8III	
+8539				Lep	G2V	
+8540				Lep	K0III	
+8541				Tau	A3	
+8542				Aur	G5	
+8543				Col	K3III	
+8544				Lyn	K1III	
+8545				Pic	A3V	
+8546				Car	B5/B6V	
+8547			32	Gem	A9III	
+8548				Pup	B8V	
+8549				Pup	K3III	
+8550				Vol	K0III	
+8551				Gem	B9V	
+8552				Gem	B2Ve	OT
+8553				Cam	B9III	
+8554				Cnc	G0II	
+8555				Cnc	A0Vne...	
+8556				Car	F5V	
+8557				UMa	A2Vn	
+8558				Hya	K2III	
+8559				Cnc	F2V	
+8560				Vel	A1m...	
+8561				Car	B8III/IV	V487
+8562				Cha	B8IV	
+8563			22	LMi	G8III	
+8564				Hya	A4IV/V	
+8565				Car	B5Vvar	
+8566				Hya	A1V	
+8567				UMa	M3III	
+8568				Com	F5V	
+8569				Com	K0	
+8570				Vir	K0	
+8571			28	Com	A1V	
+8572				UMa	F7IV-V	
+8573				UMa	K0III	
+8574				Vir	K0	
+8575				Vir	F9V	
+8576				Boo	A5Vn	
+8577				Lib	B8III	
+8578			23	Lib	G5V	
+8579				Boo	G5	
+8580				Ser	K0	
+8581				Ser	M4III	FQ
+8582				Oph	K0	
+8583				Sco	G3III	
+8584				Ara	A1V	
+8585				TrA	M3/M4III	
+8586				Oph	A1V	
+8587			52	Oph	Ap Si	V2125
+8588				Her	A2Vs	
+8589				Pav	K4III	
+8590				Ser	A2pvar	FR
+8591				Tel	K3III	
+8592				CrA	K3III	
+8593				Pav	K3III	
+8594				Dra	A2V	
+8595				Sge	K1III	
+8596				Aql	A3V	
+8597				Dra	K2	
+8598				Cyg	G9III	
+8599				Cyg	G6V	
+8600				Aql	B3III	
+8601				Sgr	K5III	
+8602				Aql	K0...	
+8603				Sgr	A1V	V505
+8604				Sgr	K2/K3III	
+8605				Aql	K0	
+8606				Tel	G3V	
+8607				Aql	K5	
+8608				Tel	K2III	
+8609				Cyg	A0V	
+8610				Cyg	B6III	
+8611				Cyg	F2	
+8612				Aql	K2	
+8613				Mic	K1IV	
+8614				Cyg	B9	
+8615				Mic	F7V	
+8616				Aqr	Fm delta Del	EW
+8617				Cap	K1III	
+8618				Oct	A0V	
+8619				Peg	K2	
+8620				Cep	Ap Si	V431
+8621				Peg	K0	
+8622				Lac	K5	
+8623				Tuc	K1IIICN...	
+8624				Ind	F3IV	
+8625				Ind	K0IV	
+8626				Peg	K2	
+8627				Tuc	K4III	
+8628			15	Psc	K0	
+8629				Psc	F5III-IV	
+8630				Cas	F3V	
+8631				Cas	B9III-IV	
+8632			43	Psc	K0	
+8633				Cas	G5	
+8634				Cas	A3V	
+8635				And	K0	
+8636				For	F0IV/V	
+8637				Per	B1Iab	V551
+8638			30	Ari	F6III	
+8639				For	F6V	
+8640				Cet	K0	
+8641				Eri	F3IV/V	
+8642				Per	F0	V509
+8643				For	K0III	
+8644				Tau	A5m	
+8645				Aur	F8	
+8646				Pic	K2III	
+8647				Cam	M0	
+8648				Tau	K1III	
+8649				Pic	K5/M0III	
+8650				Pup	K1III	
+8651				Pup	F8V	
+8652			39	Cam	M0	
+8653				Col	F3V	
+8654				Mon	B9V	
+8655				CMa	A2V	
+8656				Aur	F8III	
+8657				Aur	M3	
+8658				CMa	B7Iab...	
+8659				Aur	K0	
+8660				Lyn	F8V	AE
+8661				Lyn	G5	
+8662				Vel	K3III:	
+8663				Hya	K0	
+8664			34	Cnc	A1V	
+8665				Vel	B2/B3V	
+8666				Hya	A2V	
+8667				Pyx	A6IV	
+8668				Hya	K0IIICN...	
+8669				Vel	A9Vn	
+8670				Cnc	F2p	
+8671				Cnc	A2V	
+8672				Ant	F5V	
+8673				Sex	M2III:	
+8674				Leo	F3V	HN
+8675				Vel	K2III	
+8676				Vel	A8V+...	
+8677				UMa	G5	
+8678				Dra	G4III:	
+8679				Car	B7V	
+8680				Vel	M4III	V361
+8681			64	Leo	A5m	
+8682				Mus	G1V	
+8683				Hya	G5V	
+8684				Hya	G8III	
+8685				Cen	B9V	
+8686				Mus	K0/K1III	
+8687				Crv	M3III	TT
+8688				Vir	G8III	
+8689				Cen	A0p	V823
+8690				Cen	G8III	
+8691				Hya	A1V	
+8692				Vir	K1III+...	
+8693				UMa	K1III	
+8694				Cen	K0III	
+8695				CVn	K5	
+8696				Aps	K2IIp	
+8697				Hya	K0III	
+8698				Lup	F6V	
+8699				Lup	B3V	
+8700				Ser	G5III	
+8701				CrB	F3V	
+8702				Her	K0	
+8703				Her	F8V	
+8704				Oph	F3IV/V	
+8705				Sco	O5f	V884
+8706				Her	F8IV	
+8707				Ser	K0II/III	
+8708				Sco	A0V	
+8709				Aps	G8III	
+8710				Pav	K0/K1III	
+8711				Sgr	A1V	
+8712				Her	B9sp...	V771
+8713				Oph	A1V	
+8714				Sct	K1II/III	
+8715				CrA	K1III	
+8716				Aql	C5II	V
+8717				Sgr	G1/G2V	
+8718				Sgr	F6V	
+8719				Cyg	G8Ib	X
+8720				Equ	K0	
+8721				Aqr	K0	
+8722				Cyg	A2Ib	
+8723				Peg	G8III	
+8724				PsA	K4Vp	TW
+8725				And	B9p...	ET
+8726				Phe	G1IV	
+8727				Hyi	G8/K0III	
+8728				Cet	G8III	
+8729				Phe	A9/F0III	AZ
+8730				Psc	G5	
+8731				Cas	A6Iab	
+8732				Phe	F3V	
+8733				Cet	G5	
+8734		Chi-3		For	A1V	
+8735				Cam	B9V	
+8736				Tau	G0	
+8737				Eri	K0	
+8738				Eri	F2III	
+8739				Hor	G8/K0III	
+8740				Cam	K0	
+8741				Tau	F2	
+8742				Tau	F5Ib	SZ
+8743				Aur	A8V	
+8744				Aur	A5V	
+8745			14	Cam	A7Vn	
+8746				Men	A6V	
+8747			18	Aur	A7V	
+8748				Aur	K0	
+8749				Ori	B5Vp	
+8750				Lep	F6V	
+8751				Aur	K2	
+8752				Ori	A2	
+8753				Ori	B7V	
+8754				Cam	G5	
+8755				Aur	F5	
+8756				CMa	K0III	
+8757				Aur	K5	
+8758				Mon	B1Ib	
+8759				Cam	K0III	
+8760				Vol	A3V	
+8761				Pup	K2III	
+8762				CMi	G5	
+8763				Lyn	K2	
+8764				Vel	B3V	
+8765				Vel	F5V...	
+8766				Vel	K2III	
+8767				Vel	Ap...	
+8768				Pyx	K2/K3III	
+8769				Cnc	K5III	
+8770		Pi-1	81	Cnc	G9V	
+8771				UMa	K0	
+8772				Leo	K0	
+8773				Leo	K0	
+8774			29	LMi	K1III	
+8775				Hya	A5IV/V	
+8776			83	Leo	K0IV	
+8777				Leo	K5	
+8778				Dra	K5	
+8779				UMa	A5IV	
+8780				Vir	K2	
+8781				UMa	A9III	
+8782				Hya	G0V	
+8783				Hya	A5V	
+8784				Com	K2V	
+8785				Hya	K5III	
+8786				CVn	G8III	
+8787				Boo	A9Vs	
+8788				UMa	K2	
+8789				UMa	K3V	
+8790				Cen	F1III-IV	
+8791				Lib	F4III	
+8792				Lib	K2III	
+8793				Lib	A3V	
+8794				Lup	K2/K3III	
+8795				Boo	F5IV	
+8796				Cir	F2III	
+8797				Lib	K4III	
+8798				Lup	G8III	
+8799				Oct	Am	BP
+8800				Lup	B6/B7V	
+8801				Ser	F3III	
+8802				Lib	F0V	
+8803				Oph	F2V	
+8804				Ara	K1II	
+8805				Dra	A4V	
+8806				Oct	B8/B9V	
+8807				Her	G8IV	
+8808				Sgr	F0IV/V	V4190
+8809				Sct	B8II/III	
+8810				Ser	F9IV	
+8811				Lyr	B5V	
+8812				Sct	A2	
+8813				CrA	B9.5V	
+8814				Pav	A8V	
+8815				Dra	A5V	
+8816				Aql	B2.5IVe	V1339
+8817			57	Aql	B8V	
+8818				Aql	F2V	
+8819				Vul	G8II	
+8820				Cyg	K0	
+8821				Cyg	B9p Si	V1584
+8822				Pav	F6V	
+8823				Cyg	B9.5III	
+8824				Vul	B3IV	
+8825				Mic	F3/F5V	
+8826				Ind	F7IV/V	
+8827				Cep	F3IV	
+8828				Gru	K0III-IV	
+8829				Tuc	K1III	
+8830				Gru	K0III	
+8831				Scl	K5III	
+8832				And	F2IV	
+8833				Phe	G8III	
+8834				Cep	Am...	
+8835				And	K0	
+8836				Cet	B6III/IV	
+8837			43	Cet	K0III:	
+8838				Cet	K0	
+8839				Phe	A4V	
+8840				Per	K5	
+8841				Cet	A3V	
+8842				For	DAn...	TY
+8843				Cas	A4V	
+8844				Hor	A0V	
+8845				Per	A5	
+8846				Tau	Am...	
+8847				Hor	F8V	
+8848				Tau	F5V	
+8849				Ori	A0V	
+8850				Cep	A5m	
+8851				Aur	A2m	
+8852				Aur	K0	
+8853				Cam	G5	
+8854			9	Mon	B4V	
+8855				Vol	K1IIICN...	
+8856				Mon	B0.5IVn	V569
+8857				Gem	K5	
+8858				Pup	B6V	
+8859				CMi	K0	
+8860			49	Cam	F0p SrEu	BC
+8861				Lyn	A3	
+8862				Lyn	K5	
+8863				Pup	K1III	
+8864				Lyn	F0IV	
+8865				Pyx	A1/A2V	
+8866				Cnc	K0	
+8867				UMa	F3Vs	
+8868				Leo	A3Vnn	
+8869				UMa	K1III-IV	
+8870				UMa	A5m	
+8871				Vel	B1V	QZ
+8872				Vel	K0III	
+8873				Vel	K0III	R
+8874				Hya	F3IV	
+8875				Car	B4/B5III/IV	
+8876				Cen	M0III	
+8877				Hya	K0III	
+8878				CVn	K1III	
+8879				UMa	A3Vn	
+8880				CVn	M0	
+8881				UMa	G6V	
+8882				Boo	K0	
+8883				Boo	MIII	CI
+8884				Cir	B3III	
+8885				Boo	A1V	
+8886				Ser	K2	
+8887				Ser	K0	
+8888				Lib	K0III	
+8889				TrA	A3m...	
+8890				Ser	K0	
+8891				Sco	F3V	
+8892				Ara	K1III	
+8893				Oph	G1V	
+8894				Dra	A1Vnn	
+8895				Her	B3V	
+8896				Sct	K0	
+8897				CrA	B5III	
+8898				Dra	G5IV comp	
+8899				Dra	A3V	
+8900				Sge	B8III + K	U
+8901				Aql	A9V	V1691
+8902				Vul	K0III	
+8903				Tel	A2V	
+8904				Vul	B1Iab	
+8905				Cyg	K0III-IV	
+8906				Cep	G8III	
+8907				Cap	G8III	
+8908				Cyg	F7V: comp	
+8909				Cyg	A1V comp	
+8910				Cyg	B3Vn	
+8911				Aqr	B6V	
+8912				Peg	G8II	
+8913				Ind	G6III	
+8914				Peg	K0	
+8915				Lac	A0V	
+8916				Peg	K2	
+8917				Peg	K4III	
+8918				Aqr	F8V	
+8919				Cap		
+8924			61	Psc	F8V	
+8931		Eta-1		For	K0/K1III	
+8944			107	Tau	G5III	
+8948			6	Gem	M1Ia-ab	BU
+8959			24	Cnc	F0III	
+8962			28	UMa	F2V	
+8989	Alkalurops B	Mu-2	51	Boo	G1V	
+8991		Tau-4	17	Ser	M5II-III	Tau-4
+8992			14	Ser	G8III+...	
+9000			49	Her	B9.5p (Cr)	V823
+9023		The	17	Sge	F5IV	
+9030		Mu-2		Oct	G1V	
+9042			61	Peg	G5III	
+9051			40	Cet	F8	
+9054			58	Cet	A0	
+9112			54	Oph	G8III	
+9130			5	PsA	A1V	
+9134			20	PsA	A0IV	
+9165			29	Cam	A4IV-V	
+9167			42	Aur	F0V	
+9170			14	Gem	G5	
+9181			79	Gem	A1V	
+9193			29	Hya	A2V	
+9224			25	Sgr	F2II	
+9229			65	Sgr	A0V	
+9233			10	Aqr	A0	
+9251			96	Psc	F2	
+9265		Lam		Men	K0III	
+9269			15	Gem	K0	
+9283			37	Cnc	A1V	
+9302			65	UMa	A3Vn	DN
+9309			94	Vir	A0	
+9359			35	Cet	F8	
+9394			35	Cnc	G0III	
+9400			27	Sex	K0	
+9417			41	Her	G5	
+9444			9	Aqr	G6/G8III	
+9477			9	Lyn	F2	
+9554			54	Cas	F8	
+9595			34	Sex	F5	
+9600			1	Com	G0II	
+9602			24	Com	A7m	
+9605			88	Vir	K0	
+9619	Kamuy			CrB	K0III	
+9620			17	Her	K0	
+9692			10	Gem	G5	
+9695			41	Cam	A2	
+9711		Iot	48	Cnc	G8II...	
+9745			31	Sgr	A3V	
+9767			36	Cet	G5	
+9769			92	Psc	F0	
+9843			12	Her	K0	
+9846			48	Her	K1II-III	
+9851		Omi	39	Oph	G8/K0II	
+9881			40	Psc	K0	
+9928		Mu-2		Cha	G6/G8III	
+9930			16	Sex	K0	
+9950			31	Oph	A9III/IV	
+9974			8	Lac	B2V	
+10031			40	Cnc	A1V	
+10036			83	Cnc	F5	
+10038			9	Leo	G0III	
+10044			50	Leo	F5V	
+10045			40	Sex	A2IV	
+10067			17	Lib	A1V	
+10071			14	Her	K0V	
+10076			29	Dra	K0III	DR
+10101			8	Aqr	A3/A4IV	
+10123			51	Ari	G8V	
+10179			48	Vir	F0V	
+10181		Iot-2		Mus	B9V	
+10183		Kap-1	17	Boo	F1V	
+10265			11	Leo	F2	
+10327			15	Cet	K2III	
+10364			17	Lyn	K0	
+10367			67	Gem	K0	
+10383			16	LMi	K5	
+10396			10	Com	Am	
+10414			9	UMi	G0	
+10433			5	Sgr	K0III	
+10460			37	Aqr	K0	
+10486			6	Cam	K5	
+10504			38	Cnc	F0III	BT
+10580			38	Psc	F5	
+10608			127	Tau	B9	
+10650			23	Sex	B2.5IV	RS
+10651			57	Leo	K0	
+10671			28	Oph	B9IV/V	
+10701			24	Aqr	F7III	
+10720		Lam-1		Tuc	F7IV/V	
+10741			2	Gem	K0	
+10752			70	Cnc	A1V	
+10777	Inquill			Ara	G1Vw...	
+10850			23	Mon	F0	
+10953			83	Peg	G9III	
+10991	Bubup			Men	WN...	
+11017			12	Sex	F0V	
+11042			33	Lib	Ap	GZ
+11066	Lacaille 8760			Mic	M1/M2V	AX
+11072			15	Cep	B1V	
+11176			29	Ser	A3	
+11179			19	Her	G8III	
+11256		The-1	41	Ori	B0.5Vp...	
+11271			17	LMi	F0	
+11312			85	Aqr	A0	
+11329			9	Tau	A2p	V486
+11372			8	Sex	K5	
+11399			25	Sco	K0II	
+11421			2	Equ	F8	
+11437		Sig	17	CrB	G1 V	
+11472			23	Gem	F5	
+11503			82	Leo	A2	
+11516			62	Vir	K0	
+11564			26	Cap	K0III	
+11591			103	Psc	G5	
+11592			104	Psc	K0	
+11600			50	Ari	A0	
+11604			29	Eri	F0	
+11673			46	Ser	A3	
+11707		Omi	12	Cap	A7/A8V	
+11712			38	Cap	F7V	
+11746			101	Tau	F5V	
+11893			6	Mon	F0e...	
+11946			22	Oph	G8IIICN...	
+11964			13	Cap	K1III	
+11985			45	Psc	K0	
+11994		Eta-1		Hyi	B9V	Eta-1
+12222			88	Her	Bpsh	V744
+12295			28	Cam	A7V	
+12351			38	Dra	A0	
+12376			41	Cet	A2	
+12402			28	Aur	G0	
+12564			28	Vir	K5	
+12635			59	And	A1Vn	
+12637			23	Ari	F8	
+12686			66	Leo	A2	
+12711			103	Vir	A2	
+12772			49	Psc	A0	
+12779			79	Cet	G5IV	
+12810			42	Cnc	A9III	
+12848	Baekdu		8	UMi	K0	
+12954			7	Cnc	K0	
+12980			14	Vir	K0III	
+13003			62	Her	A0	
+13023			3	Sge	A0	
+13076			55	Tau	F7V+...	
+13240			21	Cam	A5	
+13258			19	Lyn	B9V	
+13273			21	Leo	A0	
+13355			75	Aqr	K2/K3III	
+13416			80	Cnc	A0	
+13459			26	Her	K0	
+13460			32	Her	F0III	
+13543			4	Gem	B9	
+13563			11	Cnc	K0III	
+13616			17	UMi	G5	
+13673			12	Psc	G0	
+13759			58	Vir	F0	LP
+13772			18	UMi	F2	
+13776	Timir			Oph	K0III/IV	
+13791			17	Sgr	A7:	
+13794			7	Aql	A2	V1728
+14006			11	Gem	B0II	LU
+14231			36	Her	A3IV	
+14373			33	Com	F8	
+14441			40	Aqr	G5IV	
+14443			64	Aqr	G0	
+14643			12	Gem	A0II	
+14695			56	Vir	K5	
+14812			10	Lyn	A3	
+14869			38	Her	A0	
+15013			21	Sex	K0	
+15179			31	Sex	K0	
+15214			15	Oph	F3V	
+15263			54	Aqr	A3	
+15314			128	Tau	A0	
+15374	Tupã			Cru	F8/G0V	
+15410			23	Sgr	G8Ib/II	
+15439			50	Cap	F6V	
+15606			95	Psc	G0V	
+15617		Rho-1	44	Ari	A3	
+15689	Matza			Cen	A2V	
+15766			72	Aqr	K0	
+15867			77	Vir	F0	
+15975			22	Cam	F5	
+15999			2	Pup	A0/A1V	PV
+16025			71	Leo	K1III	
+16031			65	UMa	A1spe...	
+16034			72	UMa	Am	
+16161			140	Tau	A2	
+16197			3	Sex	B9	
+16276			65	Aqr	K0	
+16343			49	Gem	A0	
+16350			84	Gem	K0	
+16381			81	Vir	K0III...	
+16637			22	Gem	A0	
+16669			25	Hya	K0	
+16679			39	Sex	K0	
+16755			31	Cap	F0V	
+17014			32	Sex	K0	
+17048			31	Her	A0	
+17062			12	Sgr	F7/F8Ib/II	AP
+17123			84	Aqr	G8III	
+17147			30	Ari	F4V	
+17192			26	LMi	A2	
+17347			5	Sex	F2	
+17352			39	LMi	A2	
+17353			40	UMa	A8V	
+17463	Bélénos			Psc	F8	
+17475	Tupi			Ret	F8/G0V	
+17653			62	Cet	F8	
+17853			38	Cam	K0III	
+17939			46	Her	F8II+...	
+18106			97	Vir	F0	MU
+18288			16	CVn	A7IV	
+18476			18	CVn	K0	
+18478	Dofida			Cen	G2V	
+18662			3	Lib	K0III	
+18822			78	Cnc	K3III	
+18958			3	Lyn	F0	
+19048			18	Her	K2	
+19119			39	Psc	F6V	
+19188			20	Sex	F8	
+19397			12	Leo	F0	
+19720			11	PsA	F2V	
+20137			77	Psc	F6V	
+20290			15	Her	K0	
+20493			12	UMi	F8	
+20505			56	Oph	A0	
+20515		Chi-2	48	Sgr	B7IV	
+20556			100	Psc	A3V	
+20565	Buna			And	G0	
+20914			33	Her	B9	Y
+21552			11	Sgr	B6III:	V3903
+22237	Lacaille 9352			PsA	M2/M3V	
+22355			21	UMa	A2+...	
+22371	Aiolos			Car	A8III	
+22765			52	Cnc	G5	
+22831			14	UMi	F5	
+23008			68	Cnc	B9	
+23085	Rapeto			Sco	G2IV-V	
+23089			50	Oph	F2IV	
+23141			87	Aqr	A0	
+24408			26	Leo	G5	
+24558			37	Psc	A3	
+24560			11	Cet	F0	
+24611			20	Cam	G8II-III	
+24920	Uklun			Cen	G6V	
+25047	Itonda			Gru	G2V:	
+25185			45	LMi	F5	
+25324			51	Cas	A0	
+25390			20	Lyn	F0	
+25434	Lalande 21185			UMa	M2V	
+26199			6	UMi	A5	
+26298			1	Tri	A2	
+26833			70	Psc	G5	
+26928			20	UMa	K0	
+27006			13	Her	F0	
+27038	Belel			Sgr	K0III	
+27234			10	UMi	A0	
+28320			51	LMi	G0	
+28474	Lionrock			Aqr	G8IV	
+28905	Illyrian			LMi	G0	
+28918		Phi-1	43	Hya	G2V	
+30223			3	Peg	F2V	
+31738	Nenque			Phe	G3IV	
+33573	Cocibolca			Scl	G5V	
+34448	Arcalís			Boo	K0	
+34614	Ayeyarwady			Eri	G8/K0IV	
+35145	Poerava			Tuc	F7V	
+35735	Sika			Sgr	G1V	
+36334	Aniara			UMa	K0III	
+37031	Nikawiy			Boo	G5	
+37283	Lucilinburhuc			Aur	G5	
+37439	Rosalíadecastro			Oph	G0	
+37956	Mouhoun			Eri	K0III	
+38192		Chi		Cyg	S71e:	Chi
+39476			33	Leo	F0	
+39610	Alasia			Ser	G5	

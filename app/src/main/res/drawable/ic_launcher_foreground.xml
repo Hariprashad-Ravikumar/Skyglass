@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A lens ring holding a small constellation, with a bright star at its rim. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#00000000" android:strokeColor="#FFE9EEF9" android:strokeWidth="3.2"
+        android:pathData="M54,30a24,24 0,1 1,0 48a24,24 0,1 1,0 -48z" />
+    <path android:fillColor="#00000000" android:strokeColor="#998FB4F0" android:strokeWidth="1.2"
+        android:pathData="M43,62L50,49L60,53L66,44" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M43,62m-2.2,0a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M50,49m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M60,53m-1.6,0a1.6,1.6 0,1 1,3.2 0a1.6,1.6 0,1 1,-3.2 0" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M66,44m-2.4,0a2.4,2.4 0,1 1,4.8 0a2.4,2.4 0,1 1,-4.8 0" />
+    <path android:fillColor="#FFFFD58A"
+        android:pathData="M71,33L72.6,37.4L77,39L72.6,40.6L71,45L69.4,40.6L65,39L69.4,37.4Z" />
+</vector>

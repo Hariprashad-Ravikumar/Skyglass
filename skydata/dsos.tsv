@@ -1,0 +1,541 @@
+M45	M45	open_cluster	56.75000	24.11670	1.2	110.0	110.0	0		Pleiades
+NGC 292		galaxy	13.18658	-72.82861	2.3	299.9	179.9	45	Tuc	Small Magellanic Cloud
+IC 2391		open_cluster	130.13283	-53.03547	2.5	29.1	29.1	0	Vel	omi Vel Cluster
+NGC 1980		cluster_nebula	83.85829	-5.90989	2.5	9.3	9.3	0	Ori	Lower Sword
+NGC 6231		open_cluster	253.54550	-41.82425	2.6	13.8	13.8	0	Sco	
+NGC 3372		nebula	161.28554	-59.86669	3.0	120.0	120.0	0	Car	Carina Nebula
+NGC 3532		open_cluster	166.44925	-58.77050	3.0	12.0	12.0	0	Car	Wishing Well Cluster
+NGC 2632	M44	open_cluster	130.09250	19.67206	3.1	108.6	108.6	0	Cnc	Beehive
+NGC 6475	M7	open_cluster	268.46325	-34.79283	3.3	22.2	22.2	0	Sco	Ptolemy's Cluster
+NGC 224	M31	galaxy	10.68479	41.26906	3.4	177.8	69.7	35	And	Andromeda Galaxy
+NGC 869		open_cluster	34.74400	57.11725	3.7	14.4	14.4	0	Per	h Persei Cluster
+NGC 884		open_cluster	35.63375	57.14411	3.8	10.5	10.5	0	Per	chi Persei Cluster
+NGC 2516		open_cluster	119.52942	-60.75347	3.8	24.3	24.3	0	Car	
+IC 4592		nebula	242.99446	-19.45467	3.9	60.0	40.0	0	Sco	
+NGC 2232		open_cluster	97.00471	-4.84744	3.9	9.9	9.9	0	Mon	
+NGC 2264		cluster_nebula	100.24271	9.89547	3.9	11.4	11.4	0	Mon	Christmas Tree Cluster
+NGC 1976	M42	cluster_nebula	83.81867	-5.38967	4.0	90.0	60.0	0	Ori	Great Orion Nebula
+NGC 7000		nebula	314.82142	44.52878	4.0	120.0	30.0	0	Cyg	North America Nebula
+NGC 104		globular_cluster	6.02233	-72.08144	4.1	31.8	31.8	0	Tuc	47 Tuc Cluster
+IC 4665		open_cluster	266.61325	5.64872	4.2	24.6	24.6	0	Oph	
+NGC 1981		cluster_nebula	83.78996	-4.42506	4.2	9.0	9.0	0	Ori	Upper Sword
+NGC 3114		open_cluster	150.62321	-60.13053	4.2	12.3	12.3	0	Car	
+NGC 6405	M6	open_cluster	265.08646	-32.25417	4.2	15.6	15.6	0	Sco	Butterfly Cluster
+IC 2581		open_cluster	156.87146	-57.61731	4.3	6.0	6.0	0	Car	
+NGC 2422	M47	open_cluster	114.14592	-14.48261	4.4	19.8	19.8	0	Pup	
+IC 2944		cluster_nebula	173.94554	-63.01983	4.5	7.2	7.2	0	Cen	lam Cen Nebula
+IC 4715	M24	asterism	274.23383	-18.51456	4.5	120.0	60.0	90	Sgr	Small Sgr Star Cloud
+NGC 2287	M41	open_cluster	101.49975	-20.75422	4.5	12.0	12.0	0	CMa	
+IC 2395		open_cluster	130.62546	-48.15056	4.6	6.0	6.0	0	Vel	
+IC 4725	M25	open_cluster	277.94488	-19.11494	4.6	14.1	14.1	0	Sgr	
+IC 4756		open_cluster	279.71462	5.46217	4.6	24.0	24.0	0	Se2	
+NGC 6530		cluster_nebula	271.12929	-24.35806	4.6	6.0	6.0	0	Sgr	
+NGC 6633		open_cluster	276.81346	6.50822	4.6	12.0	12.0	0	Oph	
+NGC 7092	M39	open_cluster	322.95133	48.43817	4.6	19.5	19.5	0	Cyg	
+IC 4605		nebula	247.55200	-25.11517	4.7	30.0	15.0	0	Sco	
+NGC 2547		open_cluster	122.53954	-49.20567	4.7	7.8	7.8	0	Vel	
+NGC 3293		open_cluster	158.95321	-58.22447	4.7	5.1	5.1	0	Car	
+NGC 2239		cluster_nebula	97.98150	4.94294	4.8	9.3	9.3	0	Mon	
+NGC 1499		nebula	60.81008	36.36747	5.0	160.0	40.0	0	Per	California Nebula
+NGC 6254	M10	globular_cluster	254.28746	-4.09933	5.0	9.3	9.3	0	Oph	
+IC 4604		nebula	246.37988	-23.43658	5.1	60.0	25.0	0	Oph	rho Oph Nebula
+NGC 6025		open_cluster	240.82413	-60.43136	5.1	11.4	11.4	0	TrA	
+NGC 6656	M22	globular_cluster	279.10083	-23.90342	5.1	12.6	12.6	0	Sgr	
+NGC 1039	M34	open_cluster	40.53083	42.74614	5.2	22.5	22.5	0	Per	
+NGC 6397		globular_cluster	265.17233	-53.67369	5.2	15.3	15.3	0	Ara	
+NGC 6871		open_cluster	301.49767	35.77725	5.2	9.3	9.3	0	Cyg	
+NGC 3766		open_cluster	174.05996	-61.60517	5.3	6.9	6.9	0	Cen	Pearl Cluster
+NGC 5138		open_cluster	201.81337	-59.04094	5.3	4.2	4.2	0	Cen	
+NGC 5139		globular_cluster	201.69121	-47.47686	5.3	27.0	27.0	0	Cen	Omega Centauri
+NGC 2281		open_cluster	102.07433	41.07886	5.4	10.8	10.8	0	Aur	
+NGC 6087		open_cluster	244.71075	-57.93458	5.4	10.2	10.2	0	Nor	S Nor Cluster
+NGC 6121	M4	globular_cluster	245.89750	-26.52553	5.4	28.2	28.2	0	Sco	
+NGC 6281		open_cluster	256.17208	-37.98522	5.4	10.2	10.2	0	Sco	
+NGC 5662		open_cluster	218.90658	-56.61808	5.5	8.1	8.1	0	Cen	
+NGC 6374		open_cluster	263.67725	-32.58136	5.5	6.9	6.9	0	Sco	
+NGC 6494	M23	open_cluster	269.26988	-18.98533	5.5	16.8	16.8	0	Sgr	
+NGC 2099	M37	open_cluster	88.07646	32.55300	5.6	11.4	11.4	0	Aur	
+NGC 2168	M35	open_cluster	92.27108	24.33864	5.6	24.0	24.0	0	Gem	
+NGC 5460		open_cluster	211.86588	-48.34253	5.6	13.2	13.2	0	Cen	
+NGC 6067		open_cluster	243.29604	-54.21894	5.6	8.1	8.1	0	Nor	
+NGC 6273	M19	globular_cluster	255.65700	-26.26794	5.6	7.5	7.5	0	Oph	
+NGC 7686		open_cluster	352.53075	49.13411	5.6	3.6	3.6	0	And	
+NGC 752		open_cluster	29.39508	37.83339	5.7	39.0	39.0	0	And	
+NGC 6402	M14	globular_cluster	264.40067	-3.24592	5.7	9.9	9.9	0	Oph	
+NGC 598	M33	galaxy	23.46204	30.66022	5.8	62.1	36.7	23	Tri	Triangulum Galaxy
+NGC 1788		nebula	76.72175	-3.34097	5.8	2.0	2.0	0	Ori	
+NGC 2477		open_cluster	118.04075	-38.53325	5.8	18.6	18.6	0	Pup	
+NGC 2548	M48	open_cluster	123.42992	-5.75044	5.8	28.2	28.2	0	Hya	
+NGC 6124		open_cluster	246.33358	-40.65369	5.8	13.5	13.5	0	Sco	
+NGC 6205	M13	globular_cluster	250.42346	36.46131	5.8	16.5	16.5	0	Her	Hercules Globular Cluster
+NGC 6523	M8	nebula	270.92196	-24.38017	5.8	45.0	30.0	0	Sgr	Lagoon Nebula
+NGC 6705	M11	open_cluster	282.77496	-6.27003	5.8	9.0	9.0	0	Sct	Amas de l'Ecu de Sobieski
+NGC 2169		open_cluster	92.10146	13.96486	5.9	7.2	7.2	0	Ori	
+NGC 2323	M50	open_cluster	105.66863	-8.36403	5.9	14.1	14.1	0	Mon	
+NGC 5281		open_cluster	206.64646	-62.91653	5.9	6.9	6.9	0	Cen	
+NGC 6250		cluster_nebula	254.48362	-45.93664	5.9	9.6	9.6	0	Ara	
+NGC 6531	M21	open_cluster	271.05604	-22.49006	5.9	6.0	6.0	0	Sgr	
+IC 4703		nebula	274.73425	-13.84539	6.0	5.0	5.0	90	Se2	Eagle Nebula
+NGC 1960	M36	open_cluster	84.07392	34.14075	6.0	7.2	7.2	0	Aur	
+NGC 2238		nebula	97.66821	5.01306	6.0	80.0	60.0	0	Mon	Rosette Nebula
+NGC 2301		open_cluster	102.93875	0.45919	6.0	10.2	10.2	0	Mon	Great Bird Cluster
+NGC 3228		open_cluster	155.34267	-51.72258	6.0	6.6	6.6	0	Vel	
+NGC 5316		open_cluster	208.48842	-61.86911	6.0	9.9	9.9	0	Cen	
+NGC 5904	M5	globular_cluster	229.64063	2.08269	6.0	15.0	15.0	0	Se1	
+NGC 6322		open_cluster	259.60746	-42.93403	6.0	6.3	6.3	0	Sco	
+NGC 6605		open_cluster	274.09033	-15.01519	6.0	6.3	6.3	0	Se2	
+NGC 6611	M16	nebula	274.70071	-13.80722	6.0	120.0	25.0	0	Se2	Eagle Nebula
+IC 1287		nebula	277.85704	-10.79581	6.1	20.0	10.0	0	Sct	
+NGC 1746		open_cluster	75.95913	23.76764	6.1	18.0	18.0	0	Tau	
+NGC 2437	M46	open_cluster	115.44508	-14.81000	6.1	21.0	21.0	0	Pup	
+NGC 2669		open_cluster	131.59404	-52.94753	6.1	8.4	8.4	0	Vel	
+NGC 6218	M12	globular_cluster	251.81050	-1.94783	6.1	11.1	11.1	0	Oph	
+NGC 7160		open_cluster	328.41779	62.60331	6.1	4.2	4.2	0	Cep	
+NGC 1545		open_cluster	65.23442	50.25533	6.2	4.2	4.2	0	Per	
+NGC 2447	M93	open_cluster	116.12179	-23.85308	6.2	15.0	15.0	0	Pup	
+NGC 7089	M2	globular_cluster	323.36254	-0.82331	6.2	8.4	8.4	0	Aqr	
+NGC 2546		open_cluster	123.06512	-37.59431	6.3	16.5	16.5	0	Pup	
+NGC 5617		open_cluster	217.43362	-60.71083	6.3	5.1	5.1	0	Cen	
+NGC 6752		globular_cluster	287.71575	-59.98186	6.3	13.2	13.2	0	Pav	
+NGC 6940		open_cluster	308.61121	28.28272	6.3	10.8	10.8	0	Vul	
+NGC 7078	M15	globular_cluster	322.49325	12.16683	6.3	11.1	11.1	0	Peg	
+NGC 457		open_cluster	19.88604	58.29069	6.4	7.8	7.8	0	Cas	Owl Cluster
+NGC 1528		open_cluster	63.82863	51.21147	6.4	9.6	9.6	0	Per	
+NGC 1647		open_cluster	71.48154	19.09511	6.4	27.0	27.0	0	Tau	
+NGC 1662		open_cluster	72.12062	10.93039	6.4	13.8	13.8	0	Ori	
+NGC 1912	M38	open_cluster	82.17704	35.85492	6.4	9.6	9.6	0	Aur	
+NGC 5272	M3	globular_cluster	205.54679	28.37544	6.4	16.2	16.2	0	CVn	
+NGC 6242		open_cluster	253.88933	-39.46094	6.4	6.6	6.6	0	Sco	
+NGC 7243		open_cluster	333.78575	49.89750	6.4	15.0	15.0	0	Lac	
+IC 1805		cluster_nebula	38.17296	61.45689	6.5	60.0	60.0	0	Cas	
+IC 1848		cluster_nebula	42.79413	60.40247	6.5	40.0	10.0	0	Cas	
+NGC 129		open_cluster	7.49246	60.21117	6.5	5.4	5.4	0	Cas	
+NGC 654		open_cluster	25.99763	61.88272	6.5	6.3	6.3	0	Cas	
+NGC 2354		open_cluster	108.52196	-25.68892	6.5	4.8	4.8	0	CMa	
+NGC 2520		open_cluster	121.24242	-28.14667	6.5	9.3	9.3	0	Pup	
+NGC 2539		open_cluster	122.65408	-12.82067	6.5	12.3	12.3	0	Pup	
+NGC 5822		open_cluster	226.08854	-54.39642	6.5	18.0	18.0	0	Lup	
+NGC 6266	M62	globular_cluster	255.30250	-30.11236	6.5	7.8	7.8	0	Oph	
+NGC 6341	M92	globular_cluster	259.28029	43.13653	6.5	14.4	14.4	0	Her	
+NGC 6809	M55	globular_cluster	294.99750	-30.96208	6.5	12.0	12.0	0	Sgr	
+NGC 362		globular_cluster	15.80929	-70.84822	6.6	8.7	8.7	0	Tuc	
+NGC 1444		open_cluster	57.37033	52.65533	6.6	3.6	3.6	0	Per	
+NGC 3572		open_cluster	167.58000	-60.24836	6.6	4.1	4.1	0	Car	
+NGC 6169		open_cluster	248.51929	-44.04564	6.6	4.2	4.2	0	Nor	
+NGC 6913	M29	open_cluster	305.99071	38.50767	6.6	3.6	3.6	0	Cyg	
+NGC 1027		open_cluster	40.64608	61.59436	6.7	7.8	7.8	0	Cas	
+NGC 1342		open_cluster	52.91717	37.37939	6.7	6.3	6.3	0	Per	
+NGC 2129		open_cluster	90.27725	23.32217	6.7	3.9	3.9	0	Gem	
+NGC 2343		open_cluster	107.02833	-10.61681	6.7	7.5	7.5	0	Mon	
+NGC 2423		open_cluster	114.27804	-13.87150	6.7	11.7	11.7	0	Pup	
+NGC 3324		cluster_nebula	159.31754	-58.61956	6.7	4.8	4.8	0	Car	
+NGC 6164		nebula	248.42433	-48.08006	6.7	1.4	0.6	0	Nor	
+NGC 6165		nebula	248.51438	-48.15050	6.7	2.5	0.5	0	Nor	
+NGC 6167		open_cluster	248.64575	-49.77189	6.7	7.2	7.2	0	Nor	
+NGC 6709		open_cluster	282.82892	10.31875	6.7	8.7	8.7	0	Aql	
+NGC 7789		open_cluster	359.35025	56.70828	6.7	14.4	14.4	0	Cas	
+NGC 2175		cluster_nebula	92.41479	20.48758	6.8	5.4	5.4	0	Ori	
+NGC 6811		open_cluster	294.32463	46.38883	6.8	7.2	7.2	0	Cyg	
+IC 4651		open_cluster	261.20475	-49.93825	6.9	9.6	9.6	0	Ara	
+NGC 1502		open_cluster	61.95542	62.33153	6.9	10.2	10.2	0	Cam	
+NGC 2439		open_cluster	115.18921	-31.69242	6.9	8.7	8.7	0	Pup	
+NGC 2682	M67	open_cluster	132.83388	11.81194	6.9	33.0	33.0	0	Cnc	
+NGC 3031	M81	galaxy	148.88821	69.06531	6.9	21.6	11.2	157	UMa	Bode's Galaxy
+NGC 4609		open_cluster	190.57012	-62.99575	6.9	5.4	5.4	0	Cru	Coalsack Cluster
+NGC 5986		globular_cluster	236.51433	-37.78614	6.9	5.4	5.4	0	Lup	
+NGC 6613	M18	open_cluster	274.99371	-17.10197	6.9	6.0	6.0	0	Sgr	
+NGC 6626	M28	globular_cluster	276.13704	-24.86983	6.9	5.1	5.1	0	Sgr	
+NGC 7654	M52	open_cluster	351.20167	61.59317	6.9	9.9	9.9	0	Cas	
+IC 444		nebula	94.64167	23.31333	7.0	8.0	4.0	0	Gem	
+NGC 225		open_cluster	10.90158	61.76694	7.0	4.2	4.2	0	Cas	
+NGC 1582		open_cluster	67.94496	43.78483	7.0	7.8	7.8	0	Per	
+NGC 1807		open_cluster	77.68762	16.51275	7.0	5.4	5.4	0	Tau	
+NGC 1857		open_cluster	80.02317	39.34361	7.0	4.5	4.5	0	Aur	
+NGC 1973		nebula	83.76992	-4.73178	7.0	5.0	5.0	0	Ori	
+NGC 1975		nebula	83.82450	-4.68522	7.0	10.0	5.0	0	Ori	
+NGC 2571		open_cluster	124.73479	-29.74928	7.0	7.2	7.2	0	Pup	
+NGC 6618	M17	nebula	275.19629	-16.17153	7.0	12.6	12.6	0	Sgr	Checkmark Nebula
+NGC 6960		supernova_remnant	311.49242	30.59514	7.0	210.0	160.0	0	Cyg	Veil Nebula
+NGC 6992		supernova_remnant	314.07946	31.74275	7.0	60.0	8.0	0	Cyg	Eastern Veil
+NGC 6995		supernova_remnant	314.29483	31.23517	7.0	12.0	12.0	0	Cyg	Eastern Veil
+NGC 7063		open_cluster	321.09042	36.48750	7.0	6.3	6.3	0	Cyg	
+NGC 663		open_cluster	26.56687	61.21819	7.1	6.0	6.0	0	Cas	
+NGC 2353		open_cluster	108.62629	-10.26586	7.1	6.6	6.6	0	Mon	
+NGC 6823		cluster_nebula	295.79121	23.29994	7.1	6.0	6.0	0	Vul	
+NGC 7099	M30	globular_cluster	325.09175	-23.17908	7.1	9.0	9.0	0	Cap	
+IC 5146		cluster_nebula	328.36983	47.26692	7.2	10.0	10.0	0	Cyg	Cocoon Nebula
+NGC 2070		nebula	84.67650	-69.10089	7.2	16.0	16.0	0	Dor	30 Dor Cluster
+NGC 2335		open_cluster	106.70604	-10.02864	7.2	8.7	8.7	0	Mon	
+NGC 2360		open_cluster	109.42967	-15.64131	7.2	9.0	9.0	0	CMa	Caroline's Cluster
+NGC 2910		open_cluster	142.62092	-52.91400	7.2	4.8	4.8	0	Vel	
+NGC 4463		open_cluster	187.48008	-64.78967	7.2	4.8	4.8	0	Mus	
+NGC 5128		galaxy	201.36508	-43.01911	7.2	25.9	19.8	33	Cen	Centaurus A
+NGC 5236	M83	galaxy	204.25396	-29.86542	7.2	13.6	13.2	45	Hya	Southern Pinwheel Galaxy
+NGC 6134		open_cluster	246.94375	-49.15117	7.2	6.9	6.9	0	Nor	
+NGC 6178		open_cluster	248.94687	-45.64375	7.2	6.9	6.9	0	Sco	
+NGC 6208		open_cluster	252.36746	-53.72833	7.2	8.4	8.4	0	Ara	
+NGC 6235		globular_cluster	253.35567	-22.17744	7.2	4.2	4.2	0	Oph	
+NGC 6425		open_cluster	266.75700	-31.52939	7.2	4.8	4.8	0	Sco	
+NGC 7023		nebula	315.39842	68.16956	7.2	10.0	8.0	0	Cep	Iris Nebula
+NGC 7082		open_cluster	322.32392	47.12628	7.2	9.0	9.0	0	Cyg	
+NGC 7380		cluster_nebula	341.83754	58.13242	7.2	25.0	20.0	0	Cep	
+IC 4996		open_cluster	304.13862	37.55528	7.3	6.0	6.0	0	Cyg	
+NGC 2251		open_cluster	98.66033	8.36639	7.3	5.7	5.7	0	Mon	
+NGC 2409		open_cluster	112.90300	-17.19042	7.3	0.1	0.1	0	Pup	
+NGC 2482		open_cluster	118.79321	-24.25464	7.3	6.6	6.6	0	Pup	
+NGC 2645		open_cluster	129.76300	-46.22731	7.3	6.6	6.6	0	Vel	
+NGC 6093	M80	globular_cluster	244.26046	-22.97511	7.3	5.7	5.7	0	Sco	
+NGC 6819		open_cluster	295.32538	40.18675	7.3	6.9	6.9	0	Cyg	Foxhead Cluster
+NGC 7293		planetary_nebula	337.41071	-20.83733	7.3	16.3	16.3	0	Aqr	Helix Nebula
+IC 2488		open_cluster	141.90929	-57.00694	7.4	7.2	7.2	0	Vel	
+NGC 581	M103	open_cluster	23.34088	60.65800	7.4	4.5	4.5	0	Cas	
+NGC 2384		open_cluster	111.29096	-21.01986	7.4	4.8	4.8	0	CMa	
+NGC 2396		open_cluster	112.01217	-11.71967	7.4	6.6	6.6	0	Pup	
+NGC 2567		open_cluster	124.64658	-30.63561	7.4	6.0	6.0	0	Pup	
+NGC 3330		open_cluster	159.68929	-54.13072	7.4	5.1	5.1	0	Vel	
+NGC 4103		open_cluster	181.66487	-61.25008	7.4	7.8	7.8	0	Cru	
+NGC 4349		open_cluster	186.02517	-61.87044	7.4	6.3	6.3	0	Cru	
+NGC 6200		open_cluster	251.03063	-47.46267	7.4	8.1	8.1	0	Ara	
+NGC 6284		globular_cluster	256.11979	-24.76433	7.4	6.6	6.6	0	Oph	
+NGC 6356		globular_cluster	260.89579	-17.81303	7.4	5.4	5.4	0	Oph	
+NGC 6853	M27	planetary_nebula	299.90158	22.72103	7.4	6.7	6.7	0	Vul	Dumbbell Nebula
+NGC 6888		nebula	303.02729	38.35494	7.4	20.0	10.0	0	Cyg	Crescent Nebula
+NGC 6910		open_cluster	305.80021	40.77861	7.4	6.3	6.3	0	Cyg	
+NGC 1893		open_cluster	80.68392	33.41203	7.5	6.0	6.0	0	Aur	
+NGC 2286		open_cluster	101.91737	-3.14767	7.5	5.4	5.4	0	Mon	
+NGC 6716		open_cluster	283.64321	-19.90108	7.5	7.2	7.2	0	Sgr	
+NGC 6755		open_cluster	286.95438	4.26642	7.5	6.0	6.0	0	Aql	
+NGC 957		open_cluster	38.32929	57.56969	7.6	10.2	10.2	0	Per	
+NGC 1664		open_cluster	72.77263	43.67617	7.6	11.4	11.4	0	Aur	
+NGC 2483		open_cluster	118.91163	-27.88683	7.6	3.3	3.3	0	Pup	
+NGC 2506		open_cluster	120.00742	-10.76964	7.6	10.8	10.8	0	Mon	
+NGC 2533		open_cluster	121.76708	-29.88386	7.6	5.0	5.0	0	Pup	
+NGC 3247		nebula	156.05833	-57.76333	7.6	5.0	5.0	0	Car	
+NGC 3680		open_cluster	171.40450	-43.25011	7.6	5.7	5.7	0	Cen	
+NGC 6520		open_cluster	270.85058	-27.88611	7.6	5.4	5.4	0	Sgr	
+NGC 6637	M69	globular_cluster	277.84679	-32.34797	7.6	5.7	5.7	0	Sgr	
+NGC 6866		open_cluster	300.97992	44.15911	7.6	5.1	5.1	0	Cyg	
+NGC 7039		open_cluster	317.69917	45.62181	7.6	7.8	7.8	0	Cyg	
+IC 447		nebula	97.75133	9.89744	7.7	25.0	20.0	0	Mon	
+IC 1284		nebula	274.41512	-19.67203	7.7	17.0	15.1	0	Sgr	
+NGC 1778		open_cluster	77.02375	37.02283	7.7	4.5	4.5	0	Aur	
+NGC 1817		open_cluster	78.10946	16.68408	7.7	9.3	9.3	0	Tau	
+NGC 2252		open_cluster	98.67904	5.36625	7.7	6.6	6.6	0	Mon	
+NGC 2345		open_cluster	107.07829	-13.19375	7.7	6.9	6.9	0	CMa	
+NGC 3242		planetary_nebula	156.19200	-18.64222	7.7	0.4	0.4	0	Hya	Jupiter's Ghost Nebula
+NGC 3519		open_cluster	166.01154	-61.36825	7.7	4.8	4.8	0	Car	
+NGC 6715	M54	globular_cluster	283.76363	-30.47850	7.7	5.1	5.1	0	Sgr	
+NGC 7209		open_cluster	331.28267	46.48353	7.7	6.0	6.0	0	Lac	
+NGC 7234		open_cluster	333.10425	57.27133	7.7	2.4	2.4	0	Cep	
+NGC 2670		open_cluster	131.37283	-48.79164	7.8	4.2	4.2	0	Vel	
+NGC 5024	M53	globular_cluster	198.23012	18.16911	7.8	9.0	9.0	0	Com	
+NGC 6664		open_cluster	279.13896	-8.22075	7.8	6.0	6.0	0	Sct	
+NGC 6834		open_cluster	298.05233	29.40817	7.8	4.5	4.5	0	Cyg	
+NGC 6939		open_cluster	307.87554	60.66208	7.8	12.0	12.0	0	Cep	
+NGC 659		open_cluster	26.09579	60.66917	7.9	4.2	4.2	0	Cas	
+NGC 744		open_cluster	29.62467	55.47461	7.9	11.7	11.7	0	Per	
+NGC 2367		open_cluster	110.01892	-21.88408	7.9	5.4	5.4	0	CMa	
+NGC 2414		open_cluster	113.30333	-15.45386	7.9	5.4	5.4	0	Pup	
+NGC 2489		open_cluster	119.06225	-30.06083	7.9	4.2	4.2	0	Pup	
+NGC 5457	M101	galaxy	210.80225	54.34894	7.9	24.0	23.1	28	UMa	
+NGC 5823		open_cluster	226.37763	-55.60375	7.9	3.9	3.9	0	Cir	
+NGC 6171	M107	globular_cluster	248.13300	-13.05364	7.9	7.8	7.8	0	Oph	
+NGC 6681	M70	globular_cluster	280.80267	-32.29189	7.9	6.6	6.6	0	Sgr	
+NGC 6830		open_cluster	297.74825	23.10014	7.9	4.2	4.2	0	Vul	
+NGC 7510		open_cluster	347.76575	60.57089	7.9	3.9	3.9	0	Cep	
+IC 5070		nebula	312.75300	44.40150	8.0	60.0	50.0	0	Cyg	Pelican Nebula
+NGC 2068	M78	nebula	86.69092	0.07931	8.0	4.5	4.5	0	Ori	
+NGC 2071		cluster_nebula	86.78025	0.29425	8.0	7.0	5.0	0	Ori	
+NGC 2374		open_cluster	110.98363	-13.26336	8.0	9.0	9.0	0	CMa	
+NGC 2395		open_cluster	111.80354	13.60819	8.0	4.6	4.6	0	Gem	
+NGC 4590	M68	globular_cluster	189.86671	-26.74303	8.0	6.6	6.6	0	Hya	
+NGC 6259		open_cluster	255.18917	-44.65497	8.0	6.0	6.0	0	Sco	
+NGC 6546		open_cluster	271.84396	-23.29622	8.0	6.9	6.9	0	Sgr	
+NGC 6647		open_cluster	278.20558	-17.22867	8.0	3.6	3.6	0	Sgr	
+NGC 6883		open_cluster	302.83229	35.83219	8.0	4.5	4.5	0	Cyg	
+NGC 7009		planetary_nebula	316.04496	-11.36325	8.0	0.7	0.5	70	Aqr	Saturn Nebula
+M40	M40	asterism	185.59990	58.08330	8.0	0.0	0.0	0		
+NGC 188		open_cluster	11.86471	85.26964	8.1	17.7	17.7	0	Cep	
+NGC 221	M32	galaxy	10.67429	40.86528	8.1	7.7	4.9	170	And	
+NGC 288		globular_cluster	13.19771	-26.58989	8.1	9.6	9.6	0	Scl	
+NGC 3918		planetary_nebula	177.57479	-57.18233	8.1	0.3	0.3	0	Cen	Blue Planetary
+NGC 6152		open_cluster	248.19008	-52.64400	8.1	6.6	6.6	0	Nor	
+NGC 6572		planetary_nebula	273.02587	6.85372	8.1	0.2	0.2	0	Oph	
+IC 2714		open_cluster	169.36396	-62.72511	8.2	7.2	7.2	0	Car	
+NGC 205	M110	galaxy	10.09200	41.68531	8.2	16.2	9.6	170	And	
+NGC 637		open_cluster	25.76296	64.03656	8.2	4.5	4.5	0	Cas	
+NGC 1904	M79	globular_cluster	81.04413	-24.52422	8.2	7.2	7.2	0	Lep	
+NGC 1907		open_cluster	82.01896	35.32567	8.2	5.4	5.4	0	Aur	
+NGC 1968		asterism	81.84212	-67.46383	8.2	5.0	2.7	70	Dor	
+NGC 3496		open_cluster	164.89087	-60.33686	8.2	6.0	6.0	0	Car	
+NGC 3590		open_cluster	168.24571	-60.78903	8.2	5.1	5.1	0	Car	
+NGC 4736	M94	galaxy	192.72108	41.12044	8.2	7.7	6.7	105	CVn	
+NGC 6204		open_cluster	251.53958	-47.01697	8.2	4.5	4.5	0	Ara	
+NGC 6249		open_cluster	254.42292	-44.81189	8.2	7.6	7.6	0	Sco	
+NGC 6451		open_cluster	267.66933	-30.21161	8.2	7.2	7.2	0	Sco	
+NGC 6469		open_cluster	268.30054	-22.27511	8.2	9.0	9.0	0	Sgr	
+NGC 6584		globular_cluster	274.65688	-52.21517	8.2	5.1	5.1	0	Tel	
+NGC 6743		open_cluster	285.33612	29.27747	8.2	6.9	6.9	0	Lyr	
+NGC 6838	M71	globular_cluster	298.44212	18.77839	8.2	6.9	6.9	0	Sge	
+NGC 2420		open_cluster	114.59958	21.57408	8.3	7.5	7.5	0	Gem	
+NGC 2421		open_cluster	114.04921	-20.61225	8.3	5.1	5.1	0	Pup	
+NGC 2453		open_cluster	116.89221	-27.19481	8.3	3.0	3.0	0	Pup	
+NGC 2925		open_cluster	143.29550	-53.39597	8.3	7.5	7.5	0	Vel	
+NGC 3034	M82	galaxy	148.96971	69.67939	8.3	11.0	5.1	66	UMa	Cigar Galaxy
+NGC 3960		open_cluster	177.63838	-55.66983	8.3	6.0	6.0	0	Cen	
+NGC 4472	M49	galaxy	187.44483	8.00047	8.3	10.2	8.4	156	Vir	
+NGC 6738		asterism	285.33983	11.61561	8.3	5.4	5.4	0	Aql	
+NGC 6864	M75	globular_cluster	301.52017	-21.92222	8.3	3.6	3.6	0	Sgr	
+NGC 7062		open_cluster	320.86450	46.37853	8.3	3.6	3.6	0	Cyg	
+NGC 7662		planetary_nebula	351.47458	42.53494	8.3	0.3	0.3	0	And	Copeland's Blue Snowball
+IC 2157		open_cluster	91.19825	24.07103	8.4	2.7	2.7	0	Gem	
+NGC 1245		open_cluster	48.67275	47.23869	8.4	11.4	11.4	0	Per	
+NGC 1513		open_cluster	62.47792	49.51728	8.4	5.1	5.1	0	Per	
+NGC 1952	M1	supernova_remnant	83.63321	22.01447	8.4	8.0	4.0	0	Tau	Crab Nebula
+NGC 2055		asterism	84.18637	-69.49864	8.4	1.9	1.3	120	Dor	
+NGC 2215		open_cluster	95.20521	-7.28378	8.4	8.4	8.4	0	Mon	
+NGC 2324		open_cluster	106.03317	1.04461	8.4	8.7	8.7	0	Mon	
+NGC 2383		open_cluster	111.16625	-20.94764	8.4	4.2	4.2	0	CMa	
+NGC 2403		galaxy	114.21417	65.60256	8.4	19.9	10.1	126	Cam	
+NGC 2627		open_cluster	129.31225	-29.95042	8.4	5.4	5.4	0	Pyx	
+NGC 4439		open_cluster	187.10979	-60.10322	8.4	4.5	4.5	0	Cru	
+NGC 5194	M51	galaxy	202.46962	47.19517	8.4	13.7	11.7	163	CVn	Whirlpool Galaxy
+NGC 5925		open_cluster	231.86175	-54.52878	8.4	4.8	4.8	0	Nor	
+NGC 6333	M9	globular_cluster	259.79908	-18.51625	8.4	6.9	6.9	0	Oph	
+NGC 6779	M56	globular_cluster	289.14796	30.18450	8.4	5.8	5.8	0	Lyr	
+NGC 7086		open_cluster	322.61479	51.60053	8.4	4.8	4.8	0	Cyg	
+NGC 7261		open_cluster	335.02662	58.05183	8.4	6.9	6.9	0	Cep	
+NGC 55		galaxy	3.72333	-39.19664	8.5	29.9	3.0	101	Scl	
+NGC 1316		galaxy	50.67383	-37.20822	8.5	13.5	7.7	50	For	Fornax A
+NGC 2074		cluster_nebula	84.76492	-69.49811	8.5	4.0	3.4	50	Dor	
+NGC 2194		open_cluster	93.44129	12.80667	8.5	8.7	8.7	0	Ori	
+NGC 2236		open_cluster	97.41542	6.83069	8.5	5.4	5.4	0	Mon	
+NGC 2247		nebula	98.27167	10.32225	8.5	2.0	2.0	0	Mon	
+NGC 2331		open_cluster	106.74929	27.26158	8.5	4.8	4.8	0	Gem	
+NGC 4826	M64	galaxy	194.18183	21.68297	8.5	10.5	5.3	114	Com	Black Eye Galaxy
+NGC 5897		globular_cluster	229.35167	-21.01011	8.5	9.9	9.9	0	Lib	
+NGC 6031		open_cluster	241.89742	-54.01494	8.5	4.8	4.8	0	Nor	
+NGC 6192		open_cluster	250.09946	-43.36681	8.5	7.5	7.5	0	Sco	
+NGC 6396		open_cluster	264.40142	-35.02586	8.5	3.3	3.3	0	Sco	
+NGC 6514	M20	nebula	270.67546	-22.97189	8.5	28.0	28.0	0	Sgr	Trifid Nebula
+NGC 6645		open_cluster	278.15792	-16.88389	8.5	5.4	5.4	0	Sgr	
+NGC 7027		planetary_nebula	316.75637	42.23653	8.5	0.2	0.2	0	Cyg	
+NGC 7790		open_cluster	359.60108	61.20831	8.5	3.6	3.6	0	Cas	
+IC 4499		globular_cluster	225.08021	-82.21350	8.6	5.1	5.1	0	Aps	
+NGC 1261		globular_cluster	48.06392	-55.21681	8.6	5.1	5.1	0	Hor	
+NGC 2158		open_cluster	91.85671	24.09617	8.6	8.4	8.4	0	Gem	
+NGC 2204		open_cluster	93.88425	-18.66586	8.6	6.3	6.3	0	CMa	
+NGC 2659		open_cluster	130.63758	-45.00053	8.6	5.1	5.1	0	Vel	
+NGC 4594	M104	galaxy	189.99762	-11.62306	8.6	8.4	4.9	90	Vir	Sombrero Galaxy
+NGC 4815		open_cluster	194.49321	-64.96175	8.6	3.9	3.9	0	Mus	
+NGC 5055	M63	galaxy	198.95554	42.02928	8.6	11.8	7.2	103	CVn	Sunflower Galaxy
+NGC 6568		open_cluster	273.18437	-21.62803	8.6	7.8	7.8	0	Sgr	
+NGC 300		galaxy	13.72283	-37.68439	8.7	19.4	13.1	114	Scl	
+NGC 1269		galaxy	49.32746	-41.10806	8.7	11.2	9.9	156	Eri	
+NGC 2186		open_cluster	93.02971	5.45858	8.7	4.2	4.2	0	Ori	
+IC 1369		open_cluster	318.03767	47.76850	8.8	5.1	5.1	0	Cyg	
+NGC 189		open_cluster	9.89875	61.09447	8.8	2.7	2.7	0	Cas	
+NGC 436		open_cluster	18.99075	58.81711	8.8	5.7	5.7	0	Cas	
+NGC 2660		open_cluster	130.65829	-47.20067	8.8	3.6	3.6	0	Vel	
+NGC 3033		open_cluster	147.14600	-56.43006	8.8	4.8	4.8	0	Vel	
+NGC 4052		open_cluster	180.52163	-63.22347	8.8	5.1	5.1	0	Cru	
+NGC 4649	M60	galaxy	190.91658	11.55269	8.8	6.8	5.5	105	Vir	
+NGC 5749		open_cluster	222.22475	-54.49769	8.8	7.2	7.2	0	Lup	
+NGC 6400		open_cluster	265.05333	-36.94772	8.8	6.0	6.0	0	Sco	
+NGC 6720	M57	planetary_nebula	283.39587	33.02858	8.8	1.3	1.3	0	Lyr	Ring Nebula
+NGC 6802		open_cluster	292.64600	20.26097	8.8	4.5	4.5	0	Vul	
+NGC 956		open_cluster	38.12875	44.59347	8.9	4.5	4.5	0	And	
+NGC 1955		nebula	81.54150	-67.49739	8.9	4.0	3.6	20	Dor	
+NGC 2250		open_cluster	98.45783	-5.08444	8.9	5.1	5.1	0	Mon	
+NGC 2298		globular_cluster	102.24667	-36.00531	8.9	4.8	4.8	0	Pup	
+NGC 2299		open_cluster	102.97367	-7.08272	8.9	4.8	4.8	0	Mon	
+NGC 2903		galaxy	143.04212	21.50083	8.9	11.9	5.3	22	Leo	
+NGC 3627	M66	galaxy	170.06233	12.99153	8.9	10.3	4.6	168	Leo	
+NGC 4337		open_cluster	186.01379	-58.12378	8.9	6.6	6.6	0	Cru	
+NGC 4406	M86	galaxy	186.54892	12.94622	8.9	11.5	8.4	128	Vir	
+NGC 4852		open_cluster	195.01829	-59.60944	8.9	5.4	5.4	0	Cen	
+NGC 6649		open_cluster	278.36650	-10.40281	8.9	5.6	5.6	0	Sct	
+NGC 6694	M26	open_cluster	281.32775	-9.38361	8.9	6.0	6.0	0	Sct	
+IC 1434		open_cluster	332.67567	52.85008	9.0	4.8	4.8	0	Lac	
+NGC 1850		globular_cluster	77.18638	-68.76167	9.0	3.0	3.0	0	Dor	
+NGC 1982	M43	nebula	83.88075	-5.26747	9.0	20.0	15.0	0	Ori	Mairan's Nebula
+NGC 2014		nebula	83.08279	-67.68983	9.0	5.1	3.5	60	Dor	
+NGC 2180		open_cluster	92.40104	4.71161	9.0	4.2	4.2	0	Ori	
+NGC 2182		nebula	92.37896	-6.32644	9.0	3.0	2.0	0	Mon	
+NGC 4486	M87	galaxy	187.70592	12.39111	9.0	7.1	6.7	153	Vir	Virgo Galaxy
+NGC 5999		open_cluster	238.03596	-56.47281	9.0	3.3	3.3	0	Nor	
+NGC 6316		globular_cluster	259.15587	-28.14003	9.0	4.8	4.8	0	Oph	
+NGC 6543		planetary_nebula	269.63912	66.63319	9.0	0.9	0.9	0	Dra	Cat's Eye Nebula
+NGC 6625		open_cluster	275.69708	-11.95500	9.0	6.0	6.0	0	Sct	
+NGC 6981	M72	globular_cluster	313.36629	-12.53706	9.0	4.5	4.5	0	Aqr	
+IC 1442		open_cluster	334.00554	53.99133	9.1	4.2	4.2	0	Lac	
+NGC 146		open_cluster	8.26642	63.30900	9.1	3.6	3.6	0	Cas	
+NGC 2112		open_cluster	88.43837	0.41081	9.1	21.0	21.0	0	Ori	
+NGC 2254		open_cluster	98.95692	7.67328	9.1	4.2	4.2	0	Mon	
+NGC 3115		galaxy	151.30825	-7.71858	9.1	7.1	3.0	43	Sex	Spindle Galaxy
+NGC 3521		galaxy	166.45242	-0.03586	9.1	8.3	4.5	162	Leo	
+NGC 4382	M85	galaxy	186.35046	18.19150	9.1	7.0	5.3	12	Com	
+NGC 5168		open_cluster	202.77188	-60.93922	9.1	4.2	4.2	0	Cen	
+NGC 6553		globular_cluster	272.32283	-25.90786	9.1	5.4	5.4	0	Sgr	
+NGC 6946		galaxy	308.71800	60.15392	9.1	11.4	10.8	52	Cyg	Fireworks Galaxy
+NGC 7031		open_cluster	316.80229	50.87556	9.1	3.9	3.9	0	Cyg	
+IC 127		galaxy	22.44838	-6.98006	9.2	1.7	0.5	110	Cet	
+NGC 185		galaxy	9.74154	48.33739	9.2	12.9	10.8	38	Cas	
+NGC 247		galaxy	11.78562	-20.76039	9.2	19.7	5.5	167	Cet	
+NGC 2050		asterism	84.16175	-69.38353	9.2	3.0	2.4	70	Dor	
+NGC 2587		open_cluster	125.85033	-29.50872	9.2	6.0	6.0	0	Pup	
+NGC 2658		open_cluster	130.86392	-32.65622	9.2	7.2	7.2	0	Pyx	
+NGC 3132		planetary_nebula	151.75721	-40.43658	9.2	0.5	0.5	0	Vel	Eight-Burst Nebula
+NGC 3368	M96	galaxy	161.69058	11.81994	9.2	8.3	5.5	5	Leo	
+NGC 4631		galaxy	190.53337	32.54150	9.2	14.4	2.2	86	CVn	Whale Galaxy
+NGC 6704		open_cluster	282.69071	-5.20542	9.2	3.3	3.3	0	Sct	
+NGC 6744		galaxy	287.44208	-63.85753	9.2	15.7	9.8	15	Pav	
+NGC 7245		open_cluster	333.79796	54.34256	9.2	3.9	3.9	0	Lac	
+NGC 381		open_cluster	17.07504	61.58328	9.3	6.0	6.0	0	Cas	
+NGC 628	M74	galaxy	24.17396	15.78367	9.3	9.9	9.3	87	Psc	
+NGC 1068	M77	galaxy	40.66963	-0.01328	9.3	6.1	5.6	12	Cet	
+NGC 1553		galaxy	64.04362	-55.78014	9.3	6.2	4.3	150	Dor	
+NGC 2509		open_cluster	120.19925	-19.05053	9.3	4.8	4.8	0	Pup	
+NGC 3379	M105	galaxy	161.95663	12.58161	9.3	4.9	4.2	71	Leo	
+NGC 3623	M65	galaxy	169.73300	13.09236	9.3	7.6	2.0	173	Leo	
+NGC 4258	M106	galaxy	184.73958	47.30397	9.3	17.0	7.2	150	CVn	
+NGC 6818		planetary_nebula	295.99054	-14.15317	9.3	0.8	0.8	0	Sgr	Little Gem Nebula
+NGC 7142		open_cluster	326.28963	65.77444	9.3	9.6	9.6	0	Cep	
+NGC 7793		galaxy	359.45763	-32.59103	9.3	10.4	6.0	89	Scl	
+IC 418		planetary_nebula	81.86746	-12.69728	9.4	0.2	0.2	0	Lep	
+NGC 133		open_cluster	7.82067	63.35261	9.4	2.1	2.1	0	Cas	
+NGC 1360		planetary_nebula	53.31104	-25.87172	9.4	6.4	6.4	0	For	
+NGC 1399		galaxy	54.62096	-35.45067	9.4	8.5	7.7	150	For	
+NGC 1747		open_cluster	73.79575	-67.16889	9.4	4.4	4.4	0	Dor	
+NGC 1763		cluster_nebula	74.20496	-66.40908	9.4	5.2	3.6	70	Dor	
+NGC 2141		open_cluster	90.72942	10.44647	9.4	5.4	5.4	0	Ori	
+NGC 2243		open_cluster	97.39367	-31.28133	9.4	5.1	5.1	0	CMa	
+NGC 2440		planetary_nebula	115.48067	-18.20847	9.4	0.3	0.3	0	Pup	
+NGC 2997		galaxy	146.41163	-31.19108	9.4	10.3	6.2	97	Ant	
+NGC 3628		galaxy	170.07071	13.58969	9.4	11.0	3.4	104	Leo	
+NGC 4230		open_cluster	184.28904	-55.28614	9.4	5.4	5.4	0	Cen	
+NGC 4365		galaxy	186.11783	7.31767	9.4	5.1	3.7	40	Vir	
+NGC 4697		galaxy	192.14950	-5.80075	9.4	7.1	4.2	83	Vir	
+NGC 4725		galaxy	192.61075	25.50081	9.4	9.7	7.1	36	Com	
+NGC 6683		open_cluster	280.55821	-6.21225	9.4	3.0	3.0	0	Sct	
+NGC 6826		planetary_nebula	296.20046	50.52503	9.4	0.4	0.4	0	Cyg	Blinking Planetary
+NGC 7331		galaxy	339.26671	34.41553	9.4	9.3	3.8	170	Peg	
+NGC 7788		open_cluster	359.18992	61.39992	9.4	2.4	2.4	0	Cas	
+IC 1613		galaxy	16.19912	2.11778	9.5	18.3	17.1	50	Cet	
+NGC 559		open_cluster	22.38821	63.30144	9.5	9.0	9.0	0	Cas	
+NGC 1023		galaxy	40.10004	39.06328	9.5	7.4	3.1	87	Per	
+NGC 1313		galaxy	49.56687	-66.49825	9.5	11.1	9.1	27	Ret	
+NGC 1999		nebula	84.10563	-6.71586	9.5	2.0	2.0	0	Ori	
+NGC 2266		open_cluster	100.83004	26.96956	9.5	4.2	4.2	0	Gem	
+NGC 2451		open_cluster	116.31254	-37.96744	9.5	37.5	37.5	0	Pup	
+NGC 4321	M100	galaxy	185.72846	15.82181	9.5	6.1	5.6	108	Com	
+NGC 4569	M90	galaxy	189.20746	13.16294	9.5	9.1	3.8	22	Vir	
+NGC 4699		galaxy	192.25929	-8.66486	9.5	4.0	3.0	35	Vir	
+NGC 6268		open_cluster	255.54329	-39.72822	9.5	6.0	6.0	0	Sco	
+NGC 6569		globular_cluster	273.41112	-31.82767	9.5	4.5	4.5	0	Sgr	
+NGC 6791		open_cluster	290.22175	37.77189	9.5	6.3	6.3	0	Lyr	
+NGC 330		open_cluster	14.07354	-72.46294	9.6	2.8	2.5	120	Tuc	
+NGC 1398		galaxy	54.71721	-26.33783	9.6	7.0	4.9	100	For	
+NGC 1496		open_cluster	61.13287	52.66139	9.6	2.1	2.1	0	Per	
+NGC 1535		planetary_nebula	63.56571	-12.73939	9.6	0.8	0.8	0	Eri	
+NGC 2004		globular_cluster	82.67812	-67.28644	9.6	3.0	2.8	90	Dor	
+NGC 2042		open_cluster	84.03992	-68.92344	9.6	4.5	4.5	0	Dor	
+NGC 2060		supernova_remnant	84.44542	-69.17167	9.6	2.2	2.0	160	Dor	
+NGC 2100		globular_cluster	85.53779	-69.21183	9.6	2.5	2.5	0	Dor	
+NGC 2311		open_cluster	104.44813	-4.61133	9.6	6.0	6.0	0	Mon	
+NGC 2392		planetary_nebula	112.29483	20.91183	9.6	0.9	0.9	0	Gem	Eskimo Nebula
+NGC 2479		open_cluster	118.77529	-17.70781	9.6	6.3	6.3	0	Pup	
+NGC 3621		galaxy	169.56879	-32.81406	9.6	9.8	4.0	161	Hya	
+NGC 3923		galaxy	177.75704	-28.80603	9.6	6.9	4.5	48	Hya	
+NGC 4449		galaxy	187.04625	44.09364	9.6	4.7	2.7	51	CVn	
+NGC 4526		galaxy	188.51288	7.69953	9.6	9.6	3.3	113	Vir	
+NGC 4621	M59	galaxy	190.50933	11.64703	9.6	4.5	3.2	165	Vir	
+NGC 5195		galaxy	202.49829	47.26614	9.6	5.5	4.4	79	CVn	
+NGC 5824		globular_cluster	225.99433	-33.06814	9.6	5.1	5.1	0	Lup	
+NGC 6302		planetary_nebula	258.43596	-37.10314	9.6	0.7	0.7	0	Sco	Bug Nebula
+NGC 6507		open_cluster	269.96163	-17.45028	9.6	4.8	4.8	0	Sgr	
+NGC 7226		open_cluster	332.61204	55.39858	9.6	3.0	3.0	0	Cep	
+IC 342		galaxy	56.70208	68.09636	9.7	19.8	18.8	0	Cam	
+IC 4291		open_cluster	204.23504	-62.09311	9.7	5.1	5.1	0	Cen	
+NGC 147		galaxy	8.30050	48.50875	9.7	9.4	5.4	26	Cas	
+NGC 1395		galaxy	54.62396	-23.02753	9.7	4.7	4.0	105	Eri	
+NGC 1407		galaxy	55.04942	-18.58011	9.7	5.7	5.3	60	Eri	
+NGC 1566		galaxy	65.00175	-54.93781	9.7	7.2	5.0	45	Dor	
+NGC 1848		open_cluster	76.86317	-71.19536	9.7	2.2	2.0	140	Men	
+NGC 1910		cluster_nebula	79.67946	-69.23192	9.7	3.6	2.8	120	Dor	
+NGC 2355		open_cluster	109.24692	13.74986	9.7	6.0	6.0	0	Gem	
+NGC 2580		open_cluster	125.36625	-30.29347	9.7	3.0	3.0	0	Pup	
+NGC 2683		galaxy	133.17221	33.42175	9.7	9.5	2.7	44	Lyn	
+NGC 2867		planetary_nebula	140.35404	-58.31167	9.7	0.2	0.2	0	Car	
+NGC 3105		open_cluster	150.16467	-54.78769	9.7	4.1	4.1	0	Vel	
+NGC 3585		galaxy	168.32121	-26.75483	9.7	6.6	3.3	104	Hya	
+NGC 4125		galaxy	182.02508	65.17414	9.7	5.9	4.6	95	Dra	
+NGC 4490		galaxy	187.65100	41.64389	9.7	6.7	1.6	133	CVn	Cocoon Galaxy
+NGC 4753		galaxy	193.09213	-1.19969	9.7	6.5	3.1	86	Vir	
+NGC 5466		globular_cluster	211.36400	28.53450	9.7	6.6	6.6	0	Boo	
+NGC 6139		globular_cluster	246.91879	-38.84975	9.7	4.5	4.5	0	Sco	
+NGC 6210		planetary_nebula	251.12300	23.79983	9.7	0.5	0.5	0	Her	
+NGC 6638		globular_cluster	277.73438	-25.49642	9.7	4.2	4.2	0	Sgr	
+NGC 7067		open_cluster	321.09633	48.00925	9.7	2.4	2.4	0	Cyg	
+NGC 7128		open_cluster	325.99087	53.71514	9.7	3.0	3.0	0	Cyg	
+NGC 7295		open_cluster	337.01183	52.28908	9.7	2.7	2.7	0	Lac	
+NGC 103		open_cluster	6.31833	61.32347	9.8	2.7	2.7	0	Cas	
+NGC 1097		galaxy	41.57937	-30.27489	9.8	10.6	6.4	138	For	
+NGC 1549		galaxy	63.93804	-55.59225	9.8	5.1	4.3	138	Dor	
+NGC 1755		globular_cluster	73.81196	-68.20406	9.8	2.2	1.9	130	Dor	
+NGC 3184		galaxy	154.57025	41.42406	9.8	7.4	7.2	117	UMa	
+NGC 3351	M95	galaxy	160.99042	11.70381	9.8	7.2	4.5	11	Leo	
+NGC 4214		galaxy	183.91321	36.32689	9.8	6.8	5.3	128	CVn	
+NGC 4236		galaxy	184.17550	69.46258	9.8	23.5	6.8	161	Dra	
+NGC 4254	M99	galaxy	184.70667	14.41650	9.8	5.0	4.7	23	Com	Coma Pinwheel
+NGC 4372		globular_cluster	186.43908	-72.65908	9.8	12.0	12.0	0	Mus	
+NGC 4374	M84	galaxy	186.26558	12.88697	9.8	7.4	6.4	133	Vir	
+NGC 4494		galaxy	187.85042	25.77525	9.8	4.3	4.1	173	Com	
+NGC 5315		planetary_nebula	208.48704	-66.51417	9.8	0.1	0.1	0	Cir	
+NGC 5715		open_cluster	220.87371	-57.57703	9.8	3.6	3.6	0	Cir	
+NGC 6115		open_cluster	246.10992	-51.94825	9.8	4.5	4.5	0	Nor	
+NGC 6535		globular_cluster	270.96121	-0.29692	9.8	3.6	3.6	0	Se2	
+NGC 6590		nebula	274.27079	-19.86606	9.8	4.0	3.0	0	Sgr	
+NGC 6760		globular_cluster	287.80025	1.03047	9.8	5.4	5.4	0	Aql	
+NGC 1380		galaxy	54.11496	-34.97622	9.9	4.6	2.2	6	For	
+NGC 1404		galaxy	54.71633	-35.59439	9.9	5.0	4.4	163	Eri	
+NGC 1433		galaxy	55.50646	-47.22208	9.9	6.2	3.0	95	Hor	
+NGC 1761		asterism	74.15721	-66.47886	9.9	4.2	3.0	110	Dor	
+NGC 1858		cluster_nebula	77.46642	-68.89125	9.9	4.4	2.6	170	Dor	
+NGC 2768		galaxy	137.90625	60.03722	9.9	5.6	2.2	93	UMa	
+NGC 2972		open_cluster	145.04800	-50.32094	9.9	3.6	3.6	0	Vel	
+NGC 3077		galaxy	150.82946	68.73392	9.9	5.2	4.3	49	UMa	
+NGC 3587	M97	planetary_nebula	168.69879	55.01903	9.9	3.6	3.6	0	UMa	Owl Nebula
+NGC 3992	M109	galaxy	179.39992	53.37453	9.9	8.1	5.6	78	UMa	
+NGC 4216		galaxy	183.97683	13.14939	9.9	7.8	1.8	20	Vir	
+NGC 4535		galaxy	188.58463	8.19775	9.9	8.2	7.5	27	Vir	
+NGC 4559		galaxy	188.99021	27.96000	9.9	10.6	4.8	148	Com	
+NGC 5102		galaxy	200.49004	-36.63025	9.9	9.7	3.7	49	Cen	
+NGC 5866		galaxy	226.62292	55.76322	9.9	6.3	2.7	126	Dra	
+NGC 6229		globular_cluster	251.74525	47.52781	9.9	4.8	4.8	0	Her	
+NGC 6544		globular_cluster	271.83333	-24.99836	9.9	6.0	6.0	0	Sgr	
+M102	M102	asterism	226.62260	55.76000	9.9	5.0	5.0	0		Spindle
+IC 405		nebula	79.12283	34.35617	10.0	50.0	30.0	0	Aur	Flaming Star Nebula
+NGC 1555		nebula	65.49762	19.53517	10.0	1.8	1.4	74	Tau	Hind's Nebula
+NGC 1984		open_cluster	81.92046	-69.13433	10.0	1.5	1.2	60	Dor	
+NGC 2269		open_cluster	100.82117	4.62431	10.0	4.8	4.8	0	Mon	
+NGC 2282		nebula	101.71488	1.31600	10.0	3.0	3.0	0	Mon	
+NGC 2304		open_cluster	103.79837	17.99278	10.0	4.8	4.8	0	Gem	
+NGC 3344		galaxy	160.87979	24.92222	10.0	6.7	6.4	150	LMi	
+NGC 3384		galaxy	162.07038	12.62928	10.0	5.2	2.4	53	Leo	
+NGC 3607		galaxy	169.22767	18.05175	10.0	4.6	4.0	120	Leo	
+NGC 4636		galaxy	190.70762	2.68778	10.0	6.3	4.7	150	Vir	
+NGC 5053		globular_cluster	199.11246	17.69775	10.0	4.8	4.8	0	Com	
+NGC 5248		galaxy	204.38342	8.88517	10.0	4.1	2.4	120	Boo	
+NGC 6496		globular_cluster	269.76542	-44.26631	10.0	4.6	4.6	0	Sco	
+NGC 6583		open_cluster	273.95387	-22.13764	10.0	3.6	3.6	0	Sgr	
+NGC 6997		cluster_nebula	314.16438	44.63150	10.0	6.9	6.9	0	Cyg	
+M73	M73	asterism	314.72510	-12.63330	10.0	0.0	0.0	0		4 Star asterism
+NGC 650	M76	planetary_nebula	25.58204	51.57547	10.1	1.1	1.1	0	Per	Barbell Nebula
+NGC 3556	M108	galaxy	167.87904	55.67411	10.1	4.0	1.7	79	UMa	
+NGC 4552	M89	galaxy	188.91587	12.55633	10.1	8.1	8.0	150	Vir	
+NGC 4303	M61	galaxy	185.47875	4.47364	10.2	6.9	6.6	20	Vir	
+NGC 4501	M88	galaxy	187.99650	14.42039	10.3	8.7	4.4	138	Com	
+NGC 4579	M58	galaxy	189.43133	11.81819	10.3	5.0	3.8	90	Vir	
+NGC 4192	M98	galaxy	183.45121	14.90033	10.8	11.0	2.7	152	Com	
+NGC 4548	M91	galaxy	188.86021	14.49633	11.0	5.5	4.5	150	Com	

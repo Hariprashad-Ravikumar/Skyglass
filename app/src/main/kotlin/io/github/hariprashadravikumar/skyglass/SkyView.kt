@@ -1,0 +1,161 @@
+package io.github.hariprashadravikumar.skyglass
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.graphics.Canvas
+import android.view.GestureDetector
+import android.view.MotionEvent
+import android.view.ScaleGestureDetector
+import android.view.View
+import android.widget.OverScroller
+import io.github.hariprashadravikumar.skyglass.core.view.Camera
+import kotlin.math.cos
+import kotlin.math.max
+
+/**
+ * The sky itself. Draws with [SkyRenderer][io.github.hariprashadravikumar.skyglass.core.render.SkyRenderer]
+ * and turns touches into pans, zooms and taps.
+ */
+@SuppressLint("ViewConstructor")
+class SkyView(context: Context, private val controller: SkyController) : View(context) {
+    private val painter = AndroidPainter(resources.displayMetrics.density)
+    private val sensor = OrientationSensor(context) { display?.rotation ?: 0 }
+    private val scroller = OverScroller(context)
+    private var lastFling = 0L
+    private var lastLiveRedraw = 0L
+
+    val sensorAvailable get() = sensor.available
+
+    private val scaleDetector = ScaleGestureDetector(context, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
+        override fun onScale(detector: ScaleGestureDetector): Boolean {
+            val cam = controller.camera
+            cam.fovDeg = (cam.fovDeg / detector.scaleFactor).coerceIn(Camera.MIN_FOV, Camera.MAX_FOV)
+            controller.cancelAnimation()
+            invalidate()
+            return true
+        }
+        override fun onScaleEnd(detector: ScaleGestureDetector) = controller.saveCamera()
+    })
+
+    private val gestureDetector = GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() {
+        override fun onDown(e: MotionEvent): Boolean {
+            scroller.forceFinished(true)
+            return true
+        }
+
+        override fun onScroll(e1: MotionEvent?, e2: MotionEvent, dx: Float, dy: Float): Boolean {
+            if (scaleDetector.isInProgress) return true
+            pan(-dx, -dy)
+            return true
+        }
+
+        override fun onFling(e1: MotionEvent?, e2: MotionEvent, vx: Float, vy: Float): Boolean {
+            if (controller.sensorMode) return false
+            scroller.fling(0, 0, vx.toInt(), vy.toInt(), Int.MIN_VALUE, Int.MAX_VALUE, Int.MIN_VALUE, Int.MAX_VALUE)
+            lastFlingX = 0; lastFlingY = 0
+            lastFling = System.currentTimeMillis()
+            postInvalidateOnAnimation()
+            return true
+        }
+
+        override fun onSingleTapConfirmed(e: MotionEvent): Boolean {
+            val r = controller.renderer ?: return false
+            val hit = r.pick(e.x, e.y, 26f * resources.displayMetrics.density)
+            controller.selection = hit
+            invalidate()
+            return true
+        }
+
+        override fun onDoubleTap(e: MotionEvent): Boolean {
+            val proj = controller.renderer?.lastProjection ?: return false
+            val target = proj.unproject(e.x.toDouble(), e.y.toDouble())
+            val cam = controller.camera
+            if (!controller.sensorMode) {
+                cam.lookAt(io.github.hariprashadravikumar.skyglass.core.astro.horizontalAzimuth(target),
+                    Math.toDegrees(kotlin.math.asin(target.z.coerceIn(-1.0, 1.0))))
+            }
+            cam.fovDeg = max(Camera.MIN_FOV, cam.fovDeg / 2)
+            controller.saveCamera()
+            invalidate()
+            return true
+        }
+    })
+
+    private var lastFlingX = 0
+    private var lastFlingY = 0
+
+    init {
+        isFocusable = true
+        contentDescription = "Sky view"
+        sensor.onUpdate = { if (controller.sensorMode) postInvalidateOnAnimation() }
+    }
+
+    /** Pans by a screen distance in pixels, keeping the horizon level. */
+    private fun pan(dx: Float, dy: Float) {
+        if (controller.sensorMode) controller.sensorMode = false
+        controller.cancelAnimation()
+        val proj = controller.renderer?.lastProjection ?: return
+        val cam = controller.camera
+        val degPerPx = 1.0 / proj.pixelsPerDegree
+        val alt = cam.altitudeDeg
+        val az = cam.azimuthDeg - dx * degPerPx / max(cos(Math.toRadians(alt)), 0.15)
+        cam.lookAt(az, (alt + dy * degPerPx).coerceIn(-90.0, 90.0))
+        invalidate()
+    }
+
+    @SuppressLint("ClickableViewAccessibility")
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        scaleDetector.onTouchEvent(event)
+        gestureDetector.onTouchEvent(event)
+        if (event.actionMasked == MotionEvent.ACTION_UP) controller.saveCamera()
+        return true
+    }
+
+    fun setSensorActive(active: Boolean) {
+        if (active && sensor.available) {
+            val loc = controller.location
+            sensor.setLocation(loc.latitude, loc.longitude, loc.elevationMeters, System.currentTimeMillis())
+            sensor.start()
+        } else sensor.stop()
+        invalidate()
+    }
+
+    override fun onDetachedFromWindow() {
+        super.onDetachedFromWindow()
+        sensor.stop()
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        val renderer = controller.renderer
+        if (renderer == null) {
+            canvas.drawColor(0xFF02030A.toInt())
+            return
+        }
+        var needsFrame = false
+        if (controller.sensorMode) {
+            val f = sensor.forward; val u = sensor.up
+            if (f != null && u != null) controller.camera.set(f, u)
+            needsFrame = true
+        } else if (controller.stepAnimation()) {
+            needsFrame = true
+        } else if (!scroller.isFinished && scroller.computeScrollOffset()) {
+            val x = scroller.currX; val y = scroller.currY
+            pan((x - lastFlingX).toFloat(), (y - lastFlingY).toFloat())
+            lastFlingX = x; lastFlingY = y
+            needsFrame = true
+        }
+        val snap = controller.snapshot()
+        painter.begin(canvas, width, height)
+        renderer.render(painter, snap, controller.camera, controller.settings, controller.selection)
+        controller.frameTick++
+        if (controller.clock.isFast) needsFrame = true
+        if (needsFrame) postInvalidateOnAnimation()
+        else {
+            // Live sky drifts slowly; redraw about once a second.
+            removeCallbacks(liveTick)
+            postDelayed(liveTick, 1000)
+        }
+    }
+
+    private val liveTick = Runnable { invalidate() }
+}

@@ -1,0 +1,212 @@
+package io.github.hariprashadravikumar.skyglass
+
+import android.content.Context
+import android.content.SharedPreferences
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import io.github.hariprashadravikumar.skyglass.core.astro.GeoLocation
+import io.github.hariprashadravikumar.skyglass.core.astro.InfoBuilder
+import io.github.hariprashadravikumar.skyglass.core.astro.ObjectInfo
+import io.github.hariprashadravikumar.skyglass.core.astro.SkySnapshot
+import io.github.hariprashadravikumar.skyglass.core.astro.horizontalAzimuth
+import io.github.hariprashadravikumar.skyglass.core.data.DataSource
+import io.github.hariprashadravikumar.skyglass.core.data.SkyData
+import io.github.hariprashadravikumar.skyglass.core.math.Vec3
+import io.github.hariprashadravikumar.skyglass.core.render.SkyObjectRef
+import io.github.hariprashadravikumar.skyglass.core.render.SkyRenderer
+import io.github.hariprashadravikumar.skyglass.core.render.SkySettings
+import io.github.hariprashadravikumar.skyglass.core.search.SearchIndex
+import io.github.hariprashadravikumar.skyglass.core.view.Camera
+import java.text.DateFormat
+import java.util.Date
+import kotlin.math.acos
+import kotlin.math.asin
+import kotlin.math.sin
+
+/** The app's state: what to show, where, when, and where the camera points. */
+class SkyController(private val context: Context) {
+    private val prefs: SharedPreferences = context.getSharedPreferences("skyglass", Context.MODE_PRIVATE)
+
+    var data: SkyData? by mutableStateOf(null)
+        private set
+    var renderer: SkyRenderer? = null
+        private set
+    var search: SearchIndex? = null
+        private set
+    private var infoBuilder: InfoBuilder? = null
+
+    val settings = SkySettings()
+    val camera = Camera()
+    val clock = SkyClock()
+
+    var location by mutableStateOf(loadLocation())
+        private set
+    var hasLocation by mutableStateOf(prefs.contains("lat"))
+        private set
+    var selection by mutableStateOf<SkyObjectRef?>(null)
+    var sensorMode by mutableStateOf(false)
+    var nightMode by mutableStateOf(prefs.getBoolean("night", false))
+        private set
+
+    /** Bumped when settings change, so Compose and the view refresh. */
+    var settingsVersion by mutableIntStateOf(0)
+        private set
+    /** Bumped every redraw tick; Compose reads it for time and FOV readouts. */
+    var frameTick by mutableIntStateOf(0)
+
+    var invalidate: () -> Unit = {}
+
+    private var cachedSnap: SkySnapshot? = null
+
+    init {
+        loadSettings()
+        camera.lookAt(prefs.getFloat("cam_az", 180f).toDouble(), prefs.getFloat("cam_alt", 35f).toDouble())
+        camera.fovDeg = prefs.getFloat("cam_fov", 75f).toDouble()
+    }
+
+    /** Loads the catalogues; call off the main thread. */
+    fun loadData() {
+        if (data != null) return
+        val src = DataSource { name -> context.assets.open(name).buffered() }
+        val d = SkyData.load(src)
+        renderer = SkyRenderer(d)
+        search = SearchIndex(d)
+        infoBuilder = InfoBuilder(d) { millis -> formatDateTime(millis) }
+        data = d
+    }
+
+    fun snapshot(): SkySnapshot {
+        val now = clock.now()
+        val c = cachedSnap
+        // Positions change by under an arcsecond in 200 ms of real time; rebuild sooner when fast-forwarding.
+        val maxAge = if (clock.isFast) 0 else 200
+        if (c != null && c.location == location && kotlin.math.abs(c.utcMillis - now) <= maxAge) return c
+        val s = SkySnapshot(now, location)
+        cachedSnap = s
+        return s
+    }
+
+    fun info(ref: SkyObjectRef): ObjectInfo? = infoBuilder?.build(ref, snapshot())
+
+    fun setLocation(loc: GeoLocation) {
+        location = loc
+        hasLocation = true
+        prefs.edit().putFloat("lat", loc.latitude.toFloat()).putFloat("lon", loc.longitude.toFloat())
+            .putFloat("elev", loc.elevationMeters.toFloat()).putString("loc_name", loc.name).apply()
+        invalidate()
+    }
+
+    private fun loadLocation(): GeoLocation = if (prefs.contains("lat")) GeoLocation(
+        prefs.getFloat("lat", 0f).toDouble(), prefs.getFloat("lon", 0f).toDouble(),
+        prefs.getFloat("elev", 0f).toDouble(), prefs.getString("loc_name", "") ?: "",
+    ) else GeoLocation(51.4779, -0.0015, 46.0, "Greenwich")
+
+    fun toggleNightMode() {
+        nightMode = !nightMode
+        prefs.edit().putBoolean("night", nightMode).apply()
+    }
+
+    /** Applies [change] to the settings, saves them and redraws. */
+    fun updateSettings(change: SkySettings.() -> Unit) {
+        settings.change()
+        settingsVersion++
+        saveSettings()
+        invalidate()
+    }
+
+    private fun saveSettings() {
+        val s = settings
+        prefs.edit()
+            .putBoolean("s_lines", s.constellationLines).putBoolean("s_names", s.constellationNames)
+            .putBoolean("s_bounds", s.constellationBoundaries).putBoolean("s_starnames", s.starNames)
+            .putBoolean("s_dso", s.deepSky).putBoolean("s_dsolabels", s.deepSkyLabels)
+            .putBoolean("s_mw", s.milkyWay).putBoolean("s_atm", s.atmosphere).putBoolean("s_ground", s.ground)
+            .putBoolean("s_card", s.cardinalPoints).putBoolean("s_azgrid", s.altAzGrid).putBoolean("s_eqgrid", s.equatorialGrid)
+            .putBoolean("s_ecl", s.ecliptic).putBoolean("s_equator", s.celestialEquator).putBoolean("s_merid", s.meridian)
+            .putBoolean("s_planetlabels", s.planetLabels).putFloat("s_starscale", s.starScale).putInt("s_bortle", s.bortle)
+            .putFloat("s_magboost", s.magnitudeBoost)
+            .apply()
+    }
+
+    private fun loadSettings() {
+        val s = settings
+        s.constellationLines = prefs.getBoolean("s_lines", s.constellationLines)
+        s.constellationNames = prefs.getBoolean("s_names", s.constellationNames)
+        s.constellationBoundaries = prefs.getBoolean("s_bounds", s.constellationBoundaries)
+        s.starNames = prefs.getBoolean("s_starnames", s.starNames)
+        s.deepSky = prefs.getBoolean("s_dso", s.deepSky)
+        s.deepSkyLabels = prefs.getBoolean("s_dsolabels", s.deepSkyLabels)
+        s.milkyWay = prefs.getBoolean("s_mw", s.milkyWay)
+        s.atmosphere = prefs.getBoolean("s_atm", s.atmosphere)
+        s.ground = prefs.getBoolean("s_ground", s.ground)
+        s.cardinalPoints = prefs.getBoolean("s_card", s.cardinalPoints)
+        s.altAzGrid = prefs.getBoolean("s_azgrid", s.altAzGrid)
+        s.equatorialGrid = prefs.getBoolean("s_eqgrid", s.equatorialGrid)
+        s.ecliptic = prefs.getBoolean("s_ecl", s.ecliptic)
+        s.celestialEquator = prefs.getBoolean("s_equator", s.celestialEquator)
+        s.meridian = prefs.getBoolean("s_merid", s.meridian)
+        s.planetLabels = prefs.getBoolean("s_planetlabels", s.planetLabels)
+        s.starScale = prefs.getFloat("s_starscale", s.starScale)
+        s.bortle = prefs.getInt("s_bortle", s.bortle)
+        s.magnitudeBoost = prefs.getFloat("s_magboost", s.magnitudeBoost)
+    }
+
+    fun saveCamera() {
+        prefs.edit().putFloat("cam_az", camera.azimuthDeg.toFloat()).putFloat("cam_alt", camera.altitudeDeg.toFloat())
+            .putFloat("cam_fov", camera.fovDeg.toFloat()).apply()
+    }
+
+    // ------------------------------------------------------------------ camera animation
+
+    private var slewFrom: Pair<Vec3, Vec3>? = null
+    private var slewTarget: SkyObjectRef? = null
+    private var slewStart = 0L
+    private var slewFovFrom = 0.0
+    private var slewFovTo = 0.0
+    private val slewDuration = 900L
+
+    val isAnimating get() = slewTarget != null
+
+    /** Smoothly turns the camera to [ref] and selects it. */
+    fun goTo(ref: SkyObjectRef, zoomFov: Double? = null) {
+        sensorMode = false
+        selection = ref
+        slewFrom = camera.forward to camera.up
+        slewTarget = ref
+        slewStart = System.currentTimeMillis()
+        slewFovFrom = camera.fovDeg
+        slewFovTo = zoomFov ?: camera.fovDeg
+        invalidate()
+    }
+
+    /** Advances the slew; returns true while it still runs. */
+    fun stepAnimation(): Boolean {
+        val target = slewTarget ?: return false
+        val (f0, _) = slewFrom ?: return false
+        val r = renderer ?: return false
+        val dest = r.horizontalOf(target, snapshot()) ?: return false
+        val t = ((System.currentTimeMillis() - slewStart).toDouble() / slewDuration).coerceIn(0.0, 1.0)
+        val e = t * t * (3 - 2 * t)
+        val f = slerp(f0, dest, e)
+        val alt = Math.toDegrees(asin(f.z.coerceIn(-1.0, 1.0)))
+        camera.lookAt(horizontalAzimuth(f), alt)
+        camera.fovDeg = slewFovFrom + (slewFovTo - slewFovFrom) * e
+        if (t >= 1.0) { slewTarget = null; saveCamera() }
+        return t < 1.0
+    }
+
+    fun cancelAnimation() { slewTarget = null }
+
+    private fun slerp(a: Vec3, b: Vec3, t: Double): Vec3 {
+        val dot = (a dot b).coerceIn(-1.0, 1.0)
+        val omega = acos(dot)
+        if (omega < 1e-6) return b
+        val s = sin(omega)
+        return (a * (sin((1 - t) * omega) / s) + b * (sin(t * omega) / s)).normalized()
+    }
+
+    fun formatDateTime(millis: Long): String =
+        DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(millis))
+}
