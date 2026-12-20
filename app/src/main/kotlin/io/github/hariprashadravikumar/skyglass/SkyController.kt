@@ -31,11 +31,11 @@ class SkyController(private val context: Context) {
 
     var data: SkyData? by mutableStateOf(null)
         private set
-    var renderer: SkyRenderer? = null
+    @Volatile var renderer: SkyRenderer? = null
         private set
-    var search: SearchIndex? = null
+    @Volatile var search: SearchIndex? = null
         private set
-    private var infoBuilder: InfoBuilder? = null
+    @Volatile private var infoBuilder: InfoBuilder? = null
 
     val settings = SkySettings()
     val camera = Camera()
@@ -74,7 +74,8 @@ class SkyController(private val context: Context) {
         renderer = SkyRenderer(d)
         search = SearchIndex(d)
         infoBuilder = InfoBuilder(d) { millis -> formatDateTime(millis) }
-        data = d
+        // Compose state must change on the main thread.
+        android.os.Handler(android.os.Looper.getMainLooper()).post { data = d }
     }
 
     fun snapshot(): SkySnapshot {
@@ -186,7 +187,7 @@ class SkyController(private val context: Context) {
         val target = slewTarget ?: return false
         val (f0, _) = slewFrom ?: return false
         val r = renderer ?: return false
-        val dest = r.horizontalOf(target, snapshot()) ?: return false
+        val dest = r.horizontalOf(target, snapshot()) ?: run { slewTarget = null; return false }
         val t = ((System.currentTimeMillis() - slewStart).toDouble() / slewDuration).coerceIn(0.0, 1.0)
         val e = t * t * (3 - 2 * t)
         val f = slerp(f0, dest, e)

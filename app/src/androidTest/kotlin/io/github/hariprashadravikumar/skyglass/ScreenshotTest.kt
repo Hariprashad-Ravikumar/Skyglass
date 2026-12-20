@@ -1,6 +1,7 @@
 package io.github.hariprashadravikumar.skyglass
 
 import android.content.Intent
+import android.os.ParcelFileDescriptor
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -24,8 +25,9 @@ class ScreenshotTest {
 
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
 
+    /** Runs a shell command and waits for it to finish by draining its output. */
     private fun shell(cmd: String) {
-        instrumentation.uiAutomation.executeShellCommand(cmd).close()
+        ParcelFileDescriptor.AutoCloseInputStream(instrumentation.uiAutomation.executeShellCommand(cmd)).use { it.readBytes() }
     }
 
     private fun scene(name: String, time: String, az: Double, alt: Double, fov: Double, extra: Intent.() -> Unit = {}) {
@@ -50,7 +52,6 @@ class ScreenshotTest {
             Thread.sleep(1500)
             shell("mkdir -p /sdcard/Download/skyglass")
             shell("screencap -p /sdcard/Download/skyglass/$name.png")
-            Thread.sleep(500)
         }
     }
 

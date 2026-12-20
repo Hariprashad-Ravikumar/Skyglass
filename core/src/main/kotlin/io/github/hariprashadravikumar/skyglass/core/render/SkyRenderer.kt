@@ -5,6 +5,7 @@ import io.github.hariprashadravikumar.skyglass.core.astro.BodyState
 import io.github.hariprashadravikumar.skyglass.core.astro.SkySnapshot
 import io.github.hariprashadravikumar.skyglass.core.astro.SolarBody
 import io.github.hariprashadravikumar.skyglass.core.astro.horizontalVector
+import io.github.hariprashadravikumar.skyglass.core.astro.Refraction
 import io.github.hariprashadravikumar.skyglass.core.astro.refract
 import io.github.hariprashadravikumar.skyglass.core.astro.toMat3
 import io.github.hariprashadravikumar.skyglass.core.data.DeepSkyObject
@@ -118,6 +119,7 @@ class SkyRenderer(val data: SkyData) {
         lastProjection = proj
         picks.clear(); labels.clear(); placed.clear()
         currentSnapForRings = snap
+        abX = snap.aberration.x; abY = snap.aberration.y; abZ = snap.aberration.z
         if (abs(stars.epochYear - snap.year) > 1.0) stars.updateEpoch(snap.year.roundToInt().toDouble())
 
         val d = p.density
@@ -346,19 +348,22 @@ class SkyRenderer(val data: SkyData) {
         val brightGlow = ArrayList<Int>()
         val zoomBoost = if (fov < 60.0) (1.0 + 0.35 * kotlin.math.log2(60.0 / fov)).coerceAtMost(2.3).toFloat() else 1f
         val scale = settings.starScale * d * zoomBoost
+        val ab = abX; val bb = abY; val cb = abZ
+        val cull = proj.cosLimit - 0.01
         for (i in 0 until stars.size) {
             val mag0 = stars.mag[i]
-            if (mag0 > lm + 0.2) break
-            val x = xyz[i * 3].toDouble(); val y = xyz[i * 3 + 1].toDouble(); val z = xyz[i * 3 + 2].toDouble()
+            if (mag0 > lm) break
+            var x = xyz[i * 3] + ab; var y = xyz[i * 3 + 1] + bb; var z = xyz[i * 3 + 2] + cb
+            val inv = 1.0 / sqrt(x * x + y * y + z * z)
+            x *= inv; y *= inv; z *= inv
             var hx = m[0] * x + m[1] * y + m[2] * z
             var hy = m[3] * x + m[4] * y + m[5] * z
             var hz = m[6] * x + m[7] * y + m[8] * z
-            if (hideBelow && hz < -0.01) continue
+            if (hideBelow && hz < -0.012) continue
+            if (proj.f0 * hx + proj.f1 * hy + proj.f2 * hz < cull) continue
+            Refraction.apply(hx, hy, hz); hx = Refraction.x; hy = Refraction.y; hz = Refraction.z
             var mag = mag0.toDouble()
-            if (hz < 0.6) {
-                val r = refract(Vec3(hx, hy, hz)); hx = r.x; hy = r.y; hz = r.z
-                if (extinction && hz > 0) mag += 0.25 * (min(1.0 / max(hz, 0.025), 40.0) - 1.0)
-            }
+            if (extinction && hz < 0.6 && hz > 0) mag += 0.25 * (min(1.0 / max(hz, 0.025), 40.0) - 1.0)
             if (mag > lm) continue
             if (!proj.projectHor(hx, hy, hz) || proj.depth < proj.cosLimit) continue
             val sx = proj.sx.toFloat(); val sy = proj.sy.toFloat()
@@ -425,26 +430,29 @@ class SkyRenderer(val data: SkyData) {
         for (b in order) {
             val h = b.hor
             if (settings.ground && h.z < -0.02 && b.def != SolarBody.SUN && b.def != SolarBody.MOON) continue
-            if (b.def.isPlanet && b.magnitude > lm + 0.5) continue
-            if (!proj.projectHor(h.x, h.y, h.z) || proj.depth < proj.cosLimit) continue
+            if (b.def.isPlanet && b.magnitude > lm + 0.5 && proj.fovDeg > 3.0) continue
+            val bigGlow = b.def == SolarBody.SUN || b.def == SolarBody.MOON
+            if (!proj.projectHor(h.x, h.y, h.z) || proj.depth < proj.cosLimit - (if (bigGlow) 0.35 else 0.0)) continue
             val x = proj.sx.toFloat(); val y = proj.sy.toFloat()
             val realR = (b.angularRadiusDeg * proj.pixelsPerDegree).toFloat()
+            // A set Sun or Moon still lights the sky a little, but its halo must not float above the hills.
+            val horizonFade = if (settings.ground) smoothstep(-4.0, 0.3, b.altitudeDeg).toFloat() else 1f
             when (b.def) {
                 SolarBody.SUN -> {
                     val r = max(realR, 9f * d)
                     if (settings.atmosphere) {
                         val day = smoothstep(-4.0, 10.0, snap.sunAltitude).toFloat()
-                        p.glow(x, y, (25.0 * proj.pixelsPerDegree).toFloat(), Colors.argb((150 * day).roundToInt(), 235, 240, 250))
+                        p.glow(x, y, (25.0 * proj.pixelsPerDegree).toFloat(), Colors.argb((150 * day * horizonFade).roundToInt(), 235, 240, 250))
                     }
-                    p.glow(x, y, r * 9f, Colors.argb(110, 255, 236, 190))
-                    p.glow(x, y, r * 2.6f, Colors.argb(200, 255, 248, 225))
+                    p.glow(x, y, r * 9f, Colors.argb((110 * horizonFade).roundToInt(), 255, 236, 190))
+                    p.glow(x, y, r * 2.6f, Colors.argb((200 * horizonFade).roundToInt(), 255, 248, 225))
                     p.circle(x, y, r, Colors.rgb(255, 252, 238), true)
                     addBodyPick(b, x, y, r)
                 }
                 SolarBody.MOON -> {
                     val r = max(realR, 9f * d)
                     val sunAngle = screenAngleToward(proj, h, snap.sun.hor)
-                    if (settings.atmosphere) p.glow(x, y, r * 5f, Colors.argb((70 * b.phaseFraction).roundToInt() + 10, 200, 215, 240))
+                    if (settings.atmosphere) p.glow(x, y, r * 5f, Colors.argb(((70 * b.phaseFraction + 10) * horizonFade).roundToInt(), 200, 215, 240))
                     drawPhaseDisk(p, x, y, r, sunAngle, b.phaseAngleDeg, Colors.rgb(236, 234, 224), Colors.argb(235, 34, 36, 44))
                     addBodyPick(b, x, y, r)
                 }
@@ -488,7 +496,7 @@ class SkyRenderer(val data: SkyData) {
         val jv = jupiter.eqj * jupiter.distanceAu
         for (moon in snap.jupiterMoons) {
             val v = (jv + moon.eqj).normalized()
-            val h = snap.toHorizontal(v)
+            val h = snap.toHorizontal(v, withAberration = false)
             if (!proj.projectHor(h.x, h.y, h.z)) continue
             val x = proj.sx.toFloat(); val y = proj.sy.toFloat()
             p.circle(x, y, 1.8f * d, Colors.rgb(235, 228, 210), true)
@@ -509,20 +517,49 @@ class SkyRenderer(val data: SkyData) {
 
     private fun drawSaturnRings(p: Painter, proj: Projection, b: BodyState, x: Float, y: Float, r: Float, back: Boolean) {
         val snap = currentSnapForRings ?: return
-        val pole = poleScreenAngle(proj, b, 40.589, 83.537) { snap.toHorizontal(it) }
+        val pole = poleScreenAngle(proj, b, 40.589, 83.537) { snap.toHorizontal(it, withAberration = false) }
         val tilt = abs(sin(b.ringTiltDeg.toRad())).toFloat().coerceAtLeast(0.03f)
         val rot = Math.toDegrees(pole).toFloat() + 90f
         val ringColor = if (back) Colors.argb(140, 200, 185, 150) else Colors.argb(210, 225, 210, 170)
-        // Back half is drawn before the globe, front half after; approximating with full ellipses at two strengths.
-        p.ellipse(x, y, r * 2.25f, r * 2.25f * tilt, rot, ringColor, false, max(1f, r * 0.35f))
-        if (!back) p.ellipse(x, y, r * 1.75f, r * 1.75f * tilt, rot, Colors.argb(150, 190, 175, 140), false, max(1f, r * 0.25f))
+        if (back) {
+            // Whole rings first; the globe drawn next hides the part behind it.
+            p.ellipse(x, y, r * 2.25f, r * 2.25f * tilt, rot, ringColor, false, max(1f, r * 0.35f))
+            p.ellipse(x, y, r * 1.75f, r * 1.75f * tilt, rot, Colors.argb(120, 190, 175, 140), false, max(1f, r * 0.25f))
+            return
+        }
+        // Then only the near half again, on top of the globe. With the north face toward us
+        // (positive tilt) the near half lies on the side away from the north pole.
+        val side = if (b.ringTiltDeg >= 0) -1.0 else 1.0
+        val major = Math.toRadians(rot.toDouble())
+        val mx = cos(major); val my = sin(major)
+        val nx = -my; val ny = mx                    // ring minor axis direction on screen
+        // Make "minor axis" point toward the pole so [side] picks the right half.
+        val flip = if (nx * cos(pole) + ny * sin(pole) >= 0) 1.0 else -1.0
+        for ((radius, color, width) in listOf(Triple(2.25f, ringColor, r * 0.35f), Triple(1.75f, Colors.argb(150, 190, 175, 140), r * 0.25f))) {
+            val steps = 48
+            val buf = FloatArray(steps * 4)
+            var n = 0
+            var px = 0f; var py = 0f
+            for (k in 0..steps) {
+                val t = Math.PI * k / steps
+                val u = cos(t) * radius * r
+                val v = sin(t) * radius * r * tilt * side * flip
+                val qx = (x + mx * u + nx * v).toFloat(); val qy = (y + my * u + ny * v).toFloat()
+                if (k > 0) { buf[n++] = px; buf[n++] = py; buf[n++] = qx; buf[n++] = qy }
+                px = qx; py = qy
+            }
+            p.lines(buf, n, color, max(1f, width))
+        }
     }
 
     private var currentSnapForRings: SkySnapshot? = null
+    private var abX = 0.0
+    private var abY = 0.0
+    private var abZ = 0.0
 
     private fun drawJupiterBands(p: Painter, proj: Projection, b: BodyState, x: Float, y: Float, r: Float) {
         val snap = currentSnapForRings ?: return
-        val pole = poleScreenAngle(proj, b, 268.057, 64.495) { snap.toHorizontal(it) }
+        val pole = poleScreenAngle(proj, b, 268.057, 64.495) { snap.toHorizontal(it, withAberration = false) }
         val px = cos(pole).toFloat(); val py = sin(pole).toFloat()
         val bandColor = Colors.argb(120, 170, 120, 80)
         for (lat in floatArrayOf(-0.32f, 0.3f)) {
@@ -561,7 +598,7 @@ class SkyRenderer(val data: SkyData) {
         }
         for (s in 0..steps) {               // terminator back from +90 to -90
             val a = Math.PI / 2 - Math.PI * s / steps
-            val along = k * cos(a)
+            val along = -k * cos(a)
             val px = r * (along * ux + sin(a) * wx); val py = r * (along * uy + sin(a) * wy)
             poly[n++] = (x + px).toFloat(); poly[n++] = (y + py).toFloat()
         }
@@ -583,16 +620,16 @@ class SkyRenderer(val data: SkyData) {
             if (settings.ground && h.z < -0.01) continue
             if (!proj.projectHor(h.x, h.y, h.z) || proj.depth < proj.cosLimit) continue
             val x = proj.sx.toFloat(); val y = proj.sy.toFloat()
-            if (!proj.isOnScreen(proj.sx, proj.sy, 40.0)) continue
             val sizePx = (o.majorArcmin / 60.0 * proj.pixelsPerDegree).toFloat()
             val r = max(sizePx / 2f, 4.5f * d)
-            val color = Colors.DSO
+            if (!proj.isOnScreen(proj.sx, proj.sy, max(40.0, r.toDouble()))) continue
             when (o.type) {
                 DsoType.GALAXY -> {
                     val ratio = if (o.majorArcmin > 0) (o.minorArcmin / o.majorArcmin).toFloat().coerceIn(0.25f, 1f) else 0.6f
                     val northAngle = Math.toDegrees(screenAngleToward(proj, h, snap.toHorizontal(Vec3(0.0, 0.0, 1.0)))).toFloat()
-                    // Position angle runs from north through east; ellipse() rotates the x axis.
-                    val rot = northAngle - o.positionAngle.toFloat() + 90f
+                    // Position angle runs from north through east, and east is 90 degrees
+                    // counter-clockwise from north on screen. ellipse() rotates its x axis.
+                    val rot = northAngle - o.positionAngle.toFloat()
                     if (sizePx > 12 * d) p.ellipse(x, y, r, r * ratio, rot, Colors.argb(40, 200, 210, 255), true)
                     p.ellipse(x, y, r, r * ratio, rot, Colors.argb(200, 255, 150, 150), false, 1.1f * d)
                 }
@@ -632,21 +669,25 @@ class SkyRenderer(val data: SkyData) {
 
     /** Adds the visible segments of an EQJ polyline, transformed by [m] (EQJ to horizontal). */
     private fun addSpherePolyline(proj: Projection, m: DoubleArray, line: SpherePolyline, closed: Boolean = false) {
-        addPolyline(proj, m, line.points, line.count, closed, refraction = true)
+        addPolyline(proj, m, line.points, line.count, closed, refraction = true, aberration = true)
     }
 
-    private fun addPolyline(proj: Projection, m: DoubleArray, pts: FloatArray, count: Int, closed: Boolean, refraction: Boolean) {
+    private fun addPolyline(proj: Projection, m: DoubleArray, pts: FloatArray, count: Int, closed: Boolean, refraction: Boolean, aberration: Boolean = false) {
         var havePrev = false
         var px = 0f; var py = 0f; var pDepth = 0.0
         val total = if (closed) count + 1 else count
         for (j in 0 until total) {
             val i = j % count
-            val x = pts[i * 3].toDouble(); val y = pts[i * 3 + 1].toDouble(); val z = pts[i * 3 + 2].toDouble()
+            var x = pts[i * 3].toDouble(); var y = pts[i * 3 + 1].toDouble(); var z = pts[i * 3 + 2].toDouble()
+            if (aberration) {
+                x += abX; y += abY; z += abZ
+                val inv = 1.0 / sqrt(x * x + y * y + z * z); x *= inv; y *= inv; z *= inv
+            }
             var hx = m[0] * x + m[1] * y + m[2] * z
             var hy = m[3] * x + m[4] * y + m[5] * z
             var hz = m[6] * x + m[7] * y + m[8] * z
-            if (refraction && hz < 0.5 && hz > -0.04) { val r = refract(Vec3(hx, hy, hz)); hx = r.x; hy = r.y; hz = r.z }
-            val ok = proj.projectHor(hx, hy, hz) && proj.depth > -0.6
+            if (refraction) { Refraction.apply(hx, hy, hz); hx = Refraction.x; hy = Refraction.y; hz = Refraction.z }
+            val ok = proj.projectHor(hx, hy, hz) && proj.depth > -0.9
             val sx = proj.sx.toFloat(); val sy = proj.sy.toFloat(); val dep = proj.depth
             if (ok && havePrev && (dep > proj.cosLimit || pDepth > proj.cosLimit)) {
                 ensureLines(4)

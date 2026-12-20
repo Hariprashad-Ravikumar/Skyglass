@@ -11,7 +11,6 @@ import android.os.Handler
 import android.os.Looper
 import androidx.core.content.ContextCompat
 import io.github.hariprashadravikumar.skyglass.core.astro.GeoLocation
-import java.util.concurrent.Executors
 
 /** Gets a position from the platform location service. No Google Play services needed. */
 object LocationHelper {
@@ -34,11 +33,15 @@ object LocationHelper {
         val provider = providers.firstOrNull { it != LocationManager.PASSIVE_PROVIDER }
         if (provider == null) { deliver(last); return }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            lm.getCurrentLocation(provider, CancellationSignal(), Executors.newSingleThreadExecutor()) { l -> deliver(l ?: last) }
+            lm.getCurrentLocation(provider, CancellationSignal(), context.mainExecutor) { l -> deliver(l ?: last) }
         } else {
+            val listener = android.location.LocationListener { l -> deliver(l) }
             @Suppress("DEPRECATION")
-            lm.requestSingleUpdate(provider, { l -> deliver(l) }, Looper.getMainLooper())
-            main.postDelayed({ if (last != null) deliver(last) }, 15_000)
+            lm.requestSingleUpdate(provider, listener, Looper.getMainLooper())
+            main.postDelayed({
+                lm.removeUpdates(listener)
+                if (last != null) deliver(last)
+            }, 15_000)
         }
     }
 }

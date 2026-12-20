@@ -26,8 +26,9 @@ class StarCatalog(
     /** Distance in parsecs, 0 when unknown. */
     val distance: FloatArray,
 ) {
-    /** Unit vectors for [epochYear]: x, y, z interleaved. */
-    val xyz = FloatArray(size * 3)
+    /** Unit vectors for [epochYear]: x, y, z interleaved. Replaced, never mutated, when the epoch changes. */
+    @Volatile var xyz = FloatArray(size * 3)
+        private set
     var epochYear = Double.NaN
         private set
 
@@ -45,6 +46,7 @@ class StarCatalog(
     /** Applies linear proper motion from J2000 to [year]. Cheap: about 2 ms for 41k stars. */
     fun updateEpoch(year: Double) {
         if (year == epochYear) return
+        val out = FloatArray(size * 3)
         val dt = year - 2000.0
         val masToRad = Math.PI / 180.0 / 3_600_000.0
         for (i in 0 until size) {
@@ -52,10 +54,11 @@ class StarCatalog(
             val c = cos(dec[i])
             val r = ra[i] + (if (c > 1e-6) pmRa[i] * dt * masToRad / c else 0.0)
             val cd = cos(d)
-            xyz[i * 3] = (cd * cos(r)).toFloat()
-            xyz[i * 3 + 1] = (cd * sin(r)).toFloat()
-            xyz[i * 3 + 2] = sin(d).toFloat()
+            out[i * 3] = (cd * cos(r)).toFloat()
+            out[i * 3 + 1] = (cd * sin(r)).toFloat()
+            out[i * 3 + 2] = sin(d).toFloat()
         }
+        xyz = out
         epochYear = year
     }
 

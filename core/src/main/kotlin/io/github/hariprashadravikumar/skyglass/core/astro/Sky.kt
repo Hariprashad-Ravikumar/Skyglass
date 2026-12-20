@@ -4,7 +4,6 @@ import io.github.cosinekitty.astronomy.Aberration
 import io.github.cosinekitty.astronomy.Body
 import io.github.cosinekitty.astronomy.EquatorEpoch
 import io.github.cosinekitty.astronomy.Observer
-import io.github.cosinekitty.astronomy.Refraction
 import io.github.cosinekitty.astronomy.RotationMatrix
 import io.github.cosinekitty.astronomy.Time
 import io.github.cosinekitty.astronomy.equator
@@ -93,14 +92,47 @@ fun RotationMatrix.toMat3(): Mat3 {
     ))
 }
 
+/**
+ * Atmospheric refraction from a table of Astronomy Engine's "normal" model, so render loops
+ * can apply it to every vertex without allocating or calling trigonometry twice.
+ */
+object Refraction {
+    private const val STEP = 0.05
+    private val table = DoubleArray((180 / STEP).toInt() + 1) { i ->
+        refractionAngle(io.github.cosinekitty.astronomy.Refraction.Normal, -90.0 + i * STEP)
+    }
+
+    /** Refraction in degrees to add at a geometric altitude in degrees. */
+    fun angle(altDeg: Double): Double {
+        val f = ((altDeg + 90.0) / STEP).coerceIn(0.0, (table.size - 1).toDouble())
+        val i = f.toInt().coerceAtMost(table.size - 2)
+        val t = f - i
+        return table[i] * (1 - t) + table[i + 1] * t
+    }
+
+    @JvmField var x = 0.0
+    @JvmField var y = 0.0
+    @JvmField var z = 0.0
+
+    /** Refracts (hx, hy, hz) into [x], [y], [z]. Not thread-safe; render on one thread. */
+    fun apply(hx: Double, hy: Double, hz: Double) {
+        val horiz = sqrt(hx * hx + hy * hy)
+        if (horiz < 1e-9) { x = hx; y = hy; z = hz; return }
+        val alt = Math.toDegrees(kotlin.math.atan2(hz, horiz))
+        val r = angle(alt)
+        if (r == 0.0) { x = hx; y = hy; z = hz; return }
+        val newAlt = Math.toRadians(alt + r)
+        val k = cos(newAlt) / horiz
+        x = hx * k; y = hy * k; z = sin(newAlt)
+    }
+}
+
 /** Lifts a horizontal vector by atmospheric refraction. */
 fun refract(h: Vec3): Vec3 {
-    val alt = asin(h.z.coerceIn(-1.0, 1.0)).toDeg()
-    if (alt < -2.0) return h
-    val r = refractionAngle(Refraction.Normal, alt)
-    val newAlt = (alt + r).toRad()
     val horiz = sqrt(h.x * h.x + h.y * h.y)
     if (horiz < 1e-9) return h
+    val alt = Math.toDegrees(kotlin.math.atan2(h.z, horiz))
+    val newAlt = (alt + Refraction.angle(alt)).toRad()
     val k = cos(newAlt) / horiz
     return Vec3(h.x * k, h.y * k, sin(newAlt))
 }
@@ -132,8 +164,21 @@ class SkySnapshot(val utcMillis: Long, val location: GeoLocation) {
     /** Moon's ecliptic phase angle from new (0) through full (180). */
     val moonPhaseDeg: Double = moonPhase(time)
 
+    /**
+     * Annual aberration as a small J2000 vector (Earth's velocity over the speed of light).
+     * Adding it to a star's unit vector shifts the star by up to 20.5 arcseconds, matching the
+     * aberration already included in the planet positions.
+     */
+    val aberration: Vec3 = run {
+        val s = io.github.cosinekitty.astronomy.baryState(Body.Earth, time)
+        val c = 173.1446326846693 // AU per day
+        Vec3(s.vx / c, s.vy / c, s.vz / c)
+    }
+
     val jupiterMoons: List<JovianMoon> by lazy {
-        val j = jupiterMoons(time)
+        // The library returns where the moons are; we see where they were when the light left.
+        val jupDist = bodies.first { it.def == SolarBody.JUPITER }.distanceAu
+        val j = jupiterMoons(time.addDays(-jupDist * 0.0057755183))
         listOf("Io" to j.io, "Europa" to j.europa, "Ganymede" to j.ganymede, "Callisto" to j.callisto)
             .map { (n, s) -> JovianMoon(n, Vec3(s.x, s.y, s.z)) }
     }
@@ -160,8 +205,13 @@ class SkySnapshot(val utcMillis: Long, val location: GeoLocation) {
         )
     }
 
-    fun toHorizontal(eqj: Vec3, withRefraction: Boolean = true): Vec3 {
-        val h = eqjToHor * eqj
+    /**
+     * Horizontal direction of a fixed J2000 direction such as a star. [withAberration] should be
+     * false for directions derived from planet positions, which already include it.
+     */
+    fun toHorizontal(eqj: Vec3, withRefraction: Boolean = true, withAberration: Boolean = true): Vec3 {
+        val v = if (withAberration) (eqj + aberration).normalized() else eqj
+        val h = eqjToHor * v
         return if (withRefraction) refract(h) else h
     }
 

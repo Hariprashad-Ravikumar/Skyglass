@@ -3,7 +3,14 @@ package io.github.hariprashadravikumar.skyglass.ui
 import android.Manifest
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.platform.LocalView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import io.github.hariprashadravikumar.skyglass.applyRedFilter
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -153,8 +160,11 @@ fun SkyglassApp(c: SkyController) {
         }
         // A light ticker so the clock and readouts update while the sky drifts.
         var now by remember { mutableStateOf(c.clock.now()) }
-        LaunchedEffect(Unit) {
-            while (true) { now = c.clock.now(); delay(250) }
+        val lifecycleOwner = LocalLifecycleOwner.current
+        LaunchedEffect(lifecycleOwner) {
+            lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (true) { now = c.clock.now(); delay(250) }
+            }
         }
         LaunchedEffect(c.data) { skyView?.invalidate() }
         LaunchedEffect(c.sensorMode) { skyView?.setSensorActive(c.sensorMode) }
@@ -184,8 +194,11 @@ fun SkyglassApp(c: SkyController) {
 
             Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding()) {
                 val sel = c.selection
+                // Keep showing the last object while the card slides away.
+                val lastShown = remember { mutableStateOf<SkyObjectRef?>(null) }
+                if (sel != null) lastShown.value = sel
                 AnimatedVisibility(visible = sel != null, enter = slideInVertically { it } + fadeIn(), exit = slideOutVertically { it } + fadeOut()) {
-                    if (sel != null) InfoCard(c, sel, now) { c.selection = null; skyView?.invalidate() }
+                    lastShown.value?.let { shown -> InfoCard(c, shown, now) { c.selection = null; skyView?.invalidate() } }
                 }
                 StatusLine(c, now)
                 BottomBar(
@@ -210,6 +223,9 @@ fun SkyglassApp(c: SkyController) {
         if (sheet != Sheet.NONE) {
             val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
             ModalBottomSheet(onDismissRequest = { sheet = Sheet.NONE }, sheetState = state, containerColor = GlassStrong) {
+                // The sheet lives in its own window, so night mode has to be applied to it as well.
+                val sheetView = LocalView.current
+                DisposableEffect(c.nightMode) { applyRedFilter(sheetView.rootView, c.nightMode); onDispose {} }
                 when (sheet) {
                     Sheet.LAYERS -> LayersSheet(c)
                     Sheet.TIME -> TimeSheet(c, now)
@@ -392,6 +408,7 @@ private fun InfoCard(c: SkyController, ref: SkyObjectRef, now: Long, onClose: ()
 
 @Composable
 private fun SearchOverlay(c: SkyController, onClose: () -> Unit, onPick: (SearchResult) -> Unit) {
+    BackHandler(onBack = onClose)
     var query by remember { mutableStateOf("") }
     val results = remember(query, c.data) { c.search?.search(query) ?: emptyList() }
     val focus = remember { FocusRequester() }
@@ -525,13 +542,17 @@ private fun TimeSheet(c: SkyController, now: Long) {
                 val cal = Calendar.getInstance().apply { timeInMillis = c.clock.now() }
                 DatePickerDialog(context, { _, y, m, d ->
                     cal.set(y, m, d); c.clock.setTime(cal.timeInMillis); c.invalidate()
-                }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()
+                }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).also {
+                    it.show(); it.window?.decorView?.let { v -> applyRedFilter(v, c.nightMode) }
+                }
             }) { Text("Pick date") }
             FilledTonalButton(onClick = {
                 val cal = Calendar.getInstance().apply { timeInMillis = c.clock.now() }
                 TimePickerDialog(context, { _, h, min ->
                     cal.set(Calendar.HOUR_OF_DAY, h); cal.set(Calendar.MINUTE, min); c.clock.setTime(cal.timeInMillis); c.invalidate()
-                }, cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE), android.text.format.DateFormat.is24HourFormat(context)).show()
+                }, cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE), android.text.format.DateFormat.is24HourFormat(context)).also {
+                    it.show(); it.window?.decorView?.let { v -> applyRedFilter(v, c.nightMode) }
+                }
             }) { Text("Pick time") }
             Button(onClick = { c.clock.resetToNow(); c.invalidate() }) { Text("Now") }
         }
@@ -547,7 +568,6 @@ private fun TimeSheet(c: SkyController, now: Long) {
         }
         SectionLabel("Speed")
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            val rates = doubleArrayOf(-3600.0, -60.0, 0.0, 1.0, 60.0, 600.0, 3600.0)
             IconButton(onClick = { c.clock.setRate(nextRate(c.clock.rate, -1)); c.invalidate() }) { Icon(Icons.Filled.FastRewind, "Slower or backwards") }
             IconButton(onClick = { c.clock.setRate(if (c.clock.rate == 0.0) 1.0 else 0.0); c.invalidate() }) {
                 Icon(if (c.clock.rate == 0.0) Icons.Filled.PlayArrow else Icons.Filled.Pause, "Play or pause")
@@ -555,7 +575,6 @@ private fun TimeSheet(c: SkyController, now: Long) {
             IconButton(onClick = { c.clock.setRate(nextRate(c.clock.rate, 1)); c.invalidate() }) { Icon(Icons.Filled.FastForward, "Faster") }
             Text(when (val r = c.clock.rate) { 0.0 -> "Paused"; 1.0 -> "Real time"; else -> rateLabel(r) },
                 color = Accent, fontSize = 14.sp)
-            @Suppress("UNUSED_VARIABLE") val unused = rates
         }
     }
 }

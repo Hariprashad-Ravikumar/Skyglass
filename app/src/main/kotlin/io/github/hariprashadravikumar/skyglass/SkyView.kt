@@ -21,8 +21,7 @@ class SkyView(context: Context, private val controller: SkyController) : View(co
     private val painter = AndroidPainter(resources.displayMetrics.density)
     private val sensor = OrientationSensor(context) { display?.rotation ?: 0 }
     private val scroller = OverScroller(context)
-    private var lastFling = 0L
-    private var lastLiveRedraw = 0L
+    private var lastTick = 0L
 
     val sensorAvailable get() = sensor.available
 
@@ -53,7 +52,6 @@ class SkyView(context: Context, private val controller: SkyController) : View(co
             if (controller.sensorMode) return false
             scroller.fling(0, 0, vx.toInt(), vy.toInt(), Int.MIN_VALUE, Int.MAX_VALUE, Int.MIN_VALUE, Int.MAX_VALUE)
             lastFlingX = 0; lastFlingY = 0
-            lastFling = System.currentTimeMillis()
             postInvalidateOnAnimation()
             return true
         }
@@ -120,6 +118,12 @@ class SkyView(context: Context, private val controller: SkyController) : View(co
         invalidate()
     }
 
+    override fun onWindowVisibilityChanged(visibility: Int) {
+        super.onWindowVisibilityChanged(visibility)
+        // Never leave the rotation sensor running while the app is in the background.
+        if (visibility == VISIBLE) { if (controller.sensorMode) setSensorActive(true) } else sensor.stop()
+    }
+
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
         sensor.stop()
@@ -147,7 +151,9 @@ class SkyView(context: Context, private val controller: SkyController) : View(co
         val snap = controller.snapshot()
         painter.begin(canvas, width, height)
         renderer.render(painter, snap, controller.camera, controller.settings, controller.selection)
-        controller.frameTick++
+        // Readouts in the UI only need a few updates a second.
+        val now = System.currentTimeMillis()
+        if (now - lastTick > 250) { lastTick = now; controller.frameTick++ }
         if (controller.clock.isFast) needsFrame = true
         if (needsFrame) postInvalidateOnAnimation()
         else {

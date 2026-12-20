@@ -55,20 +55,7 @@ class MainActivity : ComponentActivity() {
     }
 
     /** Night mode turns the whole window red so the eyes stay dark-adapted. */
-    private fun applyNightMode(on: Boolean) {
-        val root = window.decorView
-        if (on) {
-            val m = ColorMatrix(floatArrayOf(
-                0.30f, 0.59f, 0.11f, 0f, 0f,
-                0f, 0f, 0f, 0f, 0f,
-                0f, 0f, 0f, 0f, 0f,
-                0f, 0f, 0f, 1f, 0f,
-            ))
-            root.setLayerType(View.LAYER_TYPE_HARDWARE, Paint().apply { colorFilter = ColorMatrixColorFilter(m) })
-        } else {
-            root.setLayerType(View.LAYER_TYPE_NONE, null)
-        }
-    }
+    private fun applyNightMode(on: Boolean) = applyRedFilter(window.decorView, on)
 
     companion object {
         const val EXTRA_TIME = "skyglass.time"
@@ -79,5 +66,20 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_FOV = "skyglass.fov"
         const val EXTRA_NIGHT = "skyglass.night"
         const val EXTRA_SELECT = "skyglass.select"
+    }
+}
+
+/** Gives a window a red-only colour filter, or removes it. Used for the activity and every dialog or sheet. */
+fun applyRedFilter(root: View, on: Boolean) {
+    if (on) {
+        val m = ColorMatrix(floatArrayOf(
+            0.30f, 0.59f, 0.11f, 0f, 0f,
+            0f, 0f, 0f, 0f, 0f,
+            0f, 0f, 0f, 0f, 0f,
+            0f, 0f, 0f, 1f, 0f,
+        ))
+        root.setLayerType(View.LAYER_TYPE_HARDWARE, Paint().apply { colorFilter = ColorMatrixColorFilter(m) })
+    } else {
+        root.setLayerType(View.LAYER_TYPE_NONE, null)
     }
 }

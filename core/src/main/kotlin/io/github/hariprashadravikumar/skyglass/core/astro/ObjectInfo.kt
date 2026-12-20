@@ -37,11 +37,11 @@ object Formats {
 
     fun dms(deg: Double, signed: Boolean = true): String {
         val sign = if (deg < 0) "−" else if (signed) "+" else ""
-        val a = abs(deg)
-        val d = floor(a).toInt()
-        val m = floor((a - d) * 60).toInt()
-        val s = ((a - d) * 60 - m) * 60
-        return "%s%d° %02d′ %02.0f″".format(sign, d, m, s)
+        val totalSec = Math.round(abs(deg) * 3600.0)
+        val d = totalSec / 3600
+        val m = (totalSec % 3600) / 60
+        val s = totalSec % 60
+        return "%s%d° %02d′ %02d″".format(sign, d, m, s)
     }
 
     fun degrees(deg: Double) = "%.1f°".format(deg)
@@ -187,8 +187,10 @@ class InfoBuilder(private val data: SkyData, private val formatTime: (Long) -> S
         val obs = snap.location.observer
         val lat = snap.location.latitude
         val dec = Math.toDegrees(decRad)
-        val circumpolar = if (lat >= 0) dec > 90 - lat else dec < -90 - lat
-        val never = if (lat >= 0) dec < lat - 90 else dec > lat + 90
+        // Refraction lifts objects by about 0.57 degrees at the horizon.
+        val margin = 0.57
+        val circumpolar = if (lat >= 0) dec > 90 - lat + margin else dec < -90 - lat - margin
+        val never = if (lat >= 0) dec < lat - 90 - margin else dec > lat + 90 + margin
         val start: Time = snap.time
         val rise = if (circumpolar || never) null else runCatching { searchRiseSet(Body.Star1, obs, Direction.Rise, start, 1.1) }.getOrNull()
         val set = if (circumpolar || never) null else runCatching { searchRiseSet(Body.Star1, obs, Direction.Set, start, 1.1) }.getOrNull()
