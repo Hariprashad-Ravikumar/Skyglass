@@ -23,6 +23,8 @@ class SkySettings {
     var milkyWay = true
     var atmosphere = true
     var ground = true
+    /** Which scenery stands on the horizon when [ground] is on. */
+    var landscape = Landscape.FOREST
     var cardinalPoints = true
     var altAzGrid = false
     var equatorialGrid = false
@@ -42,3 +44,10 @@ class SkySettings {
      */
     var twinkle = false
 }
+
+/**
+ * True when the ground is opaque, so objects below the horizon are hidden. The transparent
+ * landscape only tints the ground, so stars below the horizon stay visible through it.
+ */
+val SkySettings.hidesBelowHorizon: Boolean
+    get() = ground && landscape.opaque

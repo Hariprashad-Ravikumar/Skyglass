@@ -4,6 +4,7 @@ import io.github.hariprashadravikumar.skyglass.core.astro.GeoLocation
 import io.github.hariprashadravikumar.skyglass.core.astro.SkySnapshot
 import io.github.hariprashadravikumar.skyglass.core.data.FolderDataSource
 import io.github.hariprashadravikumar.skyglass.core.data.SkyData
+import io.github.hariprashadravikumar.skyglass.core.render.Landscape
 import io.github.hariprashadravikumar.skyglass.core.render.SkyRenderer
 import io.github.hariprashadravikumar.skyglass.core.render.SkySettings
 import io.github.hariprashadravikumar.skyglass.core.view.Camera
@@ -31,6 +32,26 @@ private class NullPainter(override val width: Int, override val height: Int, ove
 private fun SkySettings.clean() {
     constellationLines = false; constellationNames = false; starNames = false
     deepSky = false; deepSkyLabels = false; planetLabels = false; cardinalPoints = false
+}
+
+private data class LandScene(val name: String, val time: String, val az: Double, val alt: Double, val fov: Double, val kind: Landscape)
+
+/**
+ * Every landscape at night (with the Moon up), at sunset, in daylight and zoomed to 10 degrees on
+ * the horizon. San Jose, December 2026: sunset about 00:55 UTC toward azimuth 240.
+ */
+private fun landscapeScenes(): List<LandScene> = Landscape.entries.flatMap { k ->
+    val n = "land-" + k.name.lowercase().substringBefore('_')
+    listOf(
+        LandScene("$n-night", "2026-12-24T05:30:00Z", 150.0, 14.0, 90.0, k),
+        LandScene("$n-dark", "2026-12-20T11:00:00Z", 200.0, 14.0, 90.0, k),
+        LandScene("$n-sunset", "2026-12-21T00:45:00Z", 238.0, 8.0, 90.0, k),
+        LandScene("$n-day", "2026-12-20T20:00:00Z", 180.0, 10.0, 90.0, k),
+        LandScene("$n-zoom", "2026-12-21T00:40:00Z", 236.0, 1.5, 10.0, k),
+        LandScene("$n-zoomnight", "2026-12-20T07:00:00Z", 204.0, 1.5, 10.0, k),
+        // Looking at a low Moon (the azimuth is taken from the Moon itself).
+        LandScene("$n-moon", "2026-12-20T11:00:00Z", 0.0, 0.0, 70.0, k),
+    )
 }
 
 /**
@@ -82,7 +103,9 @@ fun main(args: Array<String>) {
         Scene("solar-partial-zoom", "2026-08-12T18:05:00Z", 0.0, 0.0, 3.0, spain) { clean() },
         Scene("solar-partial-wide", "2026-08-12T18:29:00Z", 0.0, 0.0, 90.0, spain) { clean() },
         Scene("solar-diamond-zoom", "2026-08-12T18:29:38Z", 0.0, 0.0, 3.0, spain) { clean() },
-    )
+    ) + landscapeScenes().map { (name, time, az, alt, fov, kind) ->
+        Scene(name, time, az, alt, fov) { landscape = kind; constellationLines = false; constellationNames = false; deepSky = false }
+    }
     val warm = System.getProperty("skyglass.warm", "5").toInt()
     // JIT warm-up so the timings below reflect steady-state frames.
     if (warm > 0) {
@@ -119,7 +142,9 @@ fun main(args: Array<String>) {
                 val lift = if (s.fov > 30) 20.0 else 0.0
                 cam.lookAt(io.github.hariprashadravikumar.skyglass.core.astro.horizontalAzimuth(h), Math.toDegrees(Math.asin(h.z)) + lift)
             }
-            else -> cam.lookAt(s.az, s.alt)
+            else -> if (s.name.endsWith("-moon")) {
+                cam.lookAt(io.github.hariprashadravikumar.skyglass.core.astro.horizontalAzimuth(snap.moon.hor), 12.0)
+            } else cam.lookAt(s.az, s.alt)
         }
         val settings = SkySettings().apply(s.setup)
         val t1 = System.nanoTime()
