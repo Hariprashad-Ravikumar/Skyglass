@@ -158,8 +158,10 @@ class SkyController(private val context: Context) {
         cities = runCatching { io.github.hariprashadravikumar.skyglass.core.search.CityIndex.load(src) }.getOrNull()
         // Compose state must change on the main thread.
         android.os.Handler(android.os.Looper.getMainLooper()).post { data = d }
-        // Build the Moon and planet surface maps now so the first zoom doesn't stutter.
-        io.github.hariprashadravikumar.skyglass.core.render.BodySurface.warmUp()
+        // A saved place from before cities were loaded may lack a time zone; fill it in now.
+        android.os.Handler(android.os.Looper.getMainLooper()).post {
+            if (hasLocation && location.timeZoneId == null) updateLocation(location)
+        }
     }
 
     fun snapshot(): SkySnapshot {

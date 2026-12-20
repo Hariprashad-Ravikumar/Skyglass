@@ -30,6 +30,9 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(Unit) {
                 withContext(Dispatchers.Default) { c.loadData() }
                 pendingSelect?.let { name -> c.search?.search(name, 1)?.firstOrNull()?.let { c.goTo(it.ref) } }
+                // Build the Moon and planet surface maps in the background; flat disks stand in until then.
+                withContext(Dispatchers.Default) { io.github.hariprashadravikumar.skyglass.core.render.BodySurface.warmUp() }
+                c.invalidate()
             }
             LaunchedEffect(c.nightMode) { applyNightMode(c.nightMode) }
             SkyglassApp(c)
@@ -47,7 +50,7 @@ class MainActivity : ComponentActivity() {
         if (e.keySet().any { it.startsWith("skyglass.") }) controller.hideTipsForSession()
         if (e.containsKey(EXTRA_LAT)) {
             controller.updateLocation(io.github.hariprashadravikumar.skyglass.core.astro.GeoLocation(
-                e.getDouble(EXTRA_LAT), e.getDouble(EXTRA_LON), 0.0, "San Jose"))
+                e.getDouble(EXTRA_LAT), e.getDouble(EXTRA_LON), 0.0, "San Jose", "America/Los_Angeles"))
         }
         if (e.containsKey(EXTRA_TIME)) { controller.clock.setTime(e.getLong(EXTRA_TIME)); controller.clock.setRate(0.0) }
         if (e.containsKey(EXTRA_AZ)) controller.camera.lookAt(e.getDouble(EXTRA_AZ), e.getDouble(EXTRA_ALT))

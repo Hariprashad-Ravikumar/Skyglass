@@ -14,3 +14,11 @@ First working version.
 - Object details: magnitude, distance, spectral type, coordinates, rise, transit and set times, Moon phases.
 - Red night mode for dark-adapted eyes.
 - Works offline and asks for no internet permission.
+- Shaded Moon and planets with phases, libration, earthshine, Saturn's rings and Jupiter's Red Spot.
+- Lunar and solar eclipses drawn as they look, including the umbra's colour and the corona.
+- Deep sky objects drawn as they look in a telescope; they fade in twilight and moonlight.
+- Six landscapes: forest, mountains, ocean, desert, city and transparent.
+- Tonight sheet with twilight, Moon and planet times and two months of sky events.
+- City search with time zones; device locations named after the nearest city.
+- About sheet with data credits, first-run tips, sharing, equipment field-of-view circles,
+  long-press coordinates and a highlighted constellation when you select one.
