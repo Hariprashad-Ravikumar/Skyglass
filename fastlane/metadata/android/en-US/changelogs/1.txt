@@ -1,0 +1,1 @@
+First release. 41,487 stars, the Sun, Moon, planets and Pluto, 88 constellations and 541 deep sky objects including all Messier objects. Milky Way, twilight colours and a Bortle light pollution setting. Point mode with the rotation sensor, search, time travel, object details with rise and set times, and red night mode. Works offline with no internet permission.
