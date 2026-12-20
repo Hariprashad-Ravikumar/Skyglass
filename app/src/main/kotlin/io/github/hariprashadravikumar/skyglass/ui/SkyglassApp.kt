@@ -556,7 +556,7 @@ private fun FovSection(c: SkyController) {
         for (mode in FovCircle.entries) {
             FilterChip(
                 selected = c.fovCircle == mode,
-                onClick = { c.setFovCircle(mode) },
+                onClick = { c.chooseFovCircle(mode) },
                 label = { Text(mode.label) },
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = Accent.copy(alpha = 0.22f),
@@ -572,7 +572,7 @@ private fun FovSection(c: SkyController) {
             color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(top = 8.dp))
         Slider(
             value = log10(c.fovCustomDeg).coerceIn(minLog, maxLog),
-            onValueChange = { v -> c.setFovCustom(10f.pow(v)) },
+            onValueChange = { v -> c.chooseFovCustom(10f.pow(v)) },
             valueRange = minLog..maxLog,
         )
     }

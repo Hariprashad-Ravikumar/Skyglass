@@ -87,13 +87,13 @@ class SkyController(private val context: Context) {
     var fovCustomDeg by mutableFloatStateOf(prefs.getFloat("fov_custom", 2f))
         private set
 
-    fun setFovCircle(mode: FovCircle) {
+    fun chooseFovCircle(mode: FovCircle) {
         fovCircle = mode
         prefs.edit().putInt("fov_mode", mode.ordinal).apply()
         invalidate()
     }
 
-    fun setFovCustom(deg: Float) {
+    fun chooseFovCustom(deg: Float) {
         fovCustomDeg = deg
         prefs.edit().putFloat("fov_custom", deg).apply()
         invalidate()
