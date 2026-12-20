@@ -189,6 +189,9 @@ class SkyRenderer(val data: SkyData) {
         }
         val lm = min(nakedLm + zoomGain + settings.magnitudeBoost, 8.0)
         lastFrame = FrameInfo(lm, skyBrightness)
+        frameNakedLm = nakedLm
+        frameZoomGain = max(zoomGain, 0.0)
+        frameNumber++
 
         // ---- background and atmosphere
         val centerColor = if (settings.atmosphere) skyColor(camera.forward, snap, settings) else NIGHT_BLACK
@@ -1010,20 +1013,77 @@ class SkyRenderer(val data: SkyData) {
 
     // ------------------------------------------------------------------ deep sky
 
+    // Deep sky appearance: per-object images and synthetic cluster stars.
+    private var frameNakedLm = 6.0
+    private var frameZoomGain = 0.0
+    private var frameNumber = 0L
+    private val dsoImages = HashMap<Int, DsoImage>()
+    private var bigRenderDone = false
+    private val dsoStars = HashMap<Int, ClusterStars?>()
+    private var clusterXY = arrayOfNulls<FloatArray>(CL_BUCKETS)
+    private val clusterCount = IntArray(CL_BUCKETS)
+    private val clusterColors = intArrayOf(Colors.rgb(226, 234, 255), Colors.rgb(255, 238, 206), Colors.rgb(255, 214, 168))
+
+    /**
+     * Sky surface brightness in magnitudes per square arcsecond for a naked-eye limit: about 22
+     * at a pristine site, 21.4 in a rural sky, brighter in town, twilight and moonlight.
+     */
+    private fun skySurfaceBrightness(nakedLm: Double) = (19.2 + 1.0 * (nakedLm - 4.0)).coerceIn(12.0, 22.0)
+
     private fun drawDeepSky(p: Painter, proj: Projection, snap: SkySnapshot, settings: SkySettings, lm: Double, d: Float) {
         val fov = proj.fovDeg
         val dsoLimit = lm - 1.0
         val showLabelsBelow = if (fov > 80) 5.0 else if (fov > 40) 7.5 else 11.0
-        for (o in data.dsos) {
+        val looks = settings.deepSkyImages
+        // Twilight and moonlight brighten the sky behind faint glows faster than they hide stars.
+        var skySb = 22.0
+        if (settings.atmosphere) {
+            skySb = skySurfaceBrightness(frameNakedLm) - 6.0 * sqrt(lastFrame.skyBrightness.toDouble())
+            val moon = snap.moon
+            if (moon.altitudeDeg > 0) skySb -= 1.2 * moon.phaseFraction * moonLight * sqrt(sin(moon.altitudeDeg.toRad()))
+        }
+        // Zooming in stands for more aperture and magnification: faint detail and faint stars come up.
+        val zoomLog2 = (0.4 * 0.25 * frameZoomGain * LOG2_10).toFloat()
+        val deepLm = min((if (settings.atmosphere) frameNakedLm else 7.0) + 1.25 * frameZoomGain + settings.magnitudeBoost, 16.0).toFloat()
+        val minLook = max(10f, 6f * d)
+        val starDiam = 2f * CORE_R0 * settings.starScale * d * (if (fov < 60.0) (1.0 + 0.35 * kotlin.math.log2(60.0 / fov)).coerceAtMost(2.3).toFloat() else 1f)
+        for (k in 0 until CL_BUCKETS) clusterCount[k] = 0
+        bigRenderDone = false
+        val dsos = data.dsos
+        for (idx in dsos.indices) {
+            val o = dsos[idx]
             val visible = o.mag <= dsoLimit || (o.messier != null && fov < 140 && o.mag <= lm + 1.5)
             if (!visible) continue
             val h = snap.toHorizontal(o.vector)
             if (settings.ground && h.z < -0.01) continue
             if (!proj.projectHor(h.x, h.y, h.z) || proj.depth < proj.cosLimit) continue
             val x = proj.sx.toFloat(); val y = proj.sy.toFloat()
-            val sizePx = (o.majorArcmin / 60.0 * proj.pixelsPerDegree).toFloat()
+            val ppd = proj.pixelsPerDegree
+            val sizePx = (o.majorArcmin / 60.0 * ppd).toFloat()
             val r = max(sizePx / 2f, 4.5f * d)
-            if (!proj.isOnScreen(proj.sx, proj.sy, max(40.0, r.toDouble()))) continue
+            val lookPx = if (looks) (DeepSkyLook.majorArcmin(o) / 60.0 * ppd).toFloat() else 0f
+            if (!proj.isOnScreen(proj.sx, proj.sy, max(40.0, max(r, lookPx * 0.7f).toDouble()))) continue
+
+            // ---- what it looks like, under the symbol
+            var lookStrength = 0f
+            if (lookPx >= minLook) {
+                val kind = DeepSkyLook.kindOf(o)
+                val northAngle = screenAngleToward(proj, h, snap.toHorizontal(Vec3(0.0, 0.0, 1.0)))
+                val sizeFade = smoothstepF(minLook, minLook * 1.7f, lookPx)
+                if (kind != LookKind.NONE) {
+                    val contrast = 0.4 * (skySb - DeepSkyLook.drawnSurfaceBrightness(o, kind))
+                    val logGain = (contrast * LOG2_10).toFloat() + zoomLog2 + LOOK_LOG2_K + log2f(max(sizeFade, 1e-3f))
+                    lookStrength = drawLook(p, idx, o, kind, x, y, lookPx, northAngle, logGain) * sizeFade
+                }
+                if (o.type == DsoType.OPEN_CLUSTER || o.type == DsoType.CLUSTER_NEBULA || o.type == DsoType.GLOBULAR_CLUSTER) {
+                    val shown = addClusterStars(idx, o, x, y, lookPx / 2f, northAngle, deepLm, starDiam, sizeFade)
+                    if (o.type == DsoType.OPEN_CLUSTER) lookStrength = max(lookStrength, sizeFade * smoothstepF(4f, 25f, shown.toFloat()))
+                }
+            }
+
+            // ---- the symbol, faded once the object itself shows
+            val sym = 1f - 0.72f * lookStrength * smoothstepF(minLook * 1.2f, minLook * 4f, lookPx)
+            val fill = 1f - lookStrength
             when (o.type) {
                 DsoType.GALAXY -> {
                     val ratio = if (o.majorArcmin > 0) (o.minorArcmin / o.majorArcmin).toFloat().coerceIn(0.25f, 1f) else 0.6f
@@ -1031,25 +1091,25 @@ class SkyRenderer(val data: SkyData) {
                     // Position angle runs from north through east, and east is 90 degrees
                     // counter-clockwise from north on screen. ellipse() rotates its x axis.
                     val rot = northAngle - o.positionAngle.toFloat()
-                    if (sizePx > 12 * d) p.ellipse(x, y, r, r * ratio, rot, Colors.argb(40, 200, 210, 255), true)
-                    p.ellipse(x, y, r, r * ratio, rot, Colors.argb(200, 255, 150, 150), false, 1.1f * d)
+                    if (sizePx > 12 * d && fill > 0.05f) p.ellipse(x, y, r, r * ratio, rot, Colors.argb((40 * fill).roundToInt(), 200, 210, 255), true)
+                    p.ellipse(x, y, r, r * ratio, rot, Colors.argb(faded(200, sym), 255, 150, 150), false, 1.1f * d)
                 }
-                DsoType.OPEN_CLUSTER, DsoType.ASTERISM -> p.circle(x, y, r, Colors.argb(200, 255, 230, 120), false, 1.1f * d)
+                DsoType.OPEN_CLUSTER, DsoType.ASTERISM -> p.circle(x, y, r, Colors.argb(faded(200, sym), 255, 230, 120), false, 1.1f * d)
                 DsoType.GLOBULAR_CLUSTER -> {
-                    p.circle(x, y, r, Colors.argb(200, 255, 230, 120), false, 1.1f * d)
-                    p.lines(floatArrayOf(x - r, y, x + r, y, x, y - r, x, y + r), 8, Colors.argb(170, 255, 230, 120), 1f * d)
+                    p.circle(x, y, r, Colors.argb(faded(200, sym), 255, 230, 120), false, 1.1f * d)
+                    p.lines(floatArrayOf(x - r, y, x + r, y, x, y - r, x, y + r), 8, Colors.argb(faded(170, sym), 255, 230, 120), 1f * d)
                 }
                 DsoType.PLANETARY_NEBULA -> {
-                    p.circle(x, y, r * 0.7f, Colors.argb(210, 130, 255, 170), false, 1.1f * d)
+                    p.circle(x, y, r * 0.7f, Colors.argb(faded(210, sym), 130, 255, 170), false, 1.1f * d)
                     val t = r * 0.7f; val u = r * 1.2f
                     p.lines(floatArrayOf(x - u, y, x - t, y, x + t, y, x + u, y, x, y - u, x, y - t, x, y + t, x, y + u), 16,
-                        Colors.argb(210, 130, 255, 170), 1f * d)
+                        Colors.argb(faded(210, sym), 130, 255, 170), 1f * d)
                 }
                 else -> {
-                    if (sizePx > 12 * d) p.circle(x, y, r, Colors.argb(30, 140, 255, 170), true)
+                    if (sizePx > 12 * d && fill > 0.05f) p.circle(x, y, r, Colors.argb((30 * fill).roundToInt(), 140, 255, 170), true)
                     val s = r * 0.85f
                     p.lines(floatArrayOf(x - s, y - s, x + s, y - s, x + s, y - s, x + s, y + s, x + s, y + s, x - s, y + s, x - s, y + s, x - s, y - s),
-                        16, Colors.argb(200, 130, 255, 170), 1.1f * d)
+                        16, Colors.argb(faded(200, sym), 130, 255, 170), 1.1f * d)
                 }
             }
             picks += PickTarget(x, y, r, SkyObjectRef.Dso(o), 1)
@@ -1057,6 +1117,102 @@ class SkyRenderer(val data: SkyData) {
                 labels += LabelRequest(o.messier ?: o.commonName ?: o.id, x + r + 3 * d, y + 4 * d, 10f * d,
                     Colors.DSO_LABEL, -1, LabelRequest.PRIO_DSO - o.mag.toFloat())
             }
+        }
+        flushClusterStars(p)
+        evictLooks()
+    }
+
+    private fun faded(alpha: Int, k: Float) = (alpha * k).roundToInt()
+
+    private fun log2f(v: Float) = (ln(v.toDouble()) / ln(2.0)).toFloat()
+
+    /** Draws the cached picture of one object and returns how visible it is (0..1). */
+    private fun drawLook(p: Painter, idx: Int, o: DeepSkyObject, kind: LookKind, x: Float, y: Float, lookPx: Float, northAngle: Double, logGain0: Float): Float {
+        val img = dsoImages[idx]
+        // Skip objects too faint to show before paying for a render.
+        if (img != null && img.res > 0 && DeepSkyLook.alphaAt(img.logPeak + logGain0) < 0.02f) return 0f
+        if (img == null && logGain0 < LOOK_MIN_LOG2) return 0f
+        val ext = DeepSkyLook.extent(kind)
+        val drawSize = lookPx * ext
+        val res = LOOK_RES.firstOrNull { it >= drawSize * 0.8f } ?: LOOK_RES.last()
+        val c = img ?: DsoImage(o, kind, idx * 7919 + 17).also {
+            if (kind == LookKind.PLEIADES) it.anchors = DeepSkyLook.anchorsFor(o, stars, 7f)
+            dsoImages[idx] = it
+        }
+        if (c.res != res) {
+            // Large renders cost a few milliseconds: allow one per frame and draw the old
+            // resolution, or a small first version, until its turn comes.
+            if (res <= LOOK_CHEAP_RES || !bigRenderDone) {
+                if (res > LOOK_CHEAP_RES) bigRenderDone = true
+                DeepSkyLook.render(c, res)
+            } else if (c.res == 0) DeepSkyLook.render(c, LOOK_CHEAP_RES)
+        }
+        // Bright, small objects would saturate to a flat disc: hold the brightest pixel just
+        // below full so rings, lobes and cores keep their structure.
+        val logGain = min(logGain0, LOOK_PEAK_LOG2 - c.logPeak)
+        val peakAlpha = DeepSkyLook.alphaAt(c.logPeak + logGain)
+        if (peakAlpha < 0.02f) { c.lastUsed = frameNumber; return 0f }
+        // Tone in steps of 1/24 magnitude so a slow fade never re-tones every frame.
+        val key = (logGain * 16f).roundToInt()
+        if (key != c.toneKey) { DeepSkyLook.tone(c, key / 16f); c.toneKey = key }
+        c.lastUsed = frameNumber
+        p.image(c.pixels, c.res, x, y, drawSize, Math.toDegrees(northAngle).toFloat() + 90f, LOOK_SLOT + idx, c.version)
+        return smoothstepF(0.05f, 0.35f, peakAlpha)
+    }
+
+    /** Queues the faint members of a cluster; returns how many are bright enough to show. */
+    private fun addClusterStars(idx: Int, o: DeepSkyObject, x: Float, y: Float, radius: Float, northAngle: Double, deepLm: Float, diam: Float, fade: Float): Int {
+        // Null is cached too: clusters the catalogue's own stars already show get none.
+        val cs = (if (dsoStars.containsKey(idx)) dsoStars[idx] else DeepSkyLook.clusterStars(o, idx * 7919 + 17).also { dsoStars[idx] = it }) ?: return 0
+        if (deepLm <= cs.mag[0]) return 0
+        val glob = o.type == DsoType.GLOBULAR_CLUSTER
+        // Turned like the images: north of the cluster toward the screen's north.
+        val th = northAngle + Math.PI / 2
+        val ct = cos(th).toFloat(); val st = sin(th).toFloat()
+        var shown = 0
+        for (i in 0 until cs.size) {
+            val m = cs.mag[i]
+            if (m >= deepLm) break
+            val s = smoothstepF(0f, if (glob) 1.1f else 1.6f, deepLm - m)
+            var alpha = 0.85f * s * fade
+            // Inside a globular the stars merge into the glow; they resolve toward the edge.
+            if (glob) alpha *= smoothstepF(0.1f, 0.5f, cs.inner[i])
+            if (alpha < 0.06f) continue
+            val sx = x + radius * (cs.dx[i] * ct - cs.dy[i] * st)
+            val sy = y + radius * (cs.dx[i] * st + cs.dy[i] * ct)
+            val sizeIdx = ((diam * (0.62f + 0.3f * s)) * 4f).roundToInt().coerceIn(2, CL_SIZES - 1)
+            val alphaIdx = (alpha * (CL_ALPHAS - 1)).roundToInt().coerceIn(1, CL_ALPHAS - 1)
+            val key = (sizeIdx * CL_ALPHAS + alphaIdx) * 3 + cs.color[i]
+            var arr = clusterXY[key]
+            if (arr == null) { arr = FloatArray(64); clusterXY[key] = arr }
+            val c = clusterCount[key]
+            if (c * 2 + 2 > arr.size) { arr = arr.copyOf(arr.size * 2); clusterXY[key] = arr }
+            arr[c * 2] = sx; arr[c * 2 + 1] = sy
+            clusterCount[key] = c + 1
+            shown++
+        }
+        return shown
+    }
+
+    private fun flushClusterStars(p: Painter) {
+        for (key in 0 until CL_BUCKETS) {
+            val n = clusterCount[key]
+            if (n == 0) continue
+            val color = key % 3
+            val alphaIdx = (key / 3) % CL_ALPHAS
+            val sizeIdx = key / 3 / CL_ALPHAS
+            p.points(clusterXY[key]!!, n, sizeIdx / 4f, Colors.withAlpha(clusterColors[color], alphaIdx.toFloat() / (CL_ALPHAS - 1)))
+        }
+    }
+
+    /** Frees pictures not drawn for a while, and the oldest ones beyond a budget. */
+    private fun evictLooks() {
+        if (dsoImages.isEmpty()) return
+        val it = dsoImages.values.iterator()
+        while (it.hasNext()) if (frameNumber - it.next().lastUsed > LOOK_KEEP_FRAMES) it.remove()
+        if (dsoImages.size > LOOK_MAX_CACHED) {
+            val drop = dsoImages.entries.sortedBy { it.value.lastUsed }.take(dsoImages.size - LOOK_MAX_CACHED)
+            for (e in drop) dsoImages.remove(e.key)
         }
     }
 
@@ -1393,6 +1549,22 @@ class SkyRenderer(val data: SkyData) {
         /** Sine of the altitude below which stars twinkle (25 degrees). */
         private const val TWINKLE_SIN_ALT = 0.4226
         private const val MW_STEP = 1.5
+        private val LOG2_10 = ln(10.0) / ln(2.0)
+        /** Overall brightness of deep sky pictures, as log2 of the gain at equal object and sky brightness. */
+        private const val LOOK_LOG2_K = -3.3f
+        /** Below this log2 gain an object is too faint to bother rendering. */
+        private const val LOOK_MIN_LOG2 = -9f
+        private val LOOK_RES = intArrayOf(24, 32, 48, 64, 96, 128, 192, 256)
+        /** Painter image slots for deep sky pictures start here, clear of the Solar System bodies. */
+        private const val LOOK_SLOT = 1000
+        private const val LOOK_CHEAP_RES = 64
+        /** log2 of gain times intensity at the brightest pixel, at most: about 78% opacity. */
+        private const val LOOK_PEAK_LOG2 = 1.6f
+        private const val LOOK_KEEP_FRAMES = 600L
+        private const val LOOK_MAX_CACHED = 48
+        private const val CL_SIZES = 32
+        private const val CL_ALPHAS = 8
+        private const val CL_BUCKETS = CL_SIZES * CL_ALPHAS * 3
 
         /** J2000 equatorial to galactic rotation (IAU 1958 system as tied to FK5). */
         private val GAL = doubleArrayOf(
