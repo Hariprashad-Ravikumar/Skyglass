@@ -54,6 +54,7 @@ class MainActivity : ComponentActivity() {
         if (e.containsKey(EXTRA_FOV)) controller.camera.fovDeg = e.getDouble(EXTRA_FOV)
         if (e.getBoolean(EXTRA_NIGHT, false) != controller.nightMode) controller.toggleNightMode()
         pendingSelect = e.getString(EXTRA_SELECT)
+        controller.initialSheet = e.getString(EXTRA_SHEET)
     }
 
     /** Night mode turns the whole window red so the eyes stay dark-adapted. */
@@ -68,6 +69,7 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_FOV = "skyglass.fov"
         const val EXTRA_NIGHT = "skyglass.night"
         const val EXTRA_SELECT = "skyglass.select"
+        const val EXTRA_SHEET = "skyglass.sheet"
     }
 }
 

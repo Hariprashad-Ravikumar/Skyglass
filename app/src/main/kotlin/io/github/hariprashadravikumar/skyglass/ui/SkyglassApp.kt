@@ -156,7 +156,9 @@ private enum class Sheet { NONE, LAYERS, TIME, LOCATION, TONIGHT, ABOUT }
 fun SkyglassApp(c: SkyController) {
     MaterialTheme(colorScheme = SkyglassColors) {
         val context = LocalContext.current
-        var sheet by remember { mutableStateOf(Sheet.NONE) }
+        var sheet by remember {
+            mutableStateOf(when (c.initialSheet) { "tonight" -> Sheet.TONIGHT; "layers" -> Sheet.LAYERS; "time" -> Sheet.TIME; else -> Sheet.NONE })
+        }
         var searching by remember { mutableStateOf(false) }
         var skyView by remember { mutableStateOf<SkyView?>(null) }
         val scope = rememberCoroutineScope()

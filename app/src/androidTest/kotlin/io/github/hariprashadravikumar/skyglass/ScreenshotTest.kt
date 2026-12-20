@@ -50,6 +50,8 @@ class ScreenshotTest {
             }
             assertTrue("sky data did not load", loaded)
             Thread.sleep(1500)
+            shell("am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS")
+            Thread.sleep(300)
             shell("mkdir -p /sdcard/Download/skyglass")
             shell("screencap -p /sdcard/Download/skyglass/$name.png")
         }
@@ -63,6 +65,22 @@ class ScreenshotTest {
 
     @Test fun selectedPlanet() = scene("04-jupiter-selected", "2026-12-20T09:00:00Z", 0.0, 0.0, 4.0) {
         putExtra(MainActivity.EXTRA_SELECT, "Jupiter")
+    }
+
+    @Test fun tonightSheet() = scene("06-tonight", "2026-12-20T02:00:00Z", 200.0, 30.0, 90.0) {
+        putExtra(MainActivity.EXTRA_SHEET, "tonight")
+    }
+
+    @Test fun layersSheet() = scene("07-layers", "2026-12-20T07:00:00Z", 160.0, 35.0, 80.0) {
+        putExtra(MainActivity.EXTRA_SHEET, "layers")
+    }
+
+    @Test fun lunarEclipse() = scene("08-lunar-eclipse", "2026-03-03T11:33:00Z", 0.0, 0.0, 2.0) {
+        putExtra(MainActivity.EXTRA_SELECT, "Moon")
+    }
+
+    @Test fun moonCloseUp() = scene("09-moon", "2026-12-27T07:00:00Z", 0.0, 0.0, 1.5) {
+        putExtra(MainActivity.EXTRA_SELECT, "Moon")
     }
 
     @Test fun nightMode() = scene("05-night-mode", "2026-12-20T07:00:00Z", 200.0, 45.0, 120.0) {

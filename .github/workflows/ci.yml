@@ -72,7 +72,10 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          script: ./gradlew --no-daemon :app:connectedDebugAndroidTest || (adb pull /sdcard/Download/skyglass device-screenshots; exit 1); adb pull /sdcard/Download/skyglass device-screenshots
+          # The emulator's launcher sometimes stops responding and its dialog covers screenshots.
+          script: |
+            adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher || true
+            ./gradlew --no-daemon :app:connectedDebugAndroidTest || (adb pull /sdcard/Download/skyglass device-screenshots; exit 1); adb pull /sdcard/Download/skyglass device-screenshots
       - name: Print screenshots into the log
         if: always()
         # Lets tools without artifact access fetch the images from the job log.

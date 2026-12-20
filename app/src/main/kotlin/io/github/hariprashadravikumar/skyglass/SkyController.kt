@@ -55,6 +55,8 @@ class SkyController(private val context: Context) {
         private set
     var selection by mutableStateOf<SkyObjectRef?>(null)
     var sensorMode by mutableStateOf(false)
+    /** Debug builds can open a sheet at launch ("tonight", "layers", "time") for CI screenshots. */
+    var initialSheet: String? = null
     var nightMode by mutableStateOf(prefs.getBoolean("night", false))
         private set
 
