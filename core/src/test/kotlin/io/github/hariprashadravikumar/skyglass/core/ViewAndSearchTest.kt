@@ -64,6 +64,7 @@ class ViewAndSearchTest {
         override fun polygon(xy: FloatArray, pointCount: Int, color: Int) { calls++ }
         override fun text(text: String, x: Float, y: Float, size: Float, color: Int, align: Int, bold: Boolean) { calls++ }
         override fun textWidth(text: String, size: Float, bold: Boolean) = text.length * size * 0.55f
+        override fun image(pixels: IntArray, size: Int, x: Float, y: Float, drawSize: Float) { calls++; check(pixels.size >= size * size) }
     }
 
     @Test fun `renderer draws every view without errors and fast enough`() {

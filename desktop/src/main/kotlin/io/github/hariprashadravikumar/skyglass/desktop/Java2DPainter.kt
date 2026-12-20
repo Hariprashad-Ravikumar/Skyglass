@@ -134,6 +134,15 @@ class Java2DPainter(override val width: Int, override val height: Int, override 
         g.drawString(text, left, y)
     }
 
+    override fun image(pixels: IntArray, size: Int, x: Float, y: Float, drawSize: Float) {
+        val img = BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB)
+        img.setRGB(0, 0, size, size, pixels, 0, size)
+        val old = g.getRenderingHint(RenderingHints.KEY_INTERPOLATION)
+        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR)
+        g.drawImage(img, (x - drawSize / 2).toInt(), (y - drawSize / 2).toInt(), drawSize.toInt(), drawSize.toInt(), null)
+        if (old != null) g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, old)
+    }
+
     override fun textWidth(text: String, size: Float, bold: Boolean): Float {
         g.font = font(size, bold)
         return g.fontMetrics.stringWidth(text).toFloat()

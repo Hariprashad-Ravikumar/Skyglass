@@ -453,13 +453,15 @@ class SkyRenderer(val data: SkyData) {
                     val r = max(realR, 9f * d)
                     val sunAngle = screenAngleToward(proj, h, snap.sun.hor)
                     if (settings.atmosphere) p.glow(x, y, r * 5f, Colors.argb(((70 * b.phaseFraction + 10) * horizonFade).roundToInt(), 200, 215, 240))
-                    drawPhaseDisk(p, x, y, r, sunAngle, b.phaseAngleDeg, Colors.rgb(236, 234, 224), Colors.argb(235, 34, 36, 44))
+                    if (r * 2 >= 12f) drawMoonSurface(p, proj, snap, b, x, y, r, sunAngle)
+                    else drawPhaseDisk(p, x, y, r, sunAngle, b.phaseAngleDeg, Colors.rgb(236, 234, 224), Colors.argb(235, 34, 36, 44))
                     addBodyPick(b, x, y, r)
                 }
                 else -> drawPlanet(p, proj, snap, b, x, y, realR, lm, d)
             }
             if (settings.planetLabels) {
-                val r = max(realR, if (b.def == SolarBody.SUN || b.def == SolarBody.MOON) 9f * d else 3f * d)
+                var r = max(realR, if (b.def == SolarBody.SUN || b.def == SolarBody.MOON) 9f * d else 3f * d)
+                if (b.def == SolarBody.SATURN && realR > 3f * d) r = realR * 2.3f
                 labels += LabelRequest(b.def.displayName, x + r + 4 * d, y + 4 * d + (if (b.def == SolarBody.MOON) r * 0.6f else 0f),
                     12f * d, Colors.PLANET_LABEL, -1, LabelRequest.PRIO_PLANET, bold = true)
             }
@@ -480,16 +482,77 @@ class SkyRenderer(val data: SkyData) {
         } else {
             val r = realR
             if (b.def == SolarBody.SATURN) drawSaturnRings(p, proj, b, x, y, r, back = true)
-            if (b.def == SolarBody.MERCURY || b.def == SolarBody.VENUS || b.def == SolarBody.MARS) {
+            val kind = PlanetKind.of(b.def)
+            if (kind != null && r * 2 >= 7f) {
+                drawPlanetSurface(p, proj, snap, b, kind, x, y, r)
+            } else if (b.def == SolarBody.MERCURY || b.def == SolarBody.VENUS || b.def == SolarBody.MARS) {
                 drawPhaseDisk(p, x, y, r, screenAngleToward(proj, b.hor, snap.sun.hor), b.phaseAngleDeg, color, Colors.argb(200, 20, 20, 24))
             } else {
                 p.circle(x, y, r, color, true)
-                if (b.def == SolarBody.JUPITER && r > 10 * d) drawJupiterBands(p, proj, b, x, y, r)
             }
             if (b.def == SolarBody.SATURN) drawSaturnRings(p, proj, b, x, y, r, back = false)
         }
         addBodyPick(b, x, y, max(dotR, realR))
         if (b.def == SolarBody.JUPITER && proj.fovDeg < 6.0) drawJovianMoons(p, proj, snap, b, d)
+    }
+
+    // ------------------------------------------------------------------ textured disks
+
+    private class SurfaceCache(var key: Long = Long.MIN_VALUE, var size: Int = 0, var pixels: IntArray = IntArray(0))
+    private val surfaces = HashMap<SolarBody, SurfaceCache>()
+
+    private fun quant(v: Double, step: Double) = Math.round(v / step)
+
+    private fun surfaceKey(vararg parts: Long): Long {
+        var h = 1125899906842597L
+        for (x in parts) h = 31 * h + x
+        return h
+    }
+
+    /** Re-renders a body's image only when what it shows has changed enough to see. */
+    private fun cachedSurface(body: SolarBody, size: Int, key: Long, render: (IntArray) -> IntArray): IntArray {
+        val c = surfaces.getOrPut(body) { SurfaceCache() }
+        if (c.key == key && c.size == size) return c.pixels
+        if (c.pixels.size < size * size) c.pixels = IntArray(size * size)
+        c.pixels = render(c.pixels)
+        c.key = key; c.size = size
+        return c.pixels
+    }
+
+    private fun drawMoonSurface(p: Painter, proj: Projection, snap: SkySnapshot, b: BodyState, x: Float, y: Float, r: Float, sunAngle: Double) {
+        val size = kotlin.math.ceil(r * 2.0).toInt().coerceIn(8, 320)
+        val axis = snap.axis(b.def.body)
+        val north = poleScreenAngle(proj, b, axis.ra * 15.0, axis.dec) { snap.toHorizontal(it, withAberration = false) }
+        val lib = snap.moonLibration
+        val sky = lastFrame.skyBrightness
+        val earthshine = ((1 - b.phaseFraction).pow(1.5) * (1 - sky)).toFloat()
+        val darkAlpha = (1f - sky * 0.95f).coerceIn(0f, 1f)
+        val key = surfaceKey(size.toLong(), quant(sunAngle, 0.01), quant(b.phaseAngleDeg, 0.25), quant(north, 0.01),
+            quant(lib.elat, 0.1), quant(lib.elon, 0.1), quant(earthshine.toDouble(), 0.02), quant(darkAlpha.toDouble(), 0.05))
+        val px = cachedSurface(b.def, size, key) { out ->
+            BodySurface.renderMoon(size, BodySurface.sunDirection(sunAngle, b.phaseAngleDeg), lib.elat, lib.elon, north,
+                earthshine, darkAlpha, out)
+        }
+        p.image(px, size, x, y, r * 2f)
+    }
+
+    private fun drawPlanetSurface(p: Painter, proj: Projection, snap: SkySnapshot, b: BodyState, kind: PlanetKind, x: Float, y: Float, r: Float) {
+        val size = kotlin.math.ceil(r * 2.0).toInt().coerceIn(6, 256)
+        val sunAngle = screenAngleToward(proj, b.hor, snap.sun.hor)
+        val north = poleScreenAngle(proj, b, kind.poleRaDeg, kind.poleDecDeg) { snap.toHorizontal(it, withAberration = false) }
+        val phaseAware = kind != PlanetKind.URANUS && kind != PlanetKind.NEPTUNE
+        var meridian = 0.0
+        if (kind == PlanetKind.JUPITER) {
+            val axis = snap.axis(b.def.body)
+            meridian = BodySurface.subObserverPoint(axis.ra * 15.0, axis.dec, BodySurface.jupiterSystemIISpinDeg(snap.time.tt), -b.eqj)[1]
+        }
+        val subLat = if (kind == PlanetKind.SATURN) b.ringTiltDeg else 0.0
+        val key = surfaceKey(size.toLong(), quant(sunAngle, 0.02), quant(b.phaseAngleDeg, 0.5), quant(north, 0.01), quant(meridian, 1.0), quant(subLat, 0.2))
+        val px = cachedSurface(b.def, size, key) { out ->
+            BodySurface.renderPlanet(kind, size, BodySurface.sunDirection(sunAngle, b.phaseAngleDeg), north, phaseAware,
+                centralMeridianDeg = meridian, subObserverLatDeg = subLat, out = out)
+        }
+        p.image(px, size, x, y, r * 2f)
     }
 
     private fun drawJovianMoons(p: Painter, proj: Projection, snap: SkySnapshot, jupiter: BodyState, d: Float) {
@@ -556,19 +619,6 @@ class SkyRenderer(val data: SkyData) {
     private var abX = 0.0
     private var abY = 0.0
     private var abZ = 0.0
-
-    private fun drawJupiterBands(p: Painter, proj: Projection, b: BodyState, x: Float, y: Float, r: Float) {
-        val snap = currentSnapForRings ?: return
-        val pole = poleScreenAngle(proj, b, 268.057, 64.495) { snap.toHorizontal(it, withAberration = false) }
-        val px = cos(pole).toFloat(); val py = sin(pole).toFloat()
-        val bandColor = Colors.argb(120, 170, 120, 80)
-        for (lat in floatArrayOf(-0.32f, 0.3f)) {
-            val cxb = x + px * r * lat; val cyb = y + py * r * lat
-            val half = r * sqrt(1f - lat * lat)
-            val buf = floatArrayOf(cxb - py * half, cyb + px * half, cxb + py * half, cyb - px * half)
-            p.lines(buf, 4, bandColor, r * 0.16f)
-        }
-    }
 
     /** Screen angle (radians) from body [h] toward [target], both horizontal unit vectors. */
     private fun screenAngleToward(proj: Projection, h: Vec3, target: Vec3): Double {
@@ -779,38 +829,82 @@ class SkyRenderer(val data: SkyData) {
         return max(0.15, hills * 0.85 + trees)
     }
 
+    /** Height of the nearer tree line, in degrees. Trees stand in patches with open ground between. */
+    fun treeline(azDeg: Double): Double {
+        val az = ((azDeg % 360.0) + 360.0) % 360.0
+        val forest = 0.5 + 0.5 * sin(Math.toRadians(az) * 3 + 1.9) * sin(Math.toRadians(az) * 7 + 0.3)
+        if (forest < 0.35) return 0.25
+        val spacing = 1.15
+        val k0 = kotlin.math.floor(az / spacing).toInt()
+        var h = 0.25
+        for (k in k0 - 2..k0 + 2) {
+            val seed = ((k % 313) + 313) % 313
+            val r1 = frac(sin(seed * 12.9898) * 43758.5453)
+            val r2 = frac(sin(seed * 78.233) * 12345.6789)
+            val r3 = frac(sin(seed * 39.425) * 24634.6345)
+            val center = k * spacing + r1 * spacing
+            val height = (0.7 + 1.5 * r2) * ((forest - 0.35) / 0.65).coerceIn(0.3, 1.0)
+            val width = 0.35 + 0.45 * r3
+            val dx = abs(az - center) / width
+            if (dx >= 1) continue
+            // Some trees are conifers (pointed), the rest broadleaf (rounded).
+            val shape = if (r3 > 0.5) 1 - dx else sqrt(1 - dx * dx)
+            h = max(h, 0.2 + height * shape)
+        }
+        return h
+    }
+
+    private fun frac(v: Double) = v - kotlin.math.floor(v)
+
     private fun drawGround(p: Painter, proj: Projection, snap: SkySnapshot, settings: SkySettings, d: Float) {
         val s = snap.sunAltitude
         val light = if (settings.atmosphere) smoothstep(-14.0, 8.0, s).toFloat() else 0.2f
-        val farColor = Colors.mix(Colors.rgb(17, 21, 24), Colors.rgb(78, 92, 76), light)
-        val nearColor = Colors.mix(Colors.rgb(6, 8, 9), Colors.rgb(40, 54, 38), light)
-        val hazeColor = if (settings.atmosphere) Colors.mix(skyColor(horizontalVector(proj.forward.let { kotlin.math.atan2(-it.y, it.x) }.let { Math.toDegrees(it) }, 0.0), snap, settings), farColor, 0.55f) else farColor
-        val cols = 120
-        val rows = doubleArrayOf(0.0, -1.0, -3.0, -8.0, -20.0, -45.0, -89.9)
-        val n = rows.size
+        val farColor = Colors.mix(Colors.rgb(22, 27, 34), Colors.rgb(96, 112, 108), light)
+        val midColor = Colors.mix(Colors.rgb(10, 13, 15), Colors.rgb(52, 68, 50), light)
+        val nearColor = Colors.mix(Colors.rgb(4, 5, 6), Colors.rgb(30, 42, 28), light)
+        val viewAz = Math.toDegrees(kotlin.math.atan2(-proj.forward.y, proj.forward.x))
+        val hazeColor = if (settings.atmosphere) skyColor(horizontalVector(viewAz, 0.5), snap, settings) else farColor
+        // Distant hills, softened by haze.
+        drawGroundLayer(p, proj, 240, { skyline(it) }, doubleArrayOf(-1.0, -4.0),
+            intArrayOf(Colors.mix(farColor, hazeColor, 0.45f), farColor, midColor))
+        // Nearer trees and the ground in front of the viewer.
+        drawGroundLayer(p, proj, 720, { treeline(it) }, doubleArrayOf(0.0, -2.0, -8.0, -20.0, -45.0, -89.9),
+            intArrayOf(midColor, midColor, Colors.mix(midColor, nearColor, 0.4f), Colors.mix(midColor, nearColor, 0.7f), nearColor, nearColor, nearColor))
+    }
+
+    /**
+     * One band of landscape: a silhouette [top] (degrees by azimuth) filled down through [rows]
+     * (fixed altitudes below it), coloured [colors] from the top row down.
+     */
+    private fun drawGroundLayer(p: Painter, proj: Projection, cols: Int, top: (Double) -> Double, rows: DoubleArray, colors: IntArray) {
+        val n = rows.size + 1
         val nx = FloatArray(n * cols); val ny = FloatArray(n * cols); val nz = DoubleArray(n * cols)
-        val ok = BooleanArray(n * cols); val nc = IntArray(n * cols)
+        val ok = BooleanArray(n * cols)
+        // Skip whole columns that are far outside the view.
         for (c in 0 until cols) {
             val az = c * 360.0 / cols
-            val top = skyline(az)
+            val t = top(az)
             for (r in 0 until n) {
-                val alt = if (r == 0) top else min(rows[r], top - 0.3 * r)
+                val alt = if (r == 0) t else min(rows[r - 1], t - 0.2 * r)
                 val v = horizontalVector(az, alt)
                 val idx = r * cols + c
                 ok[idx] = proj.projectHor(v.x, v.y, v.z)
                 nx[idx] = proj.sx.toFloat(); ny[idx] = proj.sy.toFloat(); nz[idx] = proj.depth
-                nc[idx] = when (r) { 0 -> Colors.mix(farColor, hazeColor, 0.35f); 1 -> farColor; else -> Colors.mix(farColor, nearColor, (r - 1) / (n - 2f)) }
             }
         }
         beginTriangles()
-        for (r in 0 until n - 1) for (c in 0 until cols) {
-            val a = r * cols + c; val b = r * cols + (c + 1) % cols
-            val e = (r + 1) * cols + (c + 1) % cols; val f = (r + 1) * cols + c
-            if (!(ok[a] && ok[b] && ok[e] && ok[f])) continue
-            if (max(max(nz[a], nz[b]), max(nz[e], nz[f])) < proj.cosLimit - 0.15) continue
-            if (min(min(nz[a], nz[b]), min(nz[e], nz[f])) < -0.9) continue
-            addTri(nx[a], ny[a], nc[a], nx[b], ny[b], nc[b], nx[e], ny[e], nc[e])
-            addTri(nx[a], ny[a], nc[a], nx[e], ny[e], nc[e], nx[f], ny[f], nc[f])
+        for (r in 0 until n - 1) {
+            val c0 = colors[r.coerceAtMost(colors.size - 1)]
+            val c1 = colors[(r + 1).coerceAtMost(colors.size - 1)]
+            for (c in 0 until cols) {
+                val a = r * cols + c; val b = r * cols + (c + 1) % cols
+                val e = (r + 1) * cols + (c + 1) % cols; val f = (r + 1) * cols + c
+                if (!(ok[a] && ok[b] && ok[e] && ok[f])) continue
+                if (max(max(nz[a], nz[b]), max(nz[e], nz[f])) < proj.cosLimit - 0.15) continue
+                if (min(min(nz[a], nz[b]), min(nz[e], nz[f])) < -0.9) continue
+                addTri(nx[a], ny[a], c0, nx[b], ny[b], c0, nx[e], ny[e], c1)
+                addTri(nx[a], ny[a], c0, nx[e], ny[e], c1, nx[f], ny[f], c1)
+            }
         }
         flushTriangles(p)
     }

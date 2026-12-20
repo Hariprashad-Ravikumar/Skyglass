@@ -175,6 +175,12 @@ class SkySnapshot(val utcMillis: Long, val location: GeoLocation) {
         Vec3(s.vx / c, s.vy / c, s.vz / c)
     }
 
+    /** Moon libration (sub-observer selenographic latitude and longitude). */
+    val moonLibration by lazy { io.github.cosinekitty.astronomy.libration(time) }
+
+    /** Rotation axis of a body: RA in hours and Dec in degrees, J2000. */
+    fun axis(body: Body) = io.github.cosinekitty.astronomy.rotationAxis(body, time)
+
     val jupiterMoons: List<JovianMoon> by lazy {
         // The library returns where the moons are; we see where they were when the light left.
         val jupDist = bodies.first { it.def == SolarBody.JUPITER }.distanceAu

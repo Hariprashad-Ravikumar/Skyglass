@@ -35,4 +35,11 @@ interface Painter {
     fun text(text: String, x: Float, y: Float, size: Float, color: Int, align: Int = -1, bold: Boolean = false)
 
     fun textWidth(text: String, size: Float, bold: Boolean = false): Float
+
+    /**
+     * Draws a square ARGB image ([size] x [size] pixels, not premultiplied) centred on ([x], [y])
+     * and scaled to [drawSize] pixels across. The same [pixels] array may come back on later
+     * frames with new contents, so implementations must not keep it.
+     */
+    fun image(pixels: IntArray, size: Int, x: Float, y: Float, drawSize: Float)
 }

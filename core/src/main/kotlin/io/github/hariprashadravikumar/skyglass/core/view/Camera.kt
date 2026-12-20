@@ -48,7 +48,7 @@ class Camera(
     fun copy() = Camera(forward, up, fovDeg)
 
     companion object {
-        const val MIN_FOV = 0.5
+        const val MIN_FOV = 0.03
         const val MAX_FOV = 180.0
 
         fun defaultUp(f: Vec3): Vec3 {

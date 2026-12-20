@@ -36,6 +36,8 @@ class SkyController(private val context: Context) {
     @Volatile var search: SearchIndex? = null
         private set
     @Volatile private var infoBuilder: InfoBuilder? = null
+    @Volatile var cities: io.github.hariprashadravikumar.skyglass.core.search.CityIndex? = null
+        private set
 
     val settings = SkySettings()
     val camera = Camera()
@@ -74,8 +76,11 @@ class SkyController(private val context: Context) {
         renderer = SkyRenderer(d)
         search = SearchIndex(d)
         infoBuilder = InfoBuilder(d) { millis -> formatDateTime(millis) }
+        cities = runCatching { io.github.hariprashadravikumar.skyglass.core.search.CityIndex.load(src) }.getOrNull()
         // Compose state must change on the main thread.
         android.os.Handler(android.os.Looper.getMainLooper()).post { data = d }
+        // Build the Moon and planet surface maps now so the first zoom doesn't stutter.
+        io.github.hariprashadravikumar.skyglass.core.render.BodySurface.warmUp()
     }
 
     fun snapshot(): SkySnapshot {

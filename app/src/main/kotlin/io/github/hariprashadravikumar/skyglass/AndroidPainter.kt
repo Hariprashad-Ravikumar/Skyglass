@@ -118,6 +118,22 @@ class AndroidPainter(override val density: Float) : Painter {
         canvas?.drawText(text, x, y, p)
     }
 
+    // One bitmap per source array: the renderer keeps one array per body, and the GPU uploads
+    // bitmaps after the frame is recorded, so two bodies must never share a bitmap.
+    private val bitmaps = HashMap<Long, Bitmap>()
+    private val imagePaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+
+    override fun image(pixels: IntArray, size: Int, x: Float, y: Float, drawSize: Float) {
+        val c = canvas ?: return
+        if (bitmaps.size > 24) bitmaps.clear()
+        val key = (System.identityHashCode(pixels).toLong() shl 16) or size.toLong()
+        val bmp = bitmaps.getOrPut(key) { Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888) }
+        bmp.setPixels(pixels, 0, size, 0, 0, size, size)
+        val half = drawSize / 2
+        rect.set(x - half, y - half, x + half, y + half)
+        c.drawBitmap(bmp, null, rect, imagePaint)
+    }
+
     override fun textWidth(text: String, size: Float, bold: Boolean): Float {
         val p = if (bold) boldText else textPaint
         p.textSize = size

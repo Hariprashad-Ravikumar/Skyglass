@@ -34,6 +34,8 @@ fun main(args: Array<String>) {
         Scene("pleiades-zoom", "2026-12-20T06:00:00Z", 0.0, 0.0, 8.0),
         Scene("grids-zenith", "2026-12-20T07:00:00Z", 180.0, 89.0, 150.0) { altAzGrid = true; ecliptic = true; constellationBoundaries = true },
         Scene("moon-zoom", "2026-12-27T07:00:00Z", 0.0, 0.0, 3.0),
+        Scene("jupiter-zoom", "2026-12-20T12:00:00Z", 0.0, 0.0, 0.06),
+        Scene("saturn-zoom", "2026-12-20T03:00:00Z", 0.0, 0.0, 0.08),
     )
     for (s in scenes) {
         val p = Java2DPainter(1080 / 2, 2340 / 2, 1.0f)
@@ -43,6 +45,11 @@ fun main(args: Array<String>) {
             "pleiades-zoom" -> {
                 val m45 = data.dsos.first { it.messier == "M45" }
                 val h = snap.toHorizontal(m45.vector)
+                cam.lookAt(io.github.hariprashadravikumar.skyglass.core.astro.horizontalAzimuth(h), Math.toDegrees(Math.asin(h.z)))
+            }
+            "jupiter-zoom", "saturn-zoom" -> {
+                val body = if (s.name.startsWith("jupiter")) io.github.hariprashadravikumar.skyglass.core.astro.SolarBody.JUPITER else io.github.hariprashadravikumar.skyglass.core.astro.SolarBody.SATURN
+                val h = snap.bodies.first { it.def == body }.hor
                 cam.lookAt(io.github.hariprashadravikumar.skyglass.core.astro.horizontalAzimuth(h), Math.toDegrees(Math.asin(h.z)))
             }
             "moon-zoom" -> {

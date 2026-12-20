@@ -48,6 +48,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.CenterFocusStrong
+import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.FastForward
 import androidx.compose.material.icons.filled.FastRewind
@@ -135,7 +136,7 @@ private val SkyglassColors = darkColorScheme(
     outline = Color(0xFF3A4766),
 )
 
-private enum class Sheet { NONE, LAYERS, TIME, LOCATION }
+private enum class Sheet { NONE, LAYERS, TIME, LOCATION, TONIGHT }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -148,13 +149,13 @@ fun SkyglassApp(c: SkyController) {
 
         val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
             if (granted.values.any { it }) {
-                LocationHelper.requestOnce(context) { loc -> if (loc != null) c.updateLocation(loc.copy(name = "Current location")) }
+                LocationHelper.requestOnce(context) { loc -> if (loc != null) c.updateLocation(loc.copy(name = c.cities?.nearest(loc.latitude, loc.longitude)?.let { "Near ${it.name}" } ?: "Current location")) }
             } else if (!c.hasLocation) sheet = Sheet.LOCATION
         }
         LaunchedEffect(Unit) {
             if (!c.hasLocation) {
                 if (LocationHelper.hasPermission(context)) {
-                    LocationHelper.requestOnce(context) { loc -> if (loc != null) c.updateLocation(loc.copy(name = "Current location")) }
+                    LocationHelper.requestOnce(context) { loc -> if (loc != null) c.updateLocation(loc.copy(name = c.cities?.nearest(loc.latitude, loc.longitude)?.let { "Near ${it.name}" } ?: "Current location")) }
                 } else permissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION))
             }
         }
@@ -189,6 +190,7 @@ fun SkyglassApp(c: SkyController) {
                 onSearch = { searching = true },
                 onTime = { sheet = Sheet.TIME },
                 onLocation = { sheet = Sheet.LOCATION },
+                onTonight = { sheet = Sheet.TONIGHT },
                 modifier = Modifier.align(Alignment.TopCenter),
             )
 
@@ -229,10 +231,15 @@ fun SkyglassApp(c: SkyController) {
                 when (sheet) {
                     Sheet.LAYERS -> LayersSheet(c)
                     Sheet.TIME -> TimeSheet(c, now)
+                    Sheet.TONIGHT -> TonightSheet(c) { ref, atTime ->
+                        sheet = Sheet.NONE
+                        if (atTime != null) { c.clock.setTime(atTime); c.clock.setRate(0.0) }
+                        c.goTo(ref)
+                    }
                     Sheet.LOCATION -> LocationSheet(c,
                         onUseDevice = {
                             if (LocationHelper.hasPermission(context)) {
-                                LocationHelper.requestOnce(context) { loc -> if (loc != null) c.updateLocation(loc.copy(name = "Current location")) }
+                                LocationHelper.requestOnce(context) { loc -> if (loc != null) c.updateLocation(loc.copy(name = c.cities?.nearest(loc.latitude, loc.longitude)?.let { "Near ${it.name}" } ?: "Current location")) }
                             } else permissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION))
                         },
                         onDone = { sheet = Sheet.NONE })
@@ -246,7 +253,7 @@ fun SkyglassApp(c: SkyController) {
 // ---------------------------------------------------------------------- top bar
 
 @Composable
-private fun TopBar(c: SkyController, now: Long, onSearch: () -> Unit, onTime: () -> Unit, onLocation: () -> Unit, modifier: Modifier) {
+private fun TopBar(c: SkyController, now: Long, onSearch: () -> Unit, onTime: () -> Unit, onLocation: () -> Unit, onTonight: () -> Unit, modifier: Modifier) {
     Column(modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Surface(
@@ -261,6 +268,8 @@ private fun TopBar(c: SkyController, now: Long, onSearch: () -> Unit, onTime: ()
                 }
             }
             Spacer(Modifier.width(8.dp))
+            GlassIcon(Icons.Filled.Event, "Tonight and upcoming events", onTonight)
+            Spacer(Modifier.width(6.dp))
             GlassIcon(Icons.Filled.Place, "Location", onLocation)
         }
         Spacer(Modifier.height(8.dp))
@@ -606,6 +615,16 @@ private fun LocationSheet(c: SkyController, onUseDevice: () -> Unit, onDone: () 
         Spacer(Modifier.height(12.dp))
         Button(onClick = { onUseDevice(); onDone() }) {
             Icon(Icons.Filled.MyLocation, null); Spacer(Modifier.width(8.dp)); Text("Use this phone's location")
+        }
+        HorizontalDivider(Modifier.padding(vertical = 16.dp))
+        var cityQuery by remember { mutableStateOf("") }
+        OutlinedTextField(value = cityQuery, onValueChange = { cityQuery = it }, singleLine = true,
+            label = { Text("Search for a city") }, modifier = Modifier.fillMaxWidth())
+        val matches = remember(cityQuery) { if (cityQuery.length >= 2) c.cities?.search(cityQuery, 6) ?: emptyList() else emptyList() }
+        for (city in matches) {
+            Text(city.label, fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+                    .clickable { c.updateLocation(city.toLocation()); onDone() }.padding(vertical = 10.dp, horizontal = 4.dp))
         }
         HorizontalDivider(Modifier.padding(vertical = 16.dp))
         Text("Or enter coordinates", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface)
